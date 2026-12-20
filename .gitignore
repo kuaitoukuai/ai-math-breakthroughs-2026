@@ -1,0 +1,10 @@
+# WorkBuddy 项目内部数据，不开源
+.workbuddy/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
