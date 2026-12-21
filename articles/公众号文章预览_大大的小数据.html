@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大大的小数据 · 用人类最难的数学题给 AI 公司打一次分（图文预览）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#1a1d24;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85;font-size:16px}
+.page{max-width:720px;margin:0 auto;background:#fff;padding:38px 34px 56px;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.06)}
+h1{font-size:26px;line-height:1.35;letter-spacing:-.3px;margin:0 0 14px}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid #2563eb}
+h3{font-size:18.5px;margin:30px 0 10px}
+p{margin:12px 0;color:#1f2937}
+strong{color:#111827}
+hr{border:0;border-top:1px dashed #d1d5db;margin:30px 0}
+blockquote{margin:16px 0;background:#f8fafc;border-left:4px solid #cbd5e1;border-radius:6px;padding:10px 16px;color:#475569}
+blockquote p{margin:0;color:#475569;font-size:14.5px}
+figure{margin:20px 0 8px;text-align:center}
+figure img{max-width:100%;border-radius:10px;border:1px solid #e5e7eb;display:block;margin:0 auto}
+figcaption,.cap{font-size:13px;color:#6b7280;text-align:center;margin:8px 0 18px}
+ul,ol{margin:10px 0 14px;padding-left:24px}
+li{margin:6px 0}
+code{background:#f3f4f6;border-radius:4px;padding:1px 5px;font-size:13.5px}
+a{color:#2563eb;text-decoration:none;word-break:break-all}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border:1px solid #e5e7eb;padding:8px 9px;text-align:left;vertical-align:top;line-height:1.55}
+th{background:#f3f6fb;font-weight:700;white-space:nowrap}
+</style></head><body><div class="page"><h1>公众号文章草稿 · 大大的小数据</h1>
+<blockquote><p><strong>日期</strong>：2026-12-21　<strong>版本</strong>：v1.1（图文定稿版）　<strong>作者署名</strong>：大大的小数据<br><strong>说明</strong>：公众号发布草稿。正文可直接复制进公众号编辑器，图片按图注位置上传（配图文件在 <code>articles/figures/</code>）；文末「编辑备注」仅供内部参考，发布前删除。</p></blockquote>
+<figure><img src="figures/01_cover.png" alt="封面：用人类最难的数学题给 AI 公司打一次分"></figure>
+<h2>标题备选（三选一）</h2>
+<ol><li><strong>哪个 AI 更聪明？现在能给它打分的，只剩人类最难的几道数学题</strong>（推荐，冲突感强）</li><li>当 AI 都宣称证明了黎曼猜想：我用 23 个顶级数学成果，给 8 家 AI 公司打了分</li><li>二本学生评不了清华和哈佛，但数学可以评 AI</li></ol>
+<p><strong>摘要（用于分享卡片）</strong>： 2026 年，AI 公司开始批量宣称「证明」千禧年难题。普通人已经分不清谁在吹牛、谁是真突破。我们把这些宣称拆成 4 个验证等级，按 23 个可点名的顶级数学结果逐条打分——结论有点反直觉：最猛的不一定最可信，最稳的那家一道千禧年难题都没碰。</p>
+<hr>
+<h2>正文</h2>
+<h3>一、我们正在失去评价 AI 的能力</h3>
+<p>问你一个问题：现在的 AI，哪家更强？</p>
+<p>你可能看过无数榜单：跑分、测评、竞技场排名。但说实话，普通人已经越来越难判断了。</p>
+<p>这就像让一个二本学生去评价「清华好还是哈佛好」——他能说出几个名字、背出几个排名，但他既没上过清华，也没上过哈佛，他拿什么评？</p>
+<p>AI 领域今天就是这个局面：<strong>所有人都在说话，但没有人有资格当裁判。</strong></p>
+<p>模型每天更新，榜单每周洗牌，厂商的发布会一场比一场炸裂。今天你说 GPT 最强，明天他说 Claude 第一，后天又有国产模型甩出一张「全面超越」的对比图。普通人只能凭感觉站队。</p>
+<p>那有没有一把<strong>谁都不敢造假、谁都能验证</strong>的尺子？</p>
+<p>有。而且它已经存在了一百多年。</p>
+<p>——<strong>数学，尤其是那些人类最顶尖的头脑几十年都没解出来的顶级数学问题。</strong></p>
+<h3>二、为什么拿「顶级数学问题」当尺子</h3>
+<p>先说明：<strong>不是奥数题。</strong></p>
+<p>奥数题再难，也是有标准答案的考试题。AI 做出来，只能说明它「会考试」。</p>
+<p>我们说的是另一类题：</p>
+<ul><li>悬了几十年、上百年，<strong>人类至今没有公认的证明</strong>；</li><li>千禧年大奖难题（Clay 研究所 2000 年列出的 7 道，每道悬赏 100 万美元）；</li><li>世纪级名题：黎曼猜想、雅可比猜想、四维光滑庞加莱猜想、BSD 猜想、三维 Ghys 猜想……</li><li>或者希尔伯特问题、世纪悬案这个级别。</li></ul>
+<p>它们是<strong>人类智识的公共标尺</strong>，有三个特点：</p>
+<ol><li><strong>没有参考答案</strong>。谁也没做过，不存在「押题」「背答案」。</li><li><strong>共识极难造假</strong>。一个结果成立不成立，全世界的数学家会拿放大镜看，一个人说错了不算，一百个人说对了也不算。</li><li><strong>机器能帮忙验</strong>。现在有了 Lean 这种证明助手，证明的每一步都能被计算机逐条检查——这给了我们一个「比嘴炮更硬」的证据等级。</li></ol>
+<p>所以，看一家 AI 公司在这些题上：<strong>敢碰什么、走到哪一步、被谁核验、有没有被推翻</strong>，就能从侧面看出它的真实能力。</p>
+<p>这就是我们做这张榜的出发点。</p>
+<h3>三、2026 年，AI 在数学里到底发生了什么</h3>
+<p>这张时间线，可能是今年最值得收藏的一张图（据公开报道整理，截至 2026-12-21）：</p>
+<figure><img src="figures/03_timeline.png" alt="2026 年 AI 数学大事件时间线"></figure>
+<p class='cap'>图 1｜2026 年 AI 数学大事件时间线（据公开报道整理，截至 2026-12-21）</p>
+<p>如果你看晕了——正常。这份时间线的密度，是数学史上没有过的。</p>
+<p>但更重要的信号藏在细节里：<strong>同样叫「证明了」，含金量差着十万八千里。</strong></p>
+<p>一条是「公司自己发了个公告」，另一条是「Lean 机检通过 + 独立数学家复核 + 同行评审」。把它们混在一起数数，就是在自欺欺人。</p>
+<h3>四、所以，我们真的做了一张计分卡</h3>
+<p>规则尽量简单、透明、可改：<strong>单个结果得分 = 问题权重 W × 验证系数 V；被撤回 / 被驳回再扣 0.3W。</strong></p>
+<figure><img src="figures/04_method.png" alt="计分方法：权重 × 验证系数 − 撤回扣分"></figure>
+<p class='cap'>图 2｜计分规则：问题权重 W × 验证系数 V − 撤回扣分</p>
+<p>三条设计原则：</p>
+<ul><li><strong>看验证，不看声量。</strong> 喊了十道题全是 T1，不如一道走到 T3。</li><li><strong>撤回要付代价。</strong> 被驳回、被撤回、被降级都扣分——公开宣称有声誉成本，但批量发 GitHub 的风险更高。</li><li><strong>研究级「清扫」不并入主榜。</strong> Erdős、OEIS 的题量可以非常大，但那是另一条赛道，单独列副榜，防止「题海刷分」。</li></ul>
+<h3>五、榜单</h3>
+<p><strong>主榜 · 顶级数学攻坚指数</strong>（千禧年 / 世纪级名题；指数以榜首为 100）</p>
+<figure><img src="figures/02_main_ranking.png" alt="主榜：顶级数学攻坚指数"></figure>
+<p class='cap'>图 3｜主榜：顶级数学攻坚指数（千禧年 / 世纪级名题）</p>
+<p><strong>副榜 · 研究级赛道产出</strong>（不并入主榜得分）</p>
+<figure><img src="figures/06_rboard.png" alt="副榜：研究级赛道产出"></figure>
+<p class='cap'>图 4｜副榜：Erdős / OEIS 的「清扫量」</p>
+<h3>六、逐家点评（编辑部观点，据公开报道）</h3>
+<p><strong>OpenAI：能力最强，也最「野」</strong></p>
+<p>它一家碰了 4 道千禧年难题（NS、杨–米尔斯、黎曼、BSD）+ 5 道世纪级名题，密度全世界第一。12 月四连发：4D 庞加莱（12-04）→ 12 篇（12-12）→ Beal / 费马新证（12-14）→ BSD（12-19）。</p>
+<p>但它的翻车也是最多的：722 篇次日撤回 3 篇；NS 被指「自然语言稿和 Lean 稿对不上（m+4 vs m+5）」；Connes 刚性反例第二天被逐行驳倒；GPT-5 时代宣称解决 10 道 Erdős 题，结果大多是重新发现已知结果。</p>
+<p>一句话：<strong>它把 AI 数学的概率上限拉满了，也把下限拉低了。</strong></p>
+<p><strong>Anthropic：单点最深，发布最激进</strong></p>
+<p>雅可比反例、黎曼、41 项数论命题、4D 庞加莱——每一个都是硬仗，而且 Lean 体量动辄上千万行；Sutherland 用 Claude Code 独立核验，41 项全过。</p>
+<p>但黎曼那次的发布形态争议至今没消：4 页声明 + 1700 万行 Lean，没有文字论文；Alpöge 自己说「还没完全吃透」；有数学家批「发布了连自己都不完全理解的证明」；代码混淆还引来公开谴责。</p>
+<p>一句话：<strong>它证明了深度的上限，也暴露了「不可读的证明」这件事本身的问题。</strong></p>
+<p><strong>Google DeepMind：最稳，但主榜 0 分</strong></p>
+<p>主榜 0 分——因为它一道千禧年 / 世纪级名题都没宣称过。</p>
+<figure><img src="figures/05_deepmind.png" alt="DeepMind：主榜 0 分，副榜第 1"></figure>
+<p class='cap'>图 5｜主榜 0 分 vs 副榜第 1：两种能力观</p>
+<p>但它把小问题和可验证性做到了极致：9 个 Erdős + 44 个 OEIS + 4 个 Erdős(Aletheia) + 1 个 Hilbert 函数问题，全部 Lean 机检，10 月正式发表于《Science》；官方还主动说「我们不宣称任何 L3/L4 级重大突破」。</p>
+<p>一句话：<strong>主榜 0 分、副榜第 1，恰恰说明「顶级攻坚」和「可验证产出」是两种不同的能力观。</strong></p>
+<p><strong>腾讯混元：国内唯一在世纪级问题上留下记录的</strong></p>
+<p>HYM140：自建 140 道开放问题，Hy4 解 52 道 + HyProver 协同 13 道（官方口径 65 道）；65 年悬置的 Hammer X 射线问题给出反例；协同数学家核验整理了丘成桐圆周作用猜想、五维 Petty 等距点猜想。开源权重、416 条轨迹、HyProver，还自己披露了 9.5% 的幻觉率。</p>
+<p>一句话：<strong>路线对（开源 + 轨迹可复检），但自建题库 + 自跑评测，缺的是第三方独立核验。</strong></p>
+<p><strong>上海 AI Lab + 北大：一个完整的「人机协同 + 形式化验收」样本</strong></p>
+<p>书生-S2 与人机协同 7 批推演，拿下 30 年的三维 Ghys 猜想；北大董彬 / 刘若川团队 5 天产出 55 万行 Lean，4 条主定理全部形式化验证通过。论文、代码、形式化都公开。</p>
+<p>一句话：<strong>质量高，但只有 1 道世纪级问题，规模还没起来。</strong></p>
+<h3>七、三个反直觉的发现</h3>
+<p><strong>1. 敢碰千禧年的只有两家，而且都摔过。</strong></p>
+<p>2026 年宣称触及千禧年难题的，只有 OpenAI 和 Anthropic。而这两家，一家被驳过一次（NS），一家争议至今未消（黎曼）。<strong>没有人「拿下」任何一道千禧年难题——克雷研究所到 12 月 20 日仍一题未认。</strong></p>
+<p><strong>2. 「最猛」和「最稳」不是同一个东西。</strong></p>
+<p>如果只看声量，DeepMind 今年存在感最弱；但如果只看「同行评审 + 全 Lean 验证」，它是最硬的。这份榜想说的正是：<strong>不能用一把尺子去量两种能力。</strong></p>
+<p><strong>3. 公司敢宣称，确实「不会太差」——但「批量发布」最危险。</strong></p>
+<p>大多数宣称至今没被推翻，说明声誉成本是真实存在的。但被否定的案例里，大规模批量发布的翻车最贵：722 篇里 3 篇撤回、14 篇修订；10 道 Erdős 题「解决」变「重新发现」。</p>
+<h3>八、这份榜不能说明什么</h3>
+<p>必须泼冷水：</p>
+<ul><li><strong>样本太小。</strong> 真正爆发只有 2026 年 9–12 月，几个月的表现，不等于长期能力。</li><li><strong>结果多数还在验证途中。</strong> 「独立核验」不等于「同行评审」，「Lean 通过」不等于「人类理解」。</li><li><strong>权重是我们的主观选择。</strong> 改权重，名次会动；我们把方法和数据全公开（含每条证据的来源链接），就是为了让你自己改。</li><li><strong>「宣称」不等于「成立」。</strong> 这条请刻在脑门上。</li></ul>
+<h3>九、尾声</h3>
+<p>一百多年来，顶级数学问题一直是人类智力竞赛的「珠穆朗玛峰」。</p>
+<p>2026 年，AI 公司开始排队登顶。有人到了 8000 米，有人到了 7000 米，有人在半山腰喊「我到了」，也有人第二天撤回了一条「登顶声明」。</p>
+<p>谁强谁弱，看珠峰就清楚了——<strong>因为这座山不认营销，只认证明。</strong></p>
+<blockquote><p>完整榜单、计分方法、每家公司的逐条证据（带来源网址）都在在线网页里：关注「大大的小数据」，后台回复「<strong>数学</strong>」获取链接。也欢迎评论区告诉我：你把第一名投给谁？</p></blockquote>
+<hr>
+<h2>数据附表（文字版，供校对 / 转载；公众号发布时用上面 5 张图即可）</h2>
+<p><strong>附表 1｜计分规则</strong></p>
+<div class='tw'><table><thead><tr><th>问题等级</th><th>权重 W</th><th>验证等级</th><th>系数 V</th></tr></thead><tbody><tr><td>千禧年难题（Clay 七题）</td><td>5</td><td>T4 同行评审 / 广泛认可</td><td>1.00</td></tr><tr><td>世纪级名题（悬置 ≥30 年 / 菲尔兹奖级猜想）</td><td>3</td><td>T3 独立专家核验（机检 + 命题确认）</td><td>0.80</td></tr><tr><td>研究级开放问题（Erdős / OEIS 等）</td><td>1（只进副榜）</td><td>T2.5 形式化 + 独立编译 / 初检（有争议）</td><td>0.65</td></tr><tr><td>已证定理形式化 / 基准题</td><td>0（不计分）</td><td>T2 形式化 / 开源可复检</td><td>0.50</td></tr><tr><td>—</td><td>—</td><td>T1 仅官方宣称</td><td>0.25</td></tr><tr><td>—</td><td>—</td><td>T0 被否定 / 撤回</td><td>0（另扣 0.3W）</td></tr></tbody></table></div>
+<p><strong>附表 2｜主榜（千禧年 / 世纪级名题）</strong></p>
+<div class='tw'><table><thead><tr><th>排名</th><th>公司 / 机构</th><th>主榜得分</th><th>指数</th><th>千禧年级</th><th>世纪级</th><th>被否定</th><th>平均验证</th><th>流程</th><th>一句话</th></tr></thead><tbody><tr><td>#1</td><td>OpenAI</td><td>16.0</td><td>100</td><td>4</td><td>9</td><td>3</td><td>0.40</td><td>C+</td><td>面最广、爆发力最强，也翻车最多</td></tr><tr><td>#2</td><td>Anthropic</td><td>11.95</td><td>75</td><td>1</td><td>5</td><td>0</td><td>0.59</td><td>B+</td><td>单点最深；发布形态最激进</td></tr><tr><td>#3</td><td>腾讯混元</td><td>6.75</td><td>42</td><td>0</td><td>3</td><td>0</td><td>0.75</td><td>B</td><td>国内唯一有「数学家核验」记录</td></tr><tr><td>#4</td><td>上海 AI Lab + 北大</td><td>2.4</td><td>15</td><td>0</td><td>1</td><td>0</td><td>0.80</td><td>B+</td><td>人机协同 + 形式化闭环</td></tr></tbody></table></div>
+<p><strong>附表 3｜副榜（研究级开放问题，不并入主榜得分）</strong></p>
+<div class='tw'><table><thead><tr><th>#</th><th>主体</th><th>开放问题数</th><th>最高验证</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td>Google DeepMind</td><td>58</td><td>T4</td><td>9 Erdős + 44 OEIS + 4 Erdős(Aletheia) + 1 Hilbert 函数；全 Lean；《Science》同行评审</td></tr><tr><td>2</td><td>腾讯混元</td><td>65</td><td>T2.5</td><td>HYM140 官方口径 65 题；开源权重、416 条轨迹、HyProver；自披露幻觉率 9.5%</td></tr><tr><td>3</td><td>OpenAI</td><td>372</td><td>T2</td><td>722 篇 / 372 族；约 42% 主结果形式化；撤回 3 篇、修订 14 篇</td></tr><tr><td>4</td><td>北大 AI4Math</td><td>1</td><td>T3</td><td>Anderson 猜想，约 1.9 万行 Lean 4</td></tr><tr><td>5</td><td>xAI</td><td>2</td><td>T2</td><td>Poisson 半群 S⁴ 失效（T3）；双素数渐近上界（T1）</td></tr><tr><td>6</td><td>阿里 / 智谱</td><td>各 1</td><td>T1</td><td>BermudaScope 反例 · Vandiver 条件结果——待核实</td></tr><tr><td>7</td><td>Kimi 月之暗面</td><td>1</td><td>T0</td><td>Erdős #263 Lean 证明——被人类否定</td></tr><tr><td>8</td><td>字节 Seed</td><td>0</td><td>F</td><td>三维挂谷猜想 Lean 形式化（约 180 万行）——F 级，不计分</td></tr></tbody></table></div>
+<hr>
+<h2>编辑备注（发布前删除）</h2>
+<h3>本次已定的三件事（编辑部决策记录）</h3>
+<ol><li><strong>定性措辞保留</strong>：文中「最野」「最激进」「最稳」等保留，统一标注「编辑部观点，据公开报道」，并在开头声明「这是侧写，不是权威排名」。</li><li><strong>黎曼归类按 T2.5（有争议）</strong>：既不采纳「已被证伪」，也不当作「已证明」；理由：Lean FRO+Mathlib 认证、Sutherland 独立编译通过，但 Nielsen 的「同义反复」质疑与社区消化未完成并存。</li><li><strong>配图已生成 6 张</strong>（1 封面 + 5 正文图），900px 宽，见下。</li></ol>
+<h3>配图清单（<code>articles/figures/</code>）</h3>
+<div class='tw'><table><thead><tr><th>文件</th><th>用途</th><th>尺寸</th><th>说明</th></tr></thead><tbody><tr><td><code>01_cover.png</code></td><td>封面 / 头图</td><td>900×383</td><td>深色主视觉，可用于分享卡片（2.35:1）</td></tr><tr><td><code>03_timeline.png</code></td><td>正文图 1</td><td>900×815</td><td>2026 年 11 件大事时间线</td></tr><tr><td><code>04_method.png</code></td><td>正文图 2</td><td>900×620</td><td>权重 × 验证系数 − 扣分 规则图</td></tr><tr><td><code>02_main_ranking.png</code></td><td>正文图 3</td><td>900×620</td><td>主榜 4 家条形排行</td></tr><tr><td><code>06_rboard.png</code></td><td>正文图 4</td><td>900×615</td><td>研究级副榜 8 行</td></tr><tr><td><code>05_deepmind.png</code></td><td>正文图 5</td><td>900×500</td><td>DeepMind 主榜 0 分 vs 副榜第 1</td></tr></tbody></table></div>
+<p>生成脚本：<code>articles/build_figures.py</code>（改字改数后重跑即可）。</p>
+<h3>数据与来源（本文所有硬事实的出处）</h3>
+<ol><li>在线榜单（含逐条证据与来源链接）：https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h （「能力榜」标签页）</li><li>GitHub（数据导出 JSON/CSV + 报告 + 版本记录）：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026 （release v2.1.1）</li><li>关键报道（均 2026-12-21 访问）：</li></ol>
+<p>- 4D 光滑庞加莱（12-04）与 Anthropic 独立证伪：https://www.thepaper.cn/newsDetail_forward_34699708 ；https://www.thepaper.cn/newsDetail_forward_34681670 - 12 篇 + 扩展 RH（12-12）+ Rubinstein 核验：https://news.qq.com/rain/a/20261213A08J0I00 ；https://news.qq.com/rain/a/20261213A0C8IQ00 - Sutherland 核验 41 项（12-14）：https://www.163.com/dy/article/LE6NNTSH0556I485.html - BSD（12-19）与 Sutherland 核验（12-20）：https://news.qq.com/rain/a/20261221A097OH00 ；https://www.ithome.com/html/1044681.htm - 克雷 12-04 声明与规则：https://news.qq.com/rain/a/20261213A0C8IQ00 - 腾讯混元 HYM140 官方页：https://hunyuan.tencent.com/h5/research ；Hyra 2.0（丘成桐/Petty 核验）：https://hunyuan.tencent.com/research/100127?langVersion=zh - 书生-S2 三维 Ghys 猜想（10-15）：https://www.stdaily.com/web/gdxw/2026-10/15/content_596583.html - AlphaProof Nexus《Science》同行评审：https://www.science.org/doi/10.1126/science.aej2213 - 莱顿宣言：https://leidendeclaration.ai/ ；25 位菲尔兹奖得主声明与 AHM 见网站「消息来源」页</p>
+<h3>可能被质疑的点（回应口径）</h3>
+<ul><li><strong>「千禧年 4 题」口径</strong>：OpenAI 被算作触及 NS、杨–米尔斯（存在性部分）、黎曼、BSD 共 4 题；网上也有「7 大难题 AI 已拿下 5 个」的说法（把 722 批次里 3 篇已撤回的 Hodge 相关和四维光滑庞加莱等一并算入）——文中按「未撤回、可点名」从严口径，不采用「5 个」表述。</li><li><strong>腾讯 65 题</strong>：官方口径为 65（Hy4 52 + HyProver 13），早期报道多为 52；文中用官方口径并注明构成。</li><li><strong>数字复算</strong>：OpenAI 16.0（Σ(W×V) 19.3 − 扣分 3.3）；Anthropic 11.95；腾讯 6.75；上海 AI Lab + 北大 2.4。脚本：<code>ai-math-tracker/build_scorecard.py</code>。</li></ul>
+<h3>发布提示</h3>
+<ul><li>公众号正文不能放外链：把在线榜单链接放在文末「阅读原文」；「后台回复『数学』」的自动回复需提前配置好。</li><li>图片上传顺序：封面 → 图 1 时间线（第三节）→ 图 2 方法（第四节）→ 图 3 主榜 → 图 4 副榜（第五节）→ 图 5 DeepMind（第六节）。</li><li>摘要（54 字内可用版）：<strong>「AI 公司都在宣称证明千禧年难题。我们用 23 个顶级数学结果做了张计分卡：最猛的不一定最可信。」</strong></li></ul></div></body></html>

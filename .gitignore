@@ -13,6 +13,9 @@ ai-math-tracker/frontend/verify.html
 ai-math-tracker/records_raw.json
 *.building-*.xlsx
 
+# 配图生成的中间 HTML 源（由 articles/build_figures.py 重建）
+articles/figures_src/
+
 # 系统 / 编辑器
 .DS_Store
 Thumbs.db

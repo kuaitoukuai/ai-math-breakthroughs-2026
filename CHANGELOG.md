@@ -8,6 +8,16 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.1.1] — 2026-12-21
+
+### Added
+- **公众号文章配图 6 张**（900px 宽，`articles/figures/`）：`01_cover.png`（封面 900×383）、`03_timeline.png`（2026 时间线）、`04_method.png`（计分规则）、`02_main_ranking.png`（主榜）、`06_rboard.png`（副榜）、`05_deepmind.png`（主榜 0 分 vs 副榜第 1）。
+- **配图生成脚本** `articles/build_figures.py`（Python 拼 HTML → Edge headless 截图，改数可重跑）与**图文预览** `articles/公众号文章预览_大大的小数据.html`（`articles/make_preview.py` 由 md 生成）。
+- 文章定稿：`公众号文章草稿_大大的小数据_2026-12-21.md` v1.1 图文版——正文 5 张图按节嵌入、表格移入「数据附表」、编辑备注记录三项决策（定性措辞保留并标注编辑部观点 / 黎曼 T2.5 / 配图清单）与发布提示。
+
+### Changed
+- `.gitignore` 增加 `articles/figures_src/`（配图中间 HTML，不入库）。
+
 ## [2.1.0] — 2026-12-21
 
 ### Added
