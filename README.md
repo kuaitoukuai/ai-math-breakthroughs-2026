@@ -2,7 +2,7 @@
 
 # AI Math Breakthroughs 2026: Company Claims vs Human Refutations
 
-> **当前版本 v2.1.2**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
+> **当前版本 v2.1.3**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
 
 按"研究级未解问题"口径，统计 2026 年国外与国内 AI 大模型**宣称证明/否证**的顶级数学难题数量，以及**被人类明确否定**的数量。
 
@@ -85,9 +85,9 @@ A standalone showcase page for the largest single AI math claim event: OpenAI's 
 
 ## 版本管理 Versioning
 
-- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.1.2`
+- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.1.3`
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）
+- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）
 - 每个 tag 对应一个 GitHub Release；查看全部：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026/releases
 
 ## 数据说明 Disclaimer

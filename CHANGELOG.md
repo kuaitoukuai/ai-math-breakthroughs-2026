@@ -8,6 +8,13 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.1.3] — 2026-12-21
+
+### Changed
+- **文章草稿 v1.3**：正文尾声加入两个地址——在线榜单 `https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h`、GitHub 开源 `https://github.com/kuaitoukuai/ai-math-breakthroughs-2026`（公众号正文不能放外链，以纯文本呈现）；同步更新编辑备注的发布提示。
+- **已覆盖更新公众号草稿箱**（同一 media_id `jGUJUcE0L2AmiC44IGPQbADmEukKkPM4soSOoOpH-tc58gumGE_9xma3LHdXUD_v`，不新增条目）：正文 14059 字符、5 图、含站点与 GitHub 地址，回读校验通过。
+- 推送脚本 `articles/push_to_wechat_draft.py` 增加 `--update=<media_id>` 覆盖更新能力（复用原草稿封面素材；draft/get 不回 thumb 时回退重新上传封面）。
+
 ## [2.1.2] — 2026-12-21
 
 ### Added

@@ -183,6 +183,7 @@ def main():
         sys.exit("获取 token 失败: %s" % json.dumps(tk, ensure_ascii=False))
     token = tk["access_token"]
     print("[1/4] token OK")
+    upd = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--update=")), None)
 
     urls = []
     for p in images:
@@ -193,12 +194,31 @@ def main():
         urls.append(r["url"])
     print("[2/4] 正文图 %d 张已上传（mmbiz）" % len(urls))
 
-    cover = os.path.join(BASE_DIR, "figures", "01_cover.png")
-    up = post_file("/cgi-bin/material/add_material", token, cover, "&type=image")
-    thumb = up.get("media_id")
-    if not thumb:
-        sys.exit("封面上传失败: %s" % json.dumps(up, ensure_ascii=False)[:200])
-    print("[3/4] 封面已上传为永久素材")
+    if upd:
+        req = urllib.request.Request(
+            "%s/cgi-bin/draft/get?access_token=%s" % (API, token),
+            data=json.dumps({"media_id": upd}).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST")
+        cur = json.loads(OPENER.open(req, timeout=30).read().decode("utf-8"))
+        items = cur.get("news_item") or []
+        thumb = items[0].get("thumb_media_id") if items else None
+        if thumb:
+            print("[3/4] 复用原草稿封面素材（不新增）")
+        else:
+            # draft/get 有时不回 thumb_media_id（实测为空），退回重新上传封面素材
+            cover = os.path.join(BASE_DIR, "figures", "01_cover.png")
+            up = post_file("/cgi-bin/material/add_material", token, cover, "&type=image")
+            thumb = up.get("media_id")
+            print("[3/4] 原草稿 thumb 不可读 → 重新上传封面素材")
+        if not thumb:
+            sys.exit("封面上传失败: %s" % json.dumps(cur, ensure_ascii=False)[:200])
+    else:
+        cover = os.path.join(BASE_DIR, "figures", "01_cover.png")
+        up = post_file("/cgi-bin/material/add_material", token, cover, "&type=image")
+        thumb = up.get("media_id")
+        if not thumb:
+            sys.exit("封面上传失败: %s" % json.dumps(up, ensure_ascii=False)[:200])
+        print("[3/4] 封面已上传为永久素材")
 
     content = tpl
     for idx, u in enumerate(urls):
@@ -214,21 +234,33 @@ def main():
         "content_source_url": SOURCE_URL, "thumb_media_id": thumb,
         "need_open_comment": 1, "only_fans_can_comment": 0,
     }
-    res = post_json("/cgi-bin/draft/add", token, {"articles": [article]})
-    if not res.get("media_id"):
-        sys.exit("建草稿失败: %s" % json.dumps(res, ensure_ascii=False)[:300])
-    print("[4/4] 草稿已写入草稿箱 OK")
-    print(">>> media_id:", res["media_id"])
+    if upd:
+        res = post_json("/cgi-bin/draft/update", token, {"media_id": upd, "index": 0, "articles": article})
+        if res.get("errcode") != 0:
+            sys.exit("更新草稿失败: %s" % json.dumps(res, ensure_ascii=False)[:300])
+        mid = upd
+        print("[4/4] 草稿已覆盖更新 OK（不新增条目）")
+    else:
+        res = post_json("/cgi-bin/draft/add", token, {"articles": [article]})
+        if not res.get("media_id"):
+            sys.exit("建草稿失败: %s" % json.dumps(res, ensure_ascii=False)[:300])
+        mid = res["media_id"]
+        print("[4/4] 草稿已写入草稿箱 OK")
+    print(">>> media_id:", mid)
 
-    # 回读校验
-    chk = json.loads(OPENER.open(
-        "%s/cgi-bin/draft/get?access_token=%s&media_id=%s" % (API, token, res["media_id"]),
-        timeout=30).read().decode("utf-8"))
+    # 回读校验（draft/get 必须 POST）
+    req = urllib.request.Request(
+        "%s/cgi-bin/draft/get?access_token=%s" % (API, token),
+        data=json.dumps({"media_id": mid}).encode("utf-8"),
+        headers={"Content-Type": "application/json"}, method="POST")
+    chk = json.loads(OPENER.open(req, timeout=30).read().decode("utf-8"))
     arts = chk.get("news_item") or []
     if arts:
         a = arts[0]
-        print(">>> 回读: title=%s | content_len=%d | thumb=%s | digest_len=%d" % (
-            a.get("title"), len(a.get("content", "")), a.get("thumb_media_id"), len(a.get("digest", ""))))
+        c = a.get("content") or ""
+        print(">>> 回读: title=%s | content_len=%d | img=%d | 含站点=%s | 含GitHub=%s | 含占位符=%s" % (
+            a.get("title"), len(c), c.count("<img"),
+            "workbuddy.link" in c, "github.com/kuaitoukuai" in c, "{{IMG:" in c))
 
 
 if __name__ == "__main__":

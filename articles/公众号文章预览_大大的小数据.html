@@ -25,7 +25,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
 th,td{border:1px solid #e5e7eb;padding:8px 9px;text-align:left;vertical-align:top;line-height:1.55}
 th{background:#f3f6fb;font-weight:700;white-space:nowrap}
 </style></head><body><div class="page"><h1>公众号文章草稿 · 大大的小数据</h1>
-<blockquote><p><strong>日期</strong>：2026-12-21　<strong>版本</strong>：v1.1（图文定稿版）　<strong>作者署名</strong>：大大的小数据<br><strong>说明</strong>：公众号发布草稿。正文可直接复制进公众号编辑器，图片按图注位置上传（配图文件在 <code>articles/figures/</code>）；文末「编辑备注」仅供内部参考，发布前删除。</p></blockquote>
+<blockquote><p><strong>日期</strong>：2026-12-21　<strong>版本</strong>：v1.3（正文加入在线榜单 + GitHub 开源地址，已覆盖更新草稿箱）　<strong>作者署名</strong>：大大的小数据<br><strong>说明</strong>：公众号发布草稿。正文可直接复制进公众号编辑器，图片按图注位置上传（配图文件在 <code>articles/figures/</code>）；文末「编辑备注」仅供内部参考，发布前删除。<br><strong>发布状态</strong>：2026-12-21 已通过 API 推送至「大大的小数据」草稿箱（media_id <code>jGUJUcE0L2AmiC44IGPQbADmEukKkPM4soSOoOpH-tc58gumGE_9xma3LHdXUD_v</code>），后台「内容与互动 → 草稿箱」查看；个人订阅号无发布接口，<strong>群发需人工确认</strong>。</p></blockquote>
 <figure><img src="figures/01_cover.png" alt="封面：用人类最难的数学题给 AI 公司打一次分"></figure>
 <h2>标题备选（三选一）</h2>
 <ol><li><strong>哪个 AI 更聪明？现在能给它打分的，只剩人类最难的几道数学题</strong>（推荐，冲突感强）</li><li>当 AI 都宣称证明了黎曼猜想：我用 23 个顶级数学成果，给 8 家 AI 公司打了分</li><li>二本学生评不了清华和哈佛，但数学可以评 AI</li></ol>
@@ -106,6 +106,9 @@ th{background:#f3f6fb;font-weight:700;white-space:nowrap}
 <p>2026 年，AI 公司开始排队登顶。有人到了 8000 米，有人到了 7000 米，有人在半山腰喊「我到了」，也有人第二天撤回了一条「登顶声明」。</p>
 <p>谁强谁弱，看珠峰就清楚了——<strong>因为这座山不认营销，只认证明。</strong></p>
 <blockquote><p>完整榜单、计分方法、每家公司的逐条证据（带来源网址）都在在线网页里：关注「大大的小数据」，后台回复「<strong>数学</strong>」获取链接。也欢迎评论区告诉我：你把第一名投给谁？</p></blockquote>
+<p><strong>在线榜单</strong>：https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h</p>
+<p><strong>GitHub 开源</strong>：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026</p>
+<p>（数据导出 JSON/CSV、调研报告、未解问题分级库、版本记录都在 GitHub 仓库，MIT 许可）</p>
 <hr>
 <h2>数据附表（文字版，供校对 / 转载；公众号发布时用上面 5 张图即可）</h2>
 <p><strong>附表 1｜计分规则</strong></p>
@@ -127,4 +130,4 @@ th{background:#f3f6fb;font-weight:700;white-space:nowrap}
 <h3>可能被质疑的点（回应口径）</h3>
 <ul><li><strong>「千禧年 4 题」口径</strong>：OpenAI 被算作触及 NS、杨–米尔斯（存在性部分）、黎曼、BSD 共 4 题；网上也有「7 大难题 AI 已拿下 5 个」的说法（把 722 批次里 3 篇已撤回的 Hodge 相关和四维光滑庞加莱等一并算入）——文中按「未撤回、可点名」从严口径，不采用「5 个」表述。</li><li><strong>腾讯 65 题</strong>：官方口径为 65（Hy4 52 + HyProver 13），早期报道多为 52；文中用官方口径并注明构成。</li><li><strong>数字复算</strong>：OpenAI 16.0（Σ(W×V) 19.3 − 扣分 3.3）；Anthropic 11.95；腾讯 6.75；上海 AI Lab + 北大 2.4。脚本：<code>ai-math-tracker/build_scorecard.py</code>。</li></ul>
 <h3>发布提示</h3>
-<ul><li>公众号正文不能放外链：把在线榜单链接放在文末「阅读原文」；「后台回复『数学』」的自动回复需提前配置好。</li><li>图片上传顺序：封面 → 图 1 时间线（第三节）→ 图 2 方法（第四节）→ 图 3 主榜 → 图 4 副榜（第五节）→ 图 5 DeepMind（第六节）。</li><li>摘要（54 字内可用版）：<strong>「AI 公司都在宣称证明千禧年难题。我们用 23 个顶级数学结果做了张计分卡：最猛的不一定最可信。」</strong></li></ul></div></body></html>
+<ul><li>公众号正文不能放外链（未认证订阅号）：正文末尾已用纯文本写明「在线榜单」与「GitHub 开源」两个地址（读者可复制/长按识别）；「阅读原文」已指向在线榜单；「后台回复『数学』」的自动回复需提前配置好。</li><li>图片上传顺序：封面 → 图 1 时间线（第三节）→ 图 2 方法（第四节）→ 图 3 主榜 → 图 4 副榜（第五节）→ 图 5 DeepMind（第六节）。</li><li>摘要（54 字内可用版）：<strong>「AI 公司都在宣称证明千禧年难题。我们用 23 个顶级数学结果做了张计分卡：最猛的不一定最可信。」</strong></li></ul></div></body></html>
