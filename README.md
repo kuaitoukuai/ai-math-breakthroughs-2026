@@ -2,7 +2,7 @@
 
 # AI Math Breakthroughs 2026: Company Claims vs Human Refutations
 
-> **当前版本 v2.1.1**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
+> **当前版本 v2.1.2**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
 
 按"研究级未解问题"口径，统计 2026 年国外与国内 AI 大模型**宣称证明/否证**的顶级数学难题数量，以及**被人类明确否定**的数量。
 
@@ -65,7 +65,7 @@ Full report: [AI大模型2026数学突破调研_2026-12-20.md](./AI大模型2026
 
 ## 公众号文章
 
-- [`公众号文章草稿_大大的小数据_2026-12-21.md`](./公众号文章草稿_大大的小数据_2026-12-21.md) — 面向公众号「大大的小数据」的图文定稿草稿（标题备选、正文、5 张配图按节嵌入、数据附表、编辑备注与来源清单）。
+- [`公众号文章草稿_大大的小数据_2026-12-21.md`](./公众号文章草稿_大大的小数据_2026-12-21.md) — 面向公众号「大大的小数据」的图文定稿草稿（标题备选、正文、5 张配图按节嵌入、数据附表、编辑备注与来源清单）。**已推送至公众号草稿箱**（2026-12-21，media_id `jGUJUcE0L2AmiC44IGPQbADmEukKkPM4soSOoOpH-tc58gumGE_9xma3LHdXUD_v`），推送脚本 [`articles/push_to_wechat_draft.py`](./articles/push_to_wechat_draft.py)。
 - 图文预览：[`articles/公众号文章预览_大大的小数据.html`](./articles/公众号文章预览_大大的小数据.html)（浏览器打开即所见即所得）。
 - 配图（900px 宽，6 张）：[`articles/figures/`](./articles/figures/) — 封面 `01_cover.png`、时间线 `03_timeline.png`、计分规则 `04_method.png`、主榜 `02_main_ranking.png`、副榜 `06_rboard.png`、DeepMind 对比 `05_deepmind.png`；生成脚本 [`articles/build_figures.py`](./articles/build_figures.py)。
 
@@ -85,9 +85,9 @@ A standalone showcase page for the largest single AI math claim event: OpenAI's 
 
 ## 版本管理 Versioning
 
-- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.1.1`
+- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.1.2`
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）
+- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）
 - 每个 tag 对应一个 GitHub Release；查看全部：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026/releases
 
 ## 数据说明 Disclaimer

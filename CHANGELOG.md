@@ -8,6 +8,15 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.1.2] — 2026-12-21
+
+### Added
+- **文章已推送至微信公众号草稿箱**（「大大的小数据」）：media_id `jGUJUcE0L2AmiC44IGPQbADmEukKkPM4soSOoOpH-tc58gumGE_9xma3LHdXUD_v`，正文 13567 字符、5 张 mmbiz 正文图、封面永久素材、阅读原文指向在线能力榜。个人订阅号无发布接口，**群发需人工在后台确认**。
+- 推送脚本 `articles/push_to_wechat_draft.py`（解析 md 正文 → 上传 5 图 + 封面 → draft/add → draft/get 回读校验；`--dry-run` 只出预览）。
+
+### Changed
+- 文章草稿升级 v1.2：头部记录发布状态与 media_id；README 同步。
+
 ## [2.1.1] — 2026-12-21
 
 ### Added
