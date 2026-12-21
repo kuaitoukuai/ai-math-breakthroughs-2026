@@ -1,0 +1,63 @@
+﻿等级,编号,问题名称,英文名,领域,提出年份,提出者,一句话表述,当前状态,最佳进展与难点,计算机可攻性,悬赏,AI介入情况,来源代码
+L0,L0-01,停机问题,Halting Problem,可计算性/逻辑,1936,Alan Turing,判定任意图灵机在给定输入上是否终停,已证明不可判定,图灵1936证明不存在通用判定算法；奠定计算机理论基础,原理上不可解,无,无,H10
+L0,L0-02,希尔伯特第十问题,Hilbert's Tenth Problem,数论/可计算性,1900 / 1970,Hilbert / Matiyasevich,判定整系数多项式方程有无整数解,已证明不可解,1970 Matiyasevich证明通用算法不存在；2026 OpenAI等把不可解性推广到有理数域,原理上不可解,无,2026有AI新进展,H10
+L0,L0-03,连续统假设,Continuum Hypothesis,集合论,1878,Cantor,实数集的基数是否等于阿列夫一,已证明独立,Godel 1940与Cohen 1963证明在ZFC中既不能证真也不能证伪,独立于公理,无,无,HILB
+L0,L0-04,算术公理相容性,Godel Incompleteness,数理逻辑,1931,Kurt Godel,任何含算术的一致形式系统都存在不可判定命题,已证明,已在Isabelle等多个证明助手中形式化,原理上不可解,无,无,CODEX
+L0,L0-05,谓词逻辑判定问题,Entscheidungsproblem,逻辑,1936,Church / Turing,判定一阶逻辑公式是否普遍有效,已证明不可判定,Church与Turing分别独立证明不可判定,原理上不可解,无,无,DEC
+L0,L0-06,Erdos问题中的ZFC独立问题,Erdos problems independent of ZFC,组合数学,—,Erdos,4题独立于ZFC、14题不能从ZFC单独证明或证伪,已证明独立,社区数据库按公理独立性标记；相关悬赏保留,独立于公理,原悬赏,无,ERDA
+L1,L1-01,黎曼猜想,Riemann Hypothesis,数论,1859,Bernhard Riemann,zeta函数全部非平凡零点实部为二分之一,宣称待验证,2026-11 Alpoge与Claude产1700万行Lean通过机器检查；12-12 OpenAI扩展RH；CMI列Active,可形式化验证未获共识,100万美元,深度介入,CMI
+L1,L1-02,庞加莱猜想,Poincare Conjecture,拓扑,1904,Poincare,单连通闭三维流形同胚于三维球面,已解决,2002-03 Perelman证明；2010获千禧年奖（拒绝）,已解决,100万美元(拒领),无,CMI
+L1,L1-03,P对NP问题,P versus NP,计算复杂性,1971,Cook / Levin,多项式时间可验证是否等于多项式时间可求解,开放,无严肃完整宣称；natural proofs等障碍定理排除多类技术路线,需全新数学思想,100万美元,局部介入(ETH、VP不等于VNP),CMI
+L1,L1-04,霍奇猜想,Hodge Conjecture,代数几何,1950,W.V.D. Hodge,特定上同调类是否由代数子簇的有理组合表示,开放,除子与低维特例已证；2026被中国科协列10大前沿；Nature列为AI未攻克,需全新数学思想,100万美元,特例宣称(被质疑),STD
+L1,L1-05,纳维-斯托克斯存在性与光滑性,Navier-Stokes Existence and Smoothness,偏微分方程,1934,Navier / Stokes,三维不可压缩流体光滑解是否对一切时间全局存在,宣称待验证,2026两个AI爆破宣称；自然语言稿与Lean稿不一致；CMI列Active,可形式化验证未获共识,100万美元,深度介入,OBS
+L1,L1-06,杨-米尔斯存在性与质量间隙,Yang-Mills Existence and Mass Gap,数学物理,2000,Jaffe / Witten,四维量子杨米尔斯理论存在且有质量间隙大于零,部分解决,2026-10 OpenAI证纯YM存在性(11-09 Gross委员会认可)；质量间隙仍开放,部分可形式化,100万美元,存在性部分,WSJ
+L1,L1-07,BSD猜想,Birch and Swinnerton-Dyer,数论/代数几何,1963,Birch / Swinnerton-Dyer,椭圆曲线有理点秩等于其L函数在s=1零点阶,宣称待验证,2026-12-20 OpenAI 896页宣称覆盖全部秩；未同行评审；CMI仍列未解,可形式化验证未获共识,100万美元,深度介入,WSJ
+L2,L2-01,哥德巴赫猜想,Goldbach's Conjecture,数论,1742,Goldbach,每个大于2的偶数都是两个素数之和,开放,陈景润证1+2；弱版2013 Helfgott证；强版验至4乘10的18次方,仅有限验证,无,无,CODEX
+L2,L2-02,孪生素数猜想,Twin Prime Conjecture,数论,1849,de Polignac,存在无穷多对差恰为2的素数,开放,张益唐7000万→Polymath246→2026 AI降至186；奇偶障碍未破,有界推进中,无,AI给出关键步骤,SCNT
+L2,L2-03,Collatz猜想(3x+1),Collatz Conjecture,数论/动力系统,1937,Collatz,任意正整数按偶除2奇乘3加1迭代终到1,开放,计算机验证到2的68至71次方；Tao 2019证明几乎所有轨道有界,仅有限验证,1.2亿日元,无,OBS
+L2,L2-04,逆伽罗瓦问题,Inverse Galois Problem,代数,19世纪,Galois,每个有限群是否都是某有理数域上多项式的伽罗瓦群,开放,"Serre称过去约40年几乎零进展；2026-08 AI构造10,200,960阶M23群对应多项式",需全新数学思想,无,AI构造特例,NAT
+L2,L2-05,abc猜想,abc Conjecture,数论,1985,Oesterle / Masser,互质整数a+b=c时三者大小受 Radical 约束,争议,望月新一IUTT证明未获数学界广泛接受,需全新数学思想,无,无,NUM
+L2,L2-06,不变子空间问题,Invariant Subspace Problem,泛函分析,1970s,—,希尔伯特空间上有界线性算子是否都有非平凡不变子空间,宣称待验证,2026-12 Anthropic宣称构造反例(5页论文)；尚无广泛独立复现,宣称证伪,无,宣称证伪,USER
+L2,L2-07,亲吻数问题,Kissing Number Problem,离散几何,1694,Newton / Gregory,n维欧氏空间中等球可相切的最大数目,部分解决,仅少数维度有精确解；2026中国团队PackingStar刷新多维度纪录,有界推进中,无,多智能体强化学习,MATH
+L2,L2-08,孤独跑者猜想,Lonely Runner Conjecture,数论,1967,Cusick / Wills,n跑者各恒速绕圈时每人某刻离所有人至少1/n圈,部分解决,7人2008已证；2025-26计算机辅助预印本称推进到15,有界推进中,无,计算机辅助,OBS
+L2,L2-09,完美长方体,Perfect Cuboid,数论/几何,—,—,是否存在棱长、三面对角线、体对角线全为整数的长方体,开放,未发现；已在极大范围搜索,仅有限验证,无,无,OBS
+L2,L2-10,奇完全数,Odd Perfect Numbers,数论,古希腊,—,是否存在奇完全数(等于其真因子之和),开放,若存在则大于10的1500次方；数学最古老开放问题之一,仅有限验证,无,无,OBS
+L2,L2-11,欧拉-马歇罗尼常数有理性,Euler-Mascheroni Constant,分析/数论,18世纪,Euler,gamma等于调和级数减ln n的极限是否有理,开放,未定；Open Problem Garden三星标记,仅有限验证,无,无,UNSOL
+L2,L2-12,Mahler 3/2问题,Mahler's 3/2 Problem,动力系统/数论,20世纪,Mahler,3x/2映射轨道是否存在有界稠密轨道,开放,已证测度零结果；机器可检验部分特例,有界推进中,无,机器检查,ONT
+L2,L2-13,Schinzel猜想H,Schinzel's Hypothesis H,数论,1960,Schinzel,一组不可约多项式有无穷多n使其同时取素数,开放,包含孪生素数猜想；遇奇偶障碍,需全新数学思想,无,无,PP
+L2,L2-14,Polignac猜想,Polignac's Conjecture,数论,1849,de Polignac,每个正偶数都是无穷多相邻素数的间隔,开放,孪生素数为其特例；弱版有界推进,需全新数学思想,无,无,UNSOL
+L2,L2-15,勒让德猜想,Legendre's Conjecture,数论,19世纪,Legendre,n的平方与(n+1)的平方之间必有一个素数,开放,未证；数值验证到大范围,仅有限验证,无,无,NUM
+L2,L2-16,梅森素数无限性,Mersenne Primes,数论,1639,Mersenne,形如2的p次方减1的素数是否有无穷多,开放,已发现51个已知梅森素数；分布仍为猜想,仅有限验证,无,无,UNSOL
+L2,L2-17,n平方加1素数无限性,n^2+1 Primes,数论,19世纪,—,是否有无穷多n使n平方加1为素数,开放,Landau四问题之一,仅有限验证,无,无,UNSOL
+L2,L2-18,费马数有限质数,Fermat Primes,数论,17世纪,Fermat,费马数只有有限个是素数,开放,n=0至4为素数；欧拉证F5合数；其余大量已验为合数,仅有限验证,无,无,NUM
+L2,L2-19,回文数猜想(196 Lychrel),Lychrel Numbers,数论,20世纪,—,196经反转相加迭代是否永不产生回文数,开放,计算机验证到数百万位仍未回文,仅有限验证,无,无,UNSOL
+L2,L2-20,欧拉砖(体对角线整数),Euler Brick,数论/几何,—,Euler,是否存在棱长与三面对角线均为整数且体对角线也为整数的盒子,开放,面对角线整数解已知；体对角线整数仍未找到,仅有限验证,无,无,UNSOL
+L2,L2-21,Schanuel猜想,Schanuel's Conjecture,超越数论,1960s,Schanuel,复数代数独立性的一般性断言,开放,Open Problem Garden四星；蕴含大量超越性结果,需全新数学思想,无,无,OPG
+L2,L2-22,Tarski指数函数问题,Tarski's Exponential Function Problem,逻辑/分析,20世纪,Tarski,实数指数函数理论的可判定性与o-minimal结构,开放,核心部分仍未解决；Garden两星,需全新数学思想,无,无,OPG
+L2,L2-23,矩阵乘法指数,Matrix Multiplication Exponent,计算复杂性/代数,1969,Strassen,矩阵乘法渐近指数omega的精确值,开放,已知omega小于2.372；下界2；2026 AI推进上界,有界推进中,无,AI推进,WSJ
+L2,L2-24,四色定理,Four Colour Theorem,图论/拓扑,1852,Guthrie,任何平面地图可用四色使相邻区域异色,已解决,1976 Appel与Haken证明；首个主要依赖计算机的定理,已解决,无,无,CODEX
+L2,L2-25,费马大定理,Fermat's Last Theorem,数论,1637,Fermat,n大于2时 x的n次方加y的n次方等于z的n次方 无正整数解,已解决,1994 Wiles证明；2026-09 Claude用11天转形式化(1300万行),已解决,无,形式化重做,WSJ
+L3,L3-01,Erdos #142 r_k(N)渐近公式,Asymptotic formula for r_k(N),加性组合,c. 1940,Erdos,算术级数自由集大小r_k(N)的渐近公式,开放,数据库标$10000；AI求解状态NA,需全新数学思想,10000美元,无,ERDV
+L3,L3-02,Erdos #3 发散倒数和集,Arithmetic progressions in divergent reciprocal sets,加性组合,—,Erdos,倒数和发散的整数集是否含任意长算术级数,开放,Szemeredi相关；数据库标$5000,需全新数学思想,5000美元,无,ERDV
+L3,L3-03,Erdos #20 Sunflower猜想,Sunflower Conjecture,组合数学,1976,Erdos / Rado,一致集合中sunflower大小的界,开放,数据库标$1000；求解状态NA,需全新数学思想,1000美元,无,ERDV
+L3,L3-04,Erdos #30 Sidon集最大规模,Sidon Sets bounds,加性组合,—,Erdos,Sidon集最大规模h(N)的界,开放,经典Sidon集问题；$1000悬赏,需全新数学思想,1000美元,无,ERDV
+L3,L3-05,Erdos #64 最小度三次图2幂圈,Power-of-two cycles in graphs,图论,—,Erdos,最小度至少3的图是否含2的幂长度圈,开放,数据库标$1000,需全新数学思想,1000美元,无,ERDV
+L3,L3-06,Erdos #592 序数分拆Ramsey,Partition ordinals Ramsey,集合论/组合,—,Erdos,可数序数的Ramsey性质,开放,数据库标$1000,需全新数学思想,1000美元,无,ERDV
+L3,L3-07,Erdos #625 余色数,Cochromatic number growth,图论,—,Erdos,随机图色数与团覆盖数之差增长,开放,数据库标$1000,需全新数学思想,1000美元,无,ERDV
+L3,L3-08,Erdos #687 Jacobsthal函数界,Jacobsthal function bounds,数论,—,Erdos,Jacobsthal函数Y(x)的上下界,开放,数据库标$1000,需全新数学思想,1000美元,无,ERDV
+L3,L3-09,Erdos #1 子集和互异,Subset sums distinctness,加性组合,—,Erdos,集合子集和是否全互异的界,开放,数据库标$500,需全新数学思想,500美元,无,ERDV
+L3,L3-10,Erdos #89 不同距离,Distinct distances,组合几何,—,Erdos,n点确定多少不同距离,开放,当前最佳约n/根号log n；AI Evolving标记,有界推进中,500美元,AI在攻,ERDV
+L3,L3-11,Erdos #90 单位距离问题,Unit distance problem,组合几何,1946,Erdos,单位距离点对最大值,开放,2026-05 OpenAI宣称；Sawin细化delta约0.014；AI Evolving,宣称待验证,500美元,深度介入,ERDV
+L3,L3-12,Erdos #92 等距点,Equidistant points,组合几何,—,Erdos,等距点集规模上界,开放,数据库标$500,需全新数学思想,500美元,无,ERDV
+L3,L3-13,Erdos #107 快乐结局问题,Happy Ending problem,组合几何,1933,Erdos / Szekeres,凸多边形所需点数是否等于2的n-2次方加1,开放,小n已知；一般情形开放；$500,有界推进中,500美元,无,ERDV
+L3,L3-14,Erdos #39 无限Sidon集增长,Infinite Sidon set growth,加性组合,—,Erdos,无限Sidon集能否达n的二分之一减epsilon,开放,当前最佳Ruzsa界n的根号2减1；Erdos曾悬$100,需全新数学思想,500美元,无,ERD
+L3,L3-15,Erdos #47 单位分数,Unit fractions,数论,—,Erdos,倒数和大于delta log N的集合是否含和为1的子集,已解决(Lean),维护者标PROVED LEAN；悬赏$100,已形式化,100美元,2026形式化解决,UNS
+L3,L3-16,Erdos #28 和集密度,Sumset density,加性组合,—,Erdos,A+A余有限时卷积上极限是否为无穷,开放,数据库标$500,需全新数学思想,500美元,无,ERDV
+L3,L3-17,Erdos #66 卷积极限,Convolution limit,加性组合,—,Erdos,卷积与log n之比极限是否存在且非零,开放,已有部分证明(Lean)；$500,部分进展,500美元,形式化参与,ERDV
+L3,L3-18,Erdos #74 无限色图局部二部,Locally bipartite subgraphs,图论,—,Erdos,无限色图是否含局部二部子图,开放,已有部分证明；$500,部分进展,500美元,形式化参与,ERDV
+L4,L4-01,哥德巴赫强版验证,Goldbach computational check,数论,—,—,强哥德巴赫在4乘10的18次方内验证无反例,仅数值验证,计算机验证到4乘10的18次方；不能证明无限,仅有限验证,无,无,CODEX
+L4,L4-02,Collatz大规模验证,Collatz computational check,数论,—,—,3x+1猜想对2的68至71次方内所有起点成立,仅数值验证,计算机穷举到该量级；无一般证明,仅有限验证,无,无,OBS
+L4,L4-03,孪生素数间距纪录,Twin prime gap record,数论,—,Zhang / Polymath / AI,有限素数间隙上界不断刷新,有界推进中,7000万→4680→600→246→240→212→188→186,有界推进中,无,AI贡献关键步骤,SCNT
+L4,L4-04,黎曼零点数值验证,Riemann zeros verification,数论,—,—,zeta函数非平凡零点前10万亿个均在临界线,仅数值验证,已验证超10万亿个零点；数值证据非证明,仅有限验证,无,无,CODEX
+L4,L4-05,孤独跑者计算机辅助,Lonely runner computer-assisted,数论,—,—,用计算机辅助证明更多跑者情形成立,有界推进中,2025-26预印本称推进到15人；待同行评审,有界推进中,无,计算机辅助,OBS
+L4,L4-06,Erdos数据库Lean形式化进度,Erdos formalization in Lean,形式化数学,—,DeepMind / 社区,把Erdos问题陈述与解在Lean中形式化,大规模推进中,1221题中1103题陈述已形式化；518题解经Lean检查,可形式化验证,原悬赏,AI深度参与,ERDA

@@ -1,6 +1,18 @@
 # WorkBuddy 项目内部数据，不开源
 .workbuddy/
 
+# 内部素材 / 构建中间目录（不进仓库）
+.sheet-materials/
+.aihot-search/
+.*.ref/
+
+# 本地测试产物（含真实数据表记录，不入库）
+ai-math-tracker/frontend/*_test.html
+ai-math-tracker/frontend/local_test.html
+ai-math-tracker/frontend/verify.html
+ai-math-tracker/records_raw.json
+*.building-*.xlsx
+
 # 系统 / 编辑器
 .DS_Store
 Thumbs.db

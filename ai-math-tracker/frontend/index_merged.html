@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 数学进展追踪台 · 研究级未解问题</title>
+<script defer src="https://cdn.bootcdn.net/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1d24; --muted:#6b7280; --line:#e5e7eb;
+    --blue:#2563eb; --blue-soft:#eff6ff; --teal:#0d9488; --amber:#d97706; --red:#dc2626; --red-soft:#fef2f2;
+    --green:#16a34a; --purple:#7c3aed; --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:14px}
+  img{max-width:100%;height:auto}
+  .wrap{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px}
+  h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .scope{background:var(--blue-soft);color:var(--blue);border-radius:8px;padding:8px 12px;font-size:12px;max-width:420px}
+  .tabs{display:flex;gap:6px;margin:20px 0 18px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 16px;cursor:pointer;font-size:13px;color:var(--muted)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}
+  .panel.active{display:block}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12px;color:var(--muted)}
+  .kpi .num{font-size:30px;font-weight:700;margin-top:6px;line-height:1}
+  .kpi .hint{font-size:11px;color:var(--muted);margin-top:8px}
+  .kpi.danger .num{color:var(--red)} .kpi.good .num{color:var(--green)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:15px;margin:0 0 14px;font-weight:600}
+  .chartbox{position:relative;height:300px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .toolbar select,.toolbar input,.form input,.form select,.form textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);font-size:13px;font-family:inherit}
+  .toolbar input{flex:1;min-width:160px}
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:500}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;cursor:pointer;user-select:none}
+  tr:hover td{background:#fafbfc}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap}
+  .tag.cn{background:#eff6ff;color:#2563eb} .tag.foreign{background:#f3f4f6;color:#4b5563}
+  .tag.refute{background:var(--red-soft);color:var(--red)} .tag.dispute{background:#fffbeb;color:var(--amber)}
+  .tag.verify{background:#f0fdf4;color:var(--green)} .tag.claim{background:#faf5ff;color:var(--purple)}
+  .tag.proof{background:#ecfeff;color:#0e7490} .tag.counter{background:#fff7ed;color:#c2410c}
+  .tag.partial{background:#f5f3ff;color:#6d28d9}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  .empty,.loading,.error{padding:40px 20px;text-align:center;color:var(--muted)}
+  .error{color:var(--red)}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12px;color:var(--muted);font-weight:500}
+  .field.wide{grid-column:1/-1}
+  .form input,.form select,.form textarea{width:100%}
+  .form textarea{min-height:80px;resize:vertical}
+  .form-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+  .msg{font-size:13px;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none}
+  .msg.ok{display:block;background:#f0fdf4;color:var(--green)} .msg.bad{display:block;background:var(--red-soft);color:var(--red)}
+  .footnote{color:var(--muted);font-size:12px;margin-top:8px}
+  .pill{font-size:11px;background:#f3f4f6;color:var(--muted);border-radius:6px;padding:2px 7px;margin-left:6px}
+  @media(max-width:700px){h1{font-size:20px}.kpi .num{font-size:25px}th,td{padding:8px 6px;font-size:12px}}
+  /* ===== OpenAI 722 专题（作用域隔离） ===== */
+#special{
+    --hero1:#0b1026; --hero2:#1b1b4b; --gold:#fbbf24; --ink:#141824; --muted:#64748b;
+    --line:#e6e9f0; --bg:#f6f7fb; --card:#fff; --blue:#3b5bdb; --red:#dc2626; --amber:#d97706;
+    --green:#0f9d58; --shadow:0 4px 20px rgba(20,24,36,.06);
+  }#special *{box-sizing:border-box}#special .hero{background:linear-gradient(135deg,var(--hero1) 0%,var(--hero2) 100%);color:#fff;padding:54px 24px 70px;position:relative;overflow:hidden}#special .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.22),transparent 65%)}#special .crumb{max-width:1040px;margin:0 auto 26px;font-size:12px;color:#a5b4d4;letter-spacing:.4px}#special .crumb a{color:#a5b4d4;text-decoration:none}#special .crumb a:hover{color:#fff}#special .crumb span{margin:0 8px;color:#4b5b86}#special .hero-in{max-width:1040px;margin:0 auto;position:relative;z-index:1}#special .badge{display:inline-block;border:1px solid rgba(251,191,36,.5);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:20px}#special .hero h1{margin:0;font-size:42px;line-height:1.25;font-weight:800;letter-spacing:-1px}#special .hero h1 em{font-style:normal;color:var(--gold)}#special .hero .lead{margin:18px 0 0;max-width:760px;color:#c7d2e8;font-size:16px}#special .hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:12px;color:#93a4c8}#special .hero .meta b{color:#e2e8f5;font-weight:600}#special .stats{background:#fff;border-bottom:1px solid var(--line)}#special .stat-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:0 24px}#special .stat{padding:24px 8px;text-align:center;border-right:1px solid var(--line)}#special .stat:last-child{border-right:0}#special .stat .n{font-size:34px;font-weight:800;line-height:1;color:var(--blue)}#special .stat .n.gold{color:#b8860b}#special .stat .n.red{color:var(--red)}#special .stat .l{font-size:12px;color:var(--muted);margin-top:8px}#special .wrap{max-width:1040px;margin:0 auto;padding:44px 24px 70px}#special section{margin-bottom:46px}#special .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:10px}#special .sec-h .no{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:1px}#special .sec-h h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.3px}#special .callout{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px;margin:0 0 26px;font-size:14px}#special .callout b{color:#92400e}#special .tl{position:relative;padding-left:26px}#special .tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--red))}#special .tl-item{position:relative;padding:0 0 22px 12px}#special .tl-item:before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue)}#special .tl-item.bad:before{border-color:var(--red)}#special .tl-date{font-size:13px;font-weight:800;color:var(--blue)}#special .tl-item.bad .tl-date{color:var(--red)}#special .tl-body{font-size:14px;color:#334155;margin-top:4px}#special .cat{margin-bottom:14px}#special .cat-h{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}#special .cat-h .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}#special .chips{display:flex;flex-wrap:wrap;gap:8px}#special .chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:var(--shadow)}#special .chip.flag{border-color:#fecaca;background:#fff7f7;color:#991b1b}#special .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}#special .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}#special .card h3{margin:0 0 12px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}#special .card h3 .ic{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:#eef2ff;color:var(--blue)}#special .card.red h3 .ic{background:#fef2f2;color:var(--red)}#special .card ul{margin:0;padding-left:18px}#special .card li{margin-bottom:8px;font-size:14px;color:#334155}#special .card li b{color:var(--ink)}#special .quote{background:#f8fafc;border-left:3px solid var(--muted);padding:10px 14px;margin:12px 0 0;font-size:13px;color:#475569;font-style:italic}#special .ladder{display:flex;flex-wrap:wrap;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}#special .step{flex:1;min-width:150px;padding:18px 16px;border-right:1px solid var(--line);position:relative}#special .step:last-child{border-right:0}#special .step .s-no{font-size:11px;color:var(--muted);letter-spacing:1px}#special .step .s-t{font-size:14px;font-weight:700;margin:6px 0 4px}#special .step .s-d{font-size:12px;color:var(--muted)}#special .step.on{background:#f0fdf4}#special .step.on .s-t{color:var(--green)}#special .src{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}#special .src h3{margin:0 0 10px;font-size:15px}#special .src ol{margin:0;padding-left:20px}#special .src li{font-size:13px;margin-bottom:8px;word-break:break-all}#special .src a{color:var(--blue);text-decoration:none}#special .src a:hover{text-decoration:underline}#special .src .access{color:var(--muted);font-size:12px}#special .foot{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}#special .foot a{color:var(--blue);text-decoration:none}@media(max-width:640px){#special .hero h1{font-size:30px}#special .hero{padding:40px 20px 54px}#special .wrap{padding:32px 18px 56px}#special .sec-h h2{font-size:19px}#special .stat .n{font-size:27px}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>AI 数学进展追踪台</h1>
+      <div class="sub">研究级未解问题 · 国内外 AI 公司「宣称证明」与「被否定」持续追踪 · 数据截止 2026-12-20</div>
+    </div>
+    <div class="scope"><b>口径</b>：只统计公开未证明的研究级难题（千禧年七题、著名猜想、Erdős/OEIS 题库）。<b>不含</b> IMO/AIME 等竞赛题，不含已证定理的形式化。</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="dash">总览看板</button>
+    <button class="tab" data-tab="list">全部记录</button>
+    <button class="tab" data-tab="entry">录入新进展</button>
+    <button class="tab" data-tab="special">722 专题</button>
+  </div>
+
+  <!-- 看板 -->
+  <section class="panel active" id="dash">
+    <div class="kpis">
+      <div class="kpi"><div class="label">研究级宣称总数</div><div class="num" id="kpiTotal">—</div><div class="hint">可点名 + 批量条目</div></div>
+      <div class="kpi danger"><div class="label">被人类否定 / 撤回</div><div class="num" id="kpiRefuted">—</div><div class="hint">铁证 8 + 争议 2</div></div>
+      <div class="kpi"><div class="label">否定率</div><div class="num" id="kpiRate">—</div><div class="hint">被否定 ÷ 总数</div></div>
+      <div class="kpi good"><div class="label">国外 / 国内</div><div class="num" id="kpiRegion">—</div><div class="hint">海外机构 : 中国机构</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>各公司宣称数 <span class="pill">红=含被否定</span></h2><div class="chartbox"><canvas id="chartCompany" role="img" aria-label="各公司宣称数柱状图">各公司宣称数</canvas></div></div>
+      <div class="card"><h2>验证状态分布</h2><div class="chartbox"><canvas id="chartStatus" role="img" aria-label="验证状态分布环形图">验证状态分布</canvas></div></div>
+      <div class="card"><h2>逐月宣称趋势 <span class="pill">2026</span></h2><div class="chartbox"><canvas id="chartMonth" role="img" aria-label="逐月宣称趋势折线图">逐月趋势</canvas></div></div>
+      <div class="card"><h2>问题类别构成</h2><div class="chartbox"><canvas id="chartCategory" role="img" aria-label="问题类别构成柱状图">问题类别</canvas></div></div>
+    </div>
+    <div class="footnote">口径说明：状态分为「官方宣称 / Lean 形式化 / 专家核验 / 被否定 / 争议中 / 待核实」。「被否定」含明确驳回、撤回、降级为文献检索；「争议中」指数学界尚无共识。官方宣称 ≠ 学术成立。</div>
+  </section>
+
+  <!-- 明细 -->
+  <section class="panel" id="list">
+    <div class="toolbar">
+      <select id="fCompany"><option value="">全部公司</option></select>
+      <select id="fRegion"><option value="">全部地区</option></select>
+      <select id="fStatus"><option value="">全部状态</option></select>
+      <select id="fType"><option value="">全部宣称类型</option></select>
+      <input id="fSearch" type="search" placeholder="搜索问题名称 / 备注…">
+      <button class="btn ghost" id="btnReset">重置</button>
+      <span class="pill" id="listCount">—</span>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <div id="listState" class="loading">正在加载数据…</div>
+      <table id="dataTable" style="display:none">
+        <thead><tr>
+          <th data-sort="日期">日期 ↓</th><th data-sort="公司">公司</th><th data-sort="地区">地区</th>
+          <th data-sort="问题名称">问题 / 猜想</th><th data-sort="问题类别">类别</th><th data-sort="宣称类型">类型</th>
+          <th data-sort="验证状态">验证状态</th><th>来源</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 录入 -->
+  <section class="panel" id="entry">
+    <div class="card">
+      <h2>录入一条新进展</h2>
+      <div class="msg" id="formMsg"></div>
+      <form class="form" id="entryForm">
+        <div class="field"><label>公司 / 机构 *</label><select name="公司" data-sp-bindable="database" data-sp-database-id="db:math_claims" required><option value="">请选择</option></select></div>
+        <div class="field"><label>地区 *</label><select name="地区" required><option value="">请选择</option></select></div>
+        <div class="field"><label>日期 *</label><input name="日期" type="date" required></div>
+        <div class="field"><label>问题类别</label><select name="问题类别"><option value="">请选择</option></select></div>
+        <div class="field"><label>宣称类型 *</label><select name="宣称类型" required><option value="">请选择</option></select></div>
+        <div class="field"><label>验证状态 *</label><select name="验证状态" required><option value="">请选择</option></select></div>
+        <div class="field wide"><label>问题 / 猜想名称 *</label><input name="问题名称" required placeholder="如：Erdős 单位距离猜想"></div>
+        <div class="field"><label>悬置年限</label><input name="悬置年限" type="number" min="0" placeholder="如 80"></div>
+        <div class="field"><label>来源链接</label><input name="来源链接" type="url" placeholder="https://…"></div>
+        <div class="field wide"><label>备注 / 核验说明</label><textarea name="备注" placeholder="谁核验的？是否形式化？有何争议？"></textarea></div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">提交入库</button>
+          <button class="btn ghost" type="button" id="btnClear">清空草稿</button>
+          <span class="pill">提交后看板实时更新</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 722 专题 -->
+  <section class="panel" id="special">
+<div class="hero">
+  <div class="crumb"><a href="#" data-goto="dash">AI 数学进展追踪台</a><span>›</span>特别专题<span>›</span>OpenAI 722 事件</div>
+  <div class="hero-in">
+    <div class="badge">特别专题 · SPECIAL REPORT</div>
+    <h1>一次性宣称 <em>722</em> 篇数学手稿<br>史上最大规模 AI 数学宣称事件</h1>
+    <p class="lead">2026 年 10 月 6 日，OpenAI 在 GitHub 批量发布 722 篇数学手稿，覆盖 372 个问题族——从 Hilbert 第十问题到矩阵乘法指数。这是 AI 公司有史以来最大胆的一次研究级数学宣称，也是「宣称」与「验证」张力最集中的样本。</p>
+    <div class="meta">
+      <span><b>主体</b>　OpenAI</span>
+      <span><b>时间</b>　2026-10-06</span>
+      <span><b>载体</b>　GitHub 公开仓库</span>
+      <span><b>口径</b>　研究级未解问题，不含竞赛题</span>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-in">
+    <div class="stat"><div class="n">722</div><div class="l">篇数学手稿</div></div>
+    <div class="stat"><div class="n">372</div><div class="l">个问题族</div></div>
+    <div class="stat"><div class="n gold">~42%</div><div class="l">核心成果附 Lean</div></div>
+    <div class="stat"><div class="n red">3</div><div class="l">篇手稿撤回</div></div>
+    <div class="stat"><div class="n red">14</div><div class="l">篇手稿修订</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="callout">
+    <b>先说清楚这件事的性质：</b>这是 <b>公司官方宣称</b>，不是数学界认证。发布时未运行检查器，官方承认「未形式化部分可能有问题」；次日即撤回 3 篇、修订 14 篇。本页按「AI 公司自己宣称证明」口径收录——公司敢公开宣称有声誉成本，但也必须同时看到它经不起逐行核验的部分。
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>事件时间线</h2></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2026-10-06　发布</div>
+        <div class="tl-body">OpenAI 在 GitHub 一次性放出 <b>722 篇手稿 / 372 个问题族</b>，覆盖数论、代数几何、分析、群论、计算复杂性等。约 42% 核心成果带 Lean 形式化，其余未形式化；发布时未运行检查器。</div>
+      </div>
+      <div class="tl-item bad">
+        <div class="tl-date">2026-10-07　撤回与修订</div>
+        <div class="tl-body">次日撤回 <b>3 篇</b>涉 Hodge 猜想的手稿——符号错误（-1 记成 +1），依赖构造另两篇一并撤回；同时修订 <b>14 篇</b>。Lekili / Sheridan 指出正负自交约定弄反，非简单可修。</div>
+      </div>
+      <div class="tl-item bad">
+        <div class="tl-date">随后　质量争议</div>
+        <div class="tl-body">官方承认「未形式化部分可能有问题」；Connes 刚性猜想反例（八月的十项进展之一）被 Nielsen 逐行驳回——「AI 证对了每句话，但已跟原猜想无关」。语义错位成为主要失败模式，而非算术错误。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">持续　数学界消化中</div>
+        <div class="tl-body">克雷研究所截至 12 月 4 日未认定任何千禧年问题因此获解。大量成果停留在「宣称」或「Lean 形式化」台阶，尚未走完独立复核 → 数学界接受。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>代表问题清单（可点名部分）</h2></div>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:14px">722 篇手稿无公开逐条清单，以下为报告中可点名的代表问题，按领域归类。带红框者为已被撤回 / 驳回的条目。</p>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>数论与代数学</div><div class="chips">
+      <div class="chip">Hilbert 第十问题 over ℚ</div>
+      <div class="chip">Catalan 常数无理性</div>
+      <div class="chip">Kaplansky 零因子反例</div>
+      <div class="chip">Wall D(2) 反例</div>
+      <div class="chip">ζ 奇值代数独立</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>代数几何</div><div class="chips">
+      <div class="chip">CM 阿贝尔簇有理 Hodge</div>
+      <div class="chip flag">Hodge 猜想相关 3 篇（已撤回）</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>群论与组合</div><div class="chips">
+      <div class="chip">非 sofic 群</div>
+      <div class="chip">Hilbert–Smith 全维</div>
+      <div class="chip">自由群因子同构</div>
+      <div class="chip">唯一游戏猜想</div>
+      <div class="chip">Hadwiger 反例</div>
+      <div class="chip flag">Connes 刚性反例（被驳回）</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>计算复杂性</div><div class="chips">
+      <div class="chip">矩阵乘法指数 ω ≤ 9/4</div>
+      <div class="chip">ETH 否证</div>
+      <div class="chip">VP ≠ VNP</div>
+      <div class="chip">算术电路下界</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>分析与其他</div><div class="chips">
+      <div class="chip">Kakeya 极大函数</div>
+      <div class="chip">球堆积 / 码界</div>
+      <div class="chip">多色 Ramsey #183</div>
+      <div class="chip">Erdős #146 / #180</div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>为什么这件事值得单独立页</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="ic">↑</span>规模空前</h3>
+        <ul>
+          <li><b>372 个问题族</b>一次性覆盖，超过任何单家机构一年的公开宣称量。</li>
+          <li>从千禧年级（Hodge、Hilbert）到复杂性核心（VP≠VNP、ETH），跨度极大。</li>
+          <li>把「AI 做研究」从单题演示推进到<b>批量生产</b>的量级。</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3><span class="ic">!</span>质量存疑</h3>
+        <ul>
+          <li>约 <b>42%</b> 有 Lean，其余未形式化；官方明说「可能有问题」。</li>
+          <li>发布时<b>未运行检查器</b>——先放出、后校验。</li>
+          <li>次日撤回 3 篇、修订 14 篇；Hodge 手稿符号约定弄反，非简单可修。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3><span class="ic">◎</span>核心教训：失败模式是「语义错位」，不是算错</h3>
+      <p style="margin:0;font-size:14px;color:#334155">Lean 形式化通过 ≠ 证明了原猜想。Connes 刚性反例中，形式命题与原猜想不对齐；Navier–Stokes 的自然语言稿与 Lean 稿出现 m+4 / m+5 不一致。代码通过不等于论文通过——这是理解这批成果最关键的一把尺子。</p>
+      <div class="quote">「AI 证对了每句话，但已跟原猜想无关。」——Nielsen 逐行复核 3.7 万行 Lean 后的评价</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>证据台阶：这批成果停在哪一级</h2></div>
+    <div class="ladder">
+      <div class="step"><div class="s-no">STEP 1</div><div class="s-t">公司官方宣称</div><div class="s-d">这批全部到达</div></div>
+      <div class="step on"><div class="s-no">STEP 2</div><div class="s-t">Lean 形式化</div><div class="s-d">约 42% 到达</div></div>
+      <div class="step"><div class="s-no">STEP 3</div><div class="s-t">独立复核</div><div class="s-d">少数到达</div></div>
+      <div class="step"><div class="s-no">STEP 4</div><div class="s-t">数学界接受</div><div class="s-d">尚未到达</div></div>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">口径提醒：「官方宣称」是公司的自我陈述，有声誉成本但也可能出错；「被否定」含明确驳回、撤回、降级为文献检索；「争议中」指数学界尚无共识。官方宣称 ≠ 学术成立。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>来源与访问日期</h2></div>
+    <div class="src">
+      <h3>原始出处（网址原样保留）</h3>
+      <ol>
+        <li>OpenAI 十项进展公告：<a href="https://openai.com/index/ten-advances-in-mathematics/" target="_blank" rel="noopener">https://openai.com/index/ten-advances-in-mathematics/</a></li>
+        <li>OpenAI GitHub 数学仓库：<a href="https://github.com/openai/math" target="_blank" rel="noopener">https://github.com/openai/math</a></li>
+        <li>Navier–Stokes 中文公告：<a href="https://openai.com/zh-Hans-CN/index/navier-stokes-solution/" target="_blank" rel="noopener">https://openai.com/zh-Hans-CN/index/navier-stokes-solution/</a></li>
+        <li>稿码不一致（剑桥/KCL 团队）：arXiv:2610.08144</li>
+        <li>澎湃《2026，AI 给数学家带来危机》：<a href="https://www.thepaper.cn/newsDetail_forward_33635526" target="_blank" rel="noopener">https://www.thepaper.cn/newsDetail_forward_33635526</a></li>
+      </ol>
+      <p class="access" style="margin:14px 0 0">访问日期：2026-12-20 · 数据口径与逐条明细见追踪台「AI 大模型 2026 数学突破调研 v2.0」报告。722 篇手稿无公开逐条清单，本页代表问题从可点名记录中抽取，非完整枚举。</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>AI 数学进展追踪台 · 特别专题 · 2026-12-21</span>
+    <span><a href="#" data-goto="dash">← 返回追踪台看板</a></span>
+  </div>
+
+</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var smart = window.__SMART_PAGE__;
+  var db = smart && smart.database;
+  var DATABASE_ID = 'db:math_claims';
+  var allRows = [];
+  var SCHEMA_OPTIONS = {};
+  var charts = {};
+  var sortField = '日期', sortDir = -1;
+
+  var SELECT_FIELDS = ['公司','地区','问题类别','宣称类型','验证状态'];
+  var OPTION_SETS = {
+    '公司':[['OpenAI','OpenAI'],['Google DeepMind','Google DeepMind'],['Anthropic','Anthropic'],['xAI','xAI'],['腾讯混元','腾讯混元'],['字节 Seed','字节 Seed'],['阿里通义','阿里通义'],['Kimi 月之暗面','Kimi 月之暗面'],['DeepSeek','DeepSeek'],['智谱 GLM','智谱 GLM'],['其他','其他']],
+    '地区':[['国外','国外'],['国内','国内']],
+    '问题类别':[['千禧年大奖','千禧年大奖'],['著名猜想','著名猜想'],['Erdős/OEIS','Erdős/OEIS'],['经典清单','经典清单'],['其他开放问题','其他开放问题']],
+    '宣称类型':[['宣称证明','宣称证明'],['宣称反例','宣称反例'],['部分进展','部分进展']],
+    '验证状态':[['官方宣称','官方宣称'],['Lean形式化','Lean形式化'],['专家核验','专家核验'],['被否定','被否定'],['争议中','争议中'],['待核实','待核实']]
+  };
+
+  function val(row, field){
+    var v = row[field];
+    if(v==null) return '';
+    if(typeof v === 'object'){
+      if(Array.isArray(v)) return v.map(function(x){return x && (x.text||x.name)||'';}).join(',');
+      if('text' in v) return v.text;
+      if('link' in v) return v.link;
+    }
+    return String(v);
+  }
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  function escapeHtml(s){return esc(s);}
+  function byId(id){return document.getElementById(id);}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  function tagSpan(cls,text){return el('span','tag '+cls,text);}
+
+  function boot(){
+    document.querySelectorAll('.tab').forEach(function(t){
+      t.addEventListener('click',function(){
+        document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+        document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+        t.classList.add('active');
+        byId(t.getAttribute('data-tab')).classList.add('active');
+        window.scrollTo(0,0);
+        if(t.getAttribute('data-tab')==='dash') renderCharts();
+      });
+    });
+    document.querySelectorAll('[data-goto]').forEach(function(a){
+      a.addEventListener('click',function(ev){
+        ev.preventDefault();
+        var target=a.getAttribute('data-goto');
+        var t=document.querySelector('.tab[data-tab="'+target+'"]');
+        if(t)t.click();
+      });
+    });
+    if(!db){
+      byId('listState').className='error';
+      byId('listState').textContent='数据服务不可用：当前环境未注入数据SDK，请通过 WorkBuddy 托管页面访问。';
+      return;
+    }
+    loadSchemaThenData();
+    bindForm();
+    bindFilters();
+  }
+
+  function loadSchemaThenData(){
+    var p = db.getSchema ? db.getSchema({databaseId:DATABASE_ID}) : Promise.resolve({properties:[]});
+    Promise.resolve(p).catch(function(){return {properties:[]};}).then(function(schema){
+      (schema.properties||[]).forEach(function(f){
+        if(f.type==='select'||f.type==='multi_select'){
+          SCHEMA_OPTIONS[f.name]=(f.config&&f.config.options)||[];
+        }
+      });
+      // 用真实 schema 的选项覆盖默认（若有），否则用内置集合填充表单
+      SELECT_FIELDS.forEach(function(field){
+        var opts = SCHEMA_OPTIONS[field];
+        var pairs = (opts&&opts.length)?opts.map(function(o){return [o.text,o.id||o.text];}):OPTION_SETS[field];
+        fillSelect('entryForm',field,pairs,true);
+      });
+      loadAll();
+      fillFilter('fCompany','公司'); fillFilter('fRegion','地区');
+      fillFilter('fStatus','验证状态'); fillFilter('fType','宣称类型');
+      restoreDraft();
+    });
+  }
+
+  function fillSelect(formName, field, pairs, keepFirst){
+    var form = byId(formName); if(!form) return;
+    var el = form.querySelector('[name="'+field+'"]'); if(!el) return;
+    while(el.firstChild) el.removeChild(el.firstChild);
+    if(keepFirst){var o0=document.createElement('option');o0.value='';o0.textContent='请选择';el.appendChild(o0);}
+    pairs.forEach(function(pr){
+      var o=document.createElement('option');o.value=pr[1];o.textContent=pr[0];el.appendChild(o);
+    });
+  }
+  function fillFilter(id, field){
+    var el=byId(id); if(!el) return;
+    var opts=SCHEMA_OPTIONS[field];
+    var pairs=(opts&&opts.length)?opts.map(function(o){return [o.text,o.id||o.text];}):OPTION_SETS[field];
+    pairs.forEach(function(pr){var o=document.createElement('option');o.value=pr[0];o.textContent=pr[0];el.appendChild(o);});
+  }
+
+  function loadAll(cursor, acc, guard){
+    acc=acc||[]; guard=guard||0;
+    if(guard>100){finishLoad(acc);return;}
+    var pr;
+    try{pr=db.query({databaseId:DATABASE_ID,pageSize:200,sorts:[{property:'日期',direction:'descending'}],startCursor:cursor});}catch(e){showListError(e);return;}
+    Promise.resolve(pr).then(function(res){
+      acc=acc.concat(res.results||[]);
+      var next=res.nextCursor;
+      if(res.hasMore&&next&&next!==cursor&&(res.results||[]).length){loadAll(next,acc,guard+1);}
+      else finishLoad(acc);
+    }).catch(showListError);
+  }
+  function showListError(err){
+    console.error('[database] 加载失败:',err);
+    byId('listState').className='error';
+    byId('listState').textContent='数据加载失败：'+(err&&err.message||'请稍后重试');
+  }
+  function finishLoad(rows){
+    allRows=rows||[];
+    byId('listState').style.display='none';
+    byId('dataTable').style.display='';
+    renderTable(); renderCharts(); renderKPIs();
+  }
+
+  function renderKPIs(){
+    var total=allRows.length;
+    var refuted=allRows.filter(function(r){return val(r,'验证状态')==='被否定';}).length;
+    var foreign=allRows.filter(function(r){return val(r,'地区')==='国外';}).length;
+    var china=allRows.filter(function(r){return val(r,'地区')==='国内';}).length;
+    byId('kpiTotal').textContent=total;
+    byId('kpiRefuted').textContent=refuted;
+    byId('kpiRate').textContent=(total?Math.round(refuted/total*100):0)+'%';
+    byId('kpiRegion').textContent=foreign+' / '+china;
+  }
+
+  function groupCount(field){
+    var m={}; allRows.forEach(function(r){var k=val(r,field)||'未标注';m[k]=(m[k]||0)+1;});
+    return Object.keys(m).map(function(k){return [k,m[k]];}).sort(function(a,b){return b[1]-a[1];});
+  }
+  function statusTag(s){
+    var cls='claim';
+    if(s==='被否定')cls='refute'; else if(s==='争议中')cls='dispute';
+    else if(s==='专家核验'||s==='Lean形式化')cls='verify';
+    else if(s==='宣称证明')cls='proof'; else if(s==='宣称反例')cls='counter'; else if(s==='部分进展')cls='partial';
+    return tagSpan(cls,s);
+  }
+  function typeTag(t){
+    var cls=t==='宣称反例'?'counter':t==='部分进展'?'partial':'proof';
+    return tagSpan(cls,t);
+  }
+
+  function renderCharts(){
+    if(typeof Chart==='undefined') return;
+    var gridColor='rgba(120,120,140,.12)', tickColor='#6b7280';
+    function mk(id,cfg){var c=byId(id);if(!c)return;if(charts[id])charts[id].destroy();charts[id]=new Chart(c.getContext('2d'),cfg);}
+    Chart.defaults.font.family='-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif';
+    Chart.defaults.color=tickColor;
+
+    var comp=groupCount('公司');
+    mk('chartCompany',{type:'bar',data:{labels:comp.map(function(x){return x[0];}),datasets:[{label:'宣称数',data:comp.map(function(x){return x[1];}),backgroundColor:'#2563eb',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tickColor,maxRotation:45,minRotation:0},grid:{display:false}},y:{beginAtZero:true,ticks:{stepSize:1,color:tickColor},grid:{color:gridColor}}}}});
+
+    var st=groupCount('验证状态');
+    var stColor={'被否定':'#dc2626','争议中':'#d97706','专家核验':'#16a34a','Lean形式化':'#0d9488','官方宣称':'#7c3aed','待核实':'#9ca3af'};
+    mk('chartStatus',{type:'doughnut',data:{labels:st.map(function(x){return x[0];}),datasets:[{data:st.map(function(x){return x[1];}),backgroundColor:st.map(function(x){return stColor[x[0]]||'#9ca3af';}),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:tickColor,boxWidth:12,font:{size:11}}}}}});
+
+    var mm={}; allRows.forEach(function(r){var d=val(r,'日期').slice(0,7);if(d)mm[d]=(mm[d]||0)+1;});
+    var months=Object.keys(mm).sort();
+    mk('chartMonth',{type:'line',data:{labels:months,datasets:[{label:'宣称数',data:months.map(function(k){return mm[k];}),borderColor:'#0d9488',backgroundColor:'rgba(13,148,136,.12)',fill:true,tension:.3,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tickColor,maxRotation:45},grid:{display:false}},y:{beginAtZero:true,ticks:{stepSize:1,color:tickColor},grid:{color:gridColor}}}}});
+
+    var cat=groupCount('问题类别');
+    mk('chartCategory',{type:'bar',data:{labels:cat.map(function(x){return x[0];}),datasets:[{label:'数量',data:cat.map(function(x){return x[1];}),backgroundColor:'#7c3aed',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{stepSize:1,color:tickColor},grid:{color:gridColor}},y:{ticks:{color:tickColor},grid:{display:false}}}}});
+  }
+
+  function filtered(){
+    var c=byId('fCompany').value,rg=byId('fRegion').value,st=byId('fStatus').value,ty=byId('fType').value;
+    var q=byId('fSearch').value.trim().toLowerCase();
+    return allRows.filter(function(r){
+      if(c&&val(r,'公司')!==c)return false;
+      if(rg&&val(r,'地区')!==rg)return false;
+      if(st&&val(r,'验证状态')!==st)return false;
+      if(ty&&val(r,'宣称类型')!==ty)return false;
+      if(q){var hay=(val(r,'问题名称')+' '+val(r,'备注')).toLowerCase();if(hay.indexOf(q)===-1)return false;}
+      return true;
+    });
+  }
+  function renderTable(){
+    var rows=filtered();
+    rows.sort(function(a,b){
+      var av=val(a,sortField),bv=val(b,sortField);
+      if(av<bv)return -1*sortDir; if(av>bv)return 1*sortDir; return 0;
+    });
+    byId('listCount').textContent='共 '+rows.length+' 条';
+    var tb=byId('tbody'); tb.innerHTML='';
+    if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="empty">无匹配记录</td></tr>';return;}
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      var years=val(r,'悬置年限');
+      tr.appendChild(el('td',null,val(r,'日期').slice(0,10)));
+      tr.appendChild(el('td',null,val(r,'公司')));
+      var region=val(r,'地区');
+      var tdRegion=el('td'); tdRegion.appendChild(tagSpan(region==='国内'?'cn':'foreign',region)); tr.appendChild(tdRegion);
+      var tdName=el('td',null,val(r,'问题名称'));
+      if(years){tdName.appendChild(document.createTextNode(' '));tdName.appendChild(el('span','pill','悬'+years+'年'));}
+      tr.appendChild(tdName);
+      tr.appendChild(el('td',null,val(r,'问题类别')));
+      var tdType=el('td'); tdType.appendChild(typeTag(val(r,'宣称类型'))); tr.appendChild(tdType);
+      var tdStatus=el('td'); tdStatus.appendChild(statusTag(val(r,'验证状态'))); tr.appendChild(tdStatus);
+      var src=val(r,'来源链接'); var tdSrc=el('td');
+      if(src){var a=el('a',null,'链接');a.href=src;a.target='_blank';a.rel='noopener';tdSrc.appendChild(a);}else{tdSrc.textContent='—';}
+      tr.appendChild(tdSrc);
+      tb.appendChild(tr);
+    });
+  }
+  function bindFilters(){
+    ['fCompany','fRegion','fStatus','fType'].forEach(function(id){byId(id).addEventListener('change',renderTable);});
+    byId('fSearch').addEventListener('input',renderTable);
+    byId('btnReset').addEventListener('click',function(){['fCompany','fRegion','fStatus','fType'].forEach(function(id){byId(id).value='';});byId('fSearch').value='';renderTable();});
+    document.querySelectorAll('th[data-sort]').forEach(function(th){
+      th.addEventListener('click',function(){var f=th.getAttribute('data-sort');sortDir=(sortField===f)?-1*sortDir:-1;sortField=f;renderTable();});
+    });
+  }
+
+  function bindForm(){
+    var form=byId('entryForm');
+    form.addEventListener('input',debounce(saveDraft,300));
+    form.addEventListener('change',debounce(saveDraft,300));
+    byId('btnClear').addEventListener('click',function(){try{localStorage.removeItem('amath_draft');}catch(e){}form.reset();showMsg('','ok');});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=form.querySelector('[type=submit]'); if(btn){btn.disabled=true;btn.textContent='提交中…';}
+      var props={};
+      var fields={'公司':'select','地区':'select','日期':'date','问题类别':'select','宣称类型':'select','验证状态':'select','问题名称':'text','悬置年限':'number','备注':'text'};
+      Object.keys(fields).forEach(function(f){
+        var el=form.querySelector('[name="'+f+'"]'); if(!el)return; var v=el.value;
+        if(!v)return;
+        var t=fields[f];
+        if(t==='number'){ props[f]={number:parseFloat(v)}; }
+        else { var pv={}; pv[t]=v; props[f]=pv; }
+      });
+      var urlEl=form.querySelector('[name="来源链接"]');
+      if(urlEl&&urlEl.value){props['来源链接']={url:{text:'来源',link:urlEl.value}};}
+      var pr; try{pr=db.addRecord({databaseId:DATABASE_ID,properties:props});}catch(err){fail(err);return;}
+      Promise.resolve(pr).then(function(){
+        try{localStorage.removeItem('amath_draft');}catch(e){}
+        form.reset();showMsg('已入库！看板与明细已刷新。','ok');
+        loadAll();
+      }).catch(fail).then(function(){if(btn){btn.disabled=false;btn.textContent='提交入库';}});
+      function fail(err){console.error('[database] 提交失败:',err);showMsg('提交失败：'+(err&&err.message||'请稍后重试')+'（草稿已保留）','bad');if(btn){btn.disabled=false;btn.textContent='提交入库';}}
+    });
+  }
+  function showMsg(text,kind){var m=byId('formMsg');m.className='msg '+(kind||'ok');m.textContent=text;if(!text)m.className='msg';}
+  function debounce(fn,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){fn.apply(c,a);},ms);};}
+  function saveDraft(){
+    var form=byId('entryForm');var d={};
+    Array.prototype.forEach.call(form.querySelectorAll('[name]'),function(el){if(el.name!=='来源链接'||el.value)d[el.name]=el.value;});
+    try{localStorage.setItem('amath_draft',JSON.stringify(d));}catch(e){}
+  }
+  function restoreDraft(){
+    var form=byId('entryForm');var d;try{d=JSON.parse(localStorage.getItem('amath_draft')||'{}');}catch(e){}
+    Object.keys(d||{}).forEach(function(k){var el=form.querySelector('[name="'+k+'"]');if(el)el.value=d[k];});
+  }
+
+  boot();
+  // defer 的 Chart.js 可能在数据加载后才就绪，补一次渲染兜底
+  window.addEventListener('load',function(){ if(typeof Chart!=='undefined') renderCharts(); });
+})();
+</script>
+</body>
+</html>

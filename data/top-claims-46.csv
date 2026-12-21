@@ -1,0 +1,47 @@
+﻿序号,月份,国内外,主体/机构,公开未证明问题,宣称数量(题),状态,否定撤回数(件),否定方,宣称到否定间隔(天),口径与证据说明,来源,是否计入主口径,数据类型
+1,2026-01,国外,（旁证，不计入主口径）,1 个 Erdős 问题（剑桥本科生 + GPT-5.2/Harmonic Aristotle）,0,主体非机构官方宣称,0,,0,首个被社区记录的自主 AI 解决 Erdős 问题；主体为个人研究者，未计入,airesearchcenter.org/insights/erdos-verification-constraint,否,旁证
+2,2026-04,国内,北大 AI4Math（高校团队）,交换代数 Anderson 猜想,1,S1 已核验,0,,0,约 1.9 万行 Lean 4，效率≥10× 资深 Lean 专家；主体放宽到高校 AI 团队,stdaily.com 2026-04/06,是（放宽口径）,主口径
+3,2026-05,国外,OpenAI,Erdős 1946 单位距离猜想（1946，80 年）,1,S1 已核验,0,,0,官方博客 + 9 位数学家联署评述，Gowers 称可投 Annals；Sawin 细化 δ=0.014,arex-research.com；thepaper.cn；airesearchcenter.org,是,主口径
+4,2026-05,国外,Google / DeepMind,9 个 Erdős 开放问题（2 个悬置>50 年）,9,S1 已核验,0,,0,5月为单位距离公布后两日的首次预告；10/8 Science 论文为正式发表，不重复计数,airesearchcenter.org；stdaily.com 2026-10/12,否（Erdős 清扫）,Erdős 清扫
+5,2026-07,国外,Anthropic（Levent Alpöge + Claude Fable 5）,雅可比猜想（1939，87 年）三维反例,1,S1 已核验,0,,0,三行公式反例，数学家当日内复核、SymPy 独立脚本验证，几天内形式化；陶哲轩重构解释,DeepTech 深科技；CMS Notes 2026-09,是,主口径
+6,2026-07,国外,AI 辅助生成 Lean 代码（Ramana Kumar）,考拉兹猜想「推翻」宣称,1,S3 被否定,1,Kiran Gopinathan + Lean 官方团队,3,7/25 代码通过 Lean；3 天后构造出让 Lean 接受「假」的证明，定位为 Lean 4 内核嵌套归纳类型漏洞，猜想未被推翻,人民日报客户端 rmharticle/30053569497,是（反面案例）,否定线
+7,2026-09,国外,OpenAI,Navier–Stokes 存在性与光滑性（千禧年难题，外力条件下爆破）,1,S3 被否定,1,Bastounis/Circelli/Hansen（arXiv）,28,9/8 公司独立署名发布、约 1 万智能体 88h；10/6《Navier–Stokes lost in translation》指出自然语言与 Lean 至少两处不一致（引理8.6 m+4 vs m+5）；11/2 克雷官网仍未列为已解决,人民网 2026-10/16；中科院物理所/网易 2026-11/07；OpenAI 官方说明,是,主口径+否定线
+8,2026-10,国外,OpenAI,722 篇数学手稿 / 372 结果族（含准黎曼猜想、四维挂谷等）,0,批量层单列,3,OpenAI 自行勘误（错误被发现）,1,不计入逐条主口径，另设批量漏斗图；10/7 撤回 3 篇 Hodge 猜想相关（符号错误），修订 14 篇、更新引用 13 篇，722→719；300/719≈42% 主结果已形式化。补：Trellner 报告称仅 162/722 篇附 Lean 形式化，与 42% 口径有出入，需注明,人民网 2026-10/16；机器之心；澎湃 2026-10；thepaper 34229550；trellner.com/reports/openai-maths-results-need-full-logs,否（批量层）,批量层
+9,2026-10,国外,DeepMind AlphaProof Nexus,44 个 OEIS 开放猜想,44,S1 已核验,0,,0,Science 10/8 + 全部 Lean 验证；同论文 9 个 Erdős 已在 5 月预告计入，避免重复,stdaily.com 2026-10/12；新华网,否（OEIS 排除）,OEIS 清扫
+10,2026-10,国外,OpenAI,全维 Kakeya/Stein 限制猜想、ETH 推翻,2,S2 待核验,0,,0,10/18 得证、10/19 完成 Lean；报告标注证据 C，未宣布解决质量间隙,科普中国；原调研报告,是,主口径
+11,2026-10,国内,上海 AI Lab 书生-S2 + 许地生团队,三维 Ghys 猜想（30+ 年）,1,S1 已核验,0,,0,人机协同，首轮 400 页推导，多轮交互后完整解决；arXiv 预印本 + GitHub 代码公开,sciencenet 2026-10；腾讯新闻 2026-12-19,是,主口径
+12,2026-11,国外,Anthropic（Alpöge + Claude）,黎曼猜想/广义黎曼猜想（1859，167 年）,1,S3 被否定（存争议，见说明）,1,J. L. Nielsen（PhilArchive）,1,"11/20 宣称，1700 万行 Lean / 175187 模块；Nielsen 指出 anyGeometry 恒真(24 文件/118 次)、geoDegenerate 退化模型、hExpl6 高度函数 rfl 空壳，判为同义反复。注：Lean FRO 与 Mathlib Initiative 11/21 曾发验证通过声明，学界存在分歧。补：克雷研究所 12/4 将状态由 Unsolved 改为 Active（待验证），丘成桐称""数学进入新纪元""、梅纳德 98-99% 把握、Sutherland 独立编译通过；用户资料分析文本明确""黎曼是质疑但未否定/争议中""，与表格""S3 被否定""矛盾，本库按""争议中（未撤回）""归类",平行智能/网易；光明网 2026-11/24；nrb.bg；中山日报 2026-12-07；中国新闻周刊 2026-11-22；科技日报 2026-11/24；百度百科词条,是,主口径+争议
+13,2026-12,国外,OpenAI GPT-6.3 Astra,10 个长期未解问题（非 sofic 群、Connes 刚性猜想、Ehrhart 体积猜想、3 个 Erdős 等）,10,9 项 S2 + 1 项 S3,1,J. L. Nielsen,1,249 页手稿 + Lean 4 证书，仓库 sorry 数为 0，算力约 $2000；Connes 反例次日被逐行核查 37000 行 Lean 后驳回（构造的群不满足 ICC 与性质(T)）；其余若干证明被数学家找到 bug，数量未披露,顶端新闻 145ED5E740B84975；singularity.kiwi；百度百科 Astra,是,主口径+否定线
+14,2026-12,国外,Anthropic（Alpöge + Claude，匿名同事）,8 项数论成果（abc 猜想、Vojta、有效 Mordell、Zilber–Pink、GRH 新证、Skolem 可判定性等）,8,S2 待核验,0,,0,12/7 仅公布 41 个 Lean 陈述(7424 行、全为 sorry)；12/12 补齐 1457 万行/100327 模块，Sutherland 独立验证 41 项全 Pass 并为 abc/GRH 建立衔接证明；代码被系统性混淆，AGMAI 发声明要求公开未混淆源码与自然语言版本。按 8 项成果计，不按 41 个命题计,量子位；网易；nrb.bg；AGIDaily；智源社区 hub.baai.ac.cn/view/60746,是,主口径
+15,2026-12,国外,OpenAI GPT-6.3 Astra + 人,Brocard/阶乘平方问题（150 年）,1,S2 待核验,0,,0,用 12/14 开源不等式、24h 内接棒终结，860 个 Lean4 模块从源码一遍编译全过,36kr 4116138670835462；原调研报告,是,主口径
+16,2026-12,国内,腾讯混元,HYM140 开放问题集中解出 52 道（含悬置 65 年 Hammer 的 X 射线问题）,52,S2 待核验,0,,0,12/4 发布；GPT-6 Astra 评判 + 人工专家复核，权重/416 条轨迹/HyProver 开源，HyProver 另加 13 道；发布方自建评测披露「声称完成但被判有错或漏」的幻觉率 9.5%（约 5 题），属自披露而非外部否定，未计入否定数,腾讯混元官方博客；view.inews.qq.com 2026-12-04；arex-research.com；模名其妙,否（基准题）,基准题
+17,2024-01,国外,Google DeepMind,AlphaGeometry（IMO 几何题）,0,旁证,0,,0,1 月发布，几何题接近金牌水平。属竞赛题，按新口径排除，仅作能力背景,thepaper.cn/newsDetail_forward_29681233；ecas.cas.cn,否（竞赛题）,旁证
+18,2024-03,国外,Google DeepMind,FunSearch 解决 cap set 极值组合学问题 + 在线装箱,2,S1 已核验,0,,0,"Nature 论文：LLM 程序搜索发现 cap set 新构造，超越已知最佳结果；属极值组合学核心问题但非""顶级悬案""级，列为 S1 已核验旁证",acmis.gzu.edu.cn/2024/0412/c9111a215463,否（非顶级）,旁证
+19,2024-07,国外,Google DeepMind,AlphaProof + AlphaGeometry 2 在 IMO 2024 达银牌（28/42）,0,旁证,0,,0,7/25 发布，解 6 题中的 4 题，差 1 分金牌。竞赛题，排除,news.sciencenet.cn/htmlnews/2024/7/527356.shtm；人民网 2024-08-05,否（竞赛题）,旁证
+20,2025-07,国外,OpenAI + Google,IMO 2025 金牌（6 题解 5 题）,0,旁证,0,,0,竞赛题，排除。但标志能力跃迁,thepaper.cn/newsDetail_forward_33131164；ianwang.me/writing/ai-cake-applications,否（竞赛题）,旁证
+21,2025-10,国外,OpenAI（Mark Sellke + Bubeck）,"GPT-5 ""解决"" 10 道 Erdős 问题（#223/#339/#494/#515/#621/#822/#883/#903/#1043/#1079）",10,S3 被否定,1,Thomas Bloom（Erdős 网站维护者）、Hassabis、LeCun,1,"10/17-18 宣称，数小时内被驳：实为文献检索找到已有解，非原创。Bubeck 删帖道歉，Hassabis 称"" embarrass ing""。铁证级否定案例",thepaper.cn/newsDetail_forward_33131164；technews.tw/?p=1455721；163.com/dy/article/KCABQR8K0511AQHO,否（Erdős 清扫）,否定线
+22,2025-11,国外,Edison Scientific,AI 科学家 Kosmos（读 1500 篇论文/写 4.2 万行代码/12 小时）,0,旁证,0,,0,独立科学家评估结论约 80% 准确。AI for Science 工具，非单一数学问题宣称，列旁证,ianwang.me/writing/ai-cake-applications,否（工具）,旁证
+23,2025-12,国外,Google DeepMind,Aletheia 扫 700 道 Erdős 自主解 4 道（13 个有意义解中 9 个文献检索）,4,S1 已核验,0,,0,"arXiv:2601.22401（1 月发表）。论文自陈""不宣称 Level 3/4 突破""；作者称题目冷门而非困难。Erdős 清扫，排除",thepaper.cn/newsDetail_forward_33635526；原调研报告,否（Erdős 清扫）,Erdős 清扫
+24,2026-06,国外,数学界（IMU 背书）,莱顿宣言（Leiden Declaration on AI and Mathematics）,0,社区事件,0,,0,6/2 发布，10/29 定稿，呼吁应对 AI 用于数学研究的挑战，国际数学联盟背书,idellambrogio.github.io/AIpocalypse_math.pdf,否（社区事件）,社区背景
+25,2026-07,国外,AI + 三位数学家,麦克斯韦猜想（The Maxwell Conjecture is False）,1,S1 已核验,0,,0,7/29 arXiv 四页短文构造反例，致谢称核心思路来自 GPT-5.6 Sol。物理经典猜想，AI 作为证伪方,new.qq.com/rain/a/20260806A0C9F200,是,主口径
+26,2026-07,国外,Anthropic + Alpöge,六维球面存在复结构,1,S2 待核验,0,,0,8 月宣传，100 多页论文，与 Claude 合作；未计入千禧年清单,news.sciencenet.cn/htmlnews/2026/9/570863.shtm,否（非顶级）,旁证
+27,2026-08,国外,OpenAI,数学与理论计算机科学十项进展（非 sofic 群、Connes 刚性反例、量子并行重复、CVP 困难性、Ehrhart 体积猜想、多色 Ramsey #183、Erdős #146/#180、球堆积/码界/算术电路下界）,10,含 1 项 S3 被否定,1,J. L. Nielsen,1,8/1 发布，全 Lean，token 成本约 2000 美元；Connes 刚性反例被 Nielsen 逐行驳回（构造群非 ICC、不具性质(T)）；量子博弈证明关键条件方向写反；球堆积论证被指与 Miller 2016 工作重合，后修改表述,openai.com/index/ten-advances-in-mathematics/；news.qq.com/rain/a/20260913A09DOG00,是,主口径+否定线
+28,2026-09,国外,Anthropic,费马大定理证明形式化（1300 万行 Lean，11 天，30300 中间定理）,0,旁证,0,,0,9/4 前后完成，属已证定理的形式化，按新口径明确排除,peopleapp.com/rmharticle/30053569497,否（已证定理形式化）,旁证
+29,2026-09,国外,OpenAI,Yang–Mills 存在性（不含质量间隙）,1,S2 待核验,0,,0,9/10 或 10/16 公布，未获独立验证,原调研报告,是（边界）,主口径
+30,2026-09,国外,数学界,25 位菲尔兹奖得主《人工智能在数学中的严重错位》联合声明,0,社区事件,0,,0,9/11 发表，后增至 28 位 + 8000 数学家；批评 AI 公司以解数学题作模型基准损害数学科学,chinanews.com.cn/gj/2026/09-18/10698641.shtm,否（社区事件）,社区背景
+31,2026-09,国外,数学界,"人类数学协会（Association for Human Mathematics, AHM）成立",0,社区事件,0,,0,9/29 成立，Peter Scholze 等首批 10 名成员，现超 1000；主张保护数学作为人类事业,idellambrogio.github.io/AIpocalypse_math.pdf,否（社区事件）,社区背景
+32,2026-12,国外,OpenAI,12 篇数学手稿：扩展黎曼猜想、abc 猜想、Schanuel 猜想等,3,S2 待核验,0,,0,12/12 GitHub 公开，附 Lean 代码；MIT Sutherland 复核确认扩展黎曼与 abc 形式化证明通过全部机器检查，外部专家确认逻辑无缺陷。机器检查通过 ≠ 传统数学界认定,百度百科 2026·11Anthropic 与 OpenAI 宣称证明黎曼猜想事件；163.com,是,主口径
+33,2026-12,国外,OpenAI,Beal 猜想,1,S2 待核验,0,,0,"12/16 宣称证明，Lean 翻译完成，未获独立验证；MIT Sutherland 提醒""Lean 检查 ≠ 论文宣称""。常被媒体以""百万美元级""并列，但非 Clay 七题",原调研报告,是（同级别，单列）,主口径
+34,2026-12,国外,OpenAI,12-12 十二篇（Schanuel、abc、Mumford–Tate、ζ 奇值代数独立、Vojta、Bombieri–Lang、Zilber–Pink、Dedekind ζ 的 ERH 等）,12,S2 待核验,0,,0,12 月批量宣称，与 Anthropic 8 项数论成果部分重叠,原调研报告；百度百科,是,主口径
+35,2026-12,国外,OpenAI,Erdős–Mollin–Walsh,1,S2 待核验,0,,0,12/14 宣称,原调研报告,否（Erdős 清扫）,Erdős 清扫
+36,2026-12,国内,字节 Seed,三维粘性挂谷猜想 Lean 形式化（约 180 万行，90% 由 Seed-Prover 生成）,1,旁证,0,,0,原证明是王虹/Zahl 2025 人类成果，属形式化，按新口径不计入研究级宣称,原调研报告,否（已证定理形式化）,旁证
+37,2026-12,国内,阿里,BermudaScope：约 20 年猜想反例,1,待核实,0,,0,媒体称找到反例，未指明具体命题、无形式化与第三方验证，记为未核实宣称,原调研报告,否（待核实）,旁证
+38,2026-11,国内,Kimi 月之暗面,Erdős #263 Lean 证明,1,S3 被否定,1,官方 TCSExam 论文 / 站点,0,官方 TCSExam 论文显示 30 道开放猜想无一独立解出；Erdős #263 的 Lean 证明被站点判 rejected,原调研报告,否（Erdős 清扫）,否定线
+39,2026-12,国内,智谱 GLM-5.4,拆解黎曼证明、条件性 Vandiver 结果,0,待核实,0,,0,"个人署名、未过 arXiv、作者自陈""可能有错""",原调研报告,否（个人署名）,旁证
+40,2026-05,国外,Google DeepMind,Erdős #26 弱化版反例,1,S1 已核验,0,,0,4/16 结果，Erdős 清扫,原调研报告,否（Erdős 清扫）,Erdős 清扫
+41,2026-12,国外,Anthropic,不变子空间问题（反例）,1,S1 已核验,0,,0,"署名 Claude, Anthropic，5 页论文 + 3640 行 Lean，陶哲轩称出人意料地初等",原调研报告,是,主口径
+42,2026-07,国外,xAI,双素数猜想渐近密度上界,1,官方宣称,0,,0,xAI 技术博客官方宣称，模型自主完成,原调研报告,否（非顶级）,旁证
+43,2026-07,国外,xAI,Poisson 半群超压缩在 S⁴ 失效,1,S1 已核验,0,,0,Grok 4.20，经 UCI 教授 Ivanisvili 验证，给出新 Bellman 函数显式公式,原调研报告,否（非顶级）,旁证
+44,2026-12,国内,腾讯混元,Hammer 点源 X 射线问题（反例）,1,S1 已核验,0,,0,悬置 65 年，HYM140 基准，Hy4 8 次尝试成功 1 次，HyProver 推广到一般维度,原调研报告,是（放宽口径）,主口径
+45,2026-10,国内,腾讯混元,丘成桐圆周作用猜想（反例）,1,待核实,0,,0,预印本，无 Lean 形式化,原调研报告,否（待核实）,旁证
+46,2026-07,国内,腾讯混元,和差集指数上确界 = 2（加法组合学）,1,S1 已核验,0,,0,悬 50 余年，Hyra + Hy3，arXiv:2607.27199，附 Lean 4 形式化。国产开源模型首次全自动解决数学开放问题,hy.tencent.com/research/hymath,否（非顶级）,旁证

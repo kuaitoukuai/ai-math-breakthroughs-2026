@@ -1,0 +1,112 @@
+[
+ {
+  "code": "CMI",
+  "name": "Clay数学研究所 千禧年难题页",
+  "url": "https://www.claymath.org/millennium-problems"
+ },
+ {
+  "code": "OBS",
+  "name": "math.observer 开放问题活索引",
+  "url": "http://math.observer/"
+ },
+ {
+  "code": "CODEX",
+  "name": "The Codex 证明状态板",
+  "url": "https://thecodex.expert/mathematics/proof-status"
+ },
+ {
+  "code": "ERD",
+  "name": "Erdos Problems 官方站",
+  "url": "https://www.erdosproblems.com/"
+ },
+ {
+  "code": "ERDV",
+  "name": "Erdos Problems 悬赏交互表",
+  "url": "https://erdos.vercel.app/"
+ },
+ {
+  "code": "ERDA",
+  "name": "Erdos Problem a Day 状态总板",
+  "url": "https://erdosproblemaday.com/board"
+ },
+ {
+  "code": "L2S",
+  "name": "LeftToSolve AI攻击前沿题库",
+  "url": "https://lefttosolve.com/programs"
+ },
+ {
+  "code": "OPG",
+  "name": "Open Problem Garden",
+  "url": "http://garden.irmacs.sfu.ca/"
+ },
+ {
+  "code": "HILB",
+  "name": "Wikiwand 希尔伯特23问题",
+  "url": "https://www.wikiwand.com/zh/希尔伯特问题"
+ },
+ {
+  "code": "UNSOL",
+  "name": "Wikiwand 未解决的数学问题",
+  "url": "https://www.wikiwand.com/zh/未解决的数学问题"
+ },
+ {
+  "code": "NAT",
+  "name": "Nature盘点AI未攻克三大难题(网易转载)",
+  "url": "https://www.163.com/dy/article/LE21IB43051193U6.html"
+ },
+ {
+  "code": "STD",
+  "name": "科技日报 人工智能尚未攻克的三大数学难题",
+  "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632552.html"
+ },
+ {
+  "code": "NUM",
+  "name": "科普中国 16个数论难题(袁岚峰)",
+  "url": "https://www.kepuchina.cn/article/articleinfo?ar_id=579556&business_type=100"
+ },
+ {
+  "code": "H10",
+  "name": "Wolfram MathWorld Hilbert's Tenth Problem",
+  "url": "https://mathworld.wolfram.com/HilbertsTenthProblem.html"
+ },
+ {
+  "code": "DEC",
+  "name": "百度百科 判定问题",
+  "url": "https://baike.baidu.com/item/判定问题/9517770"
+ },
+ {
+  "code": "MATH",
+  "name": "百度百科 数学难题",
+  "url": "https://baike.baidu.com/item/数学难题"
+ },
+ {
+  "code": "SCNT",
+  "name": "科学网 孪生素数间隙刷新至186",
+  "url": "https://news.sciencenet.cn/htmlnews/2026/9/571059.shtm"
+ },
+ {
+  "code": "WSJ",
+  "name": "华尔街见闻 千禧年7大难题AI或已拿下5个",
+  "url": "https://wallstreetcn.com/articles/3788531"
+ },
+ {
+  "code": "ONT",
+  "name": "Ontological Mathematics 机器攻前沿",
+  "url": "https://www.ontologicalmathematics.org/instruments/frontier-problems"
+ },
+ {
+  "code": "PP",
+  "name": "澎湃 AI接连刷新素数间隔纪录",
+  "url": "https://www.thepaper.cn/newsDetail_forward_34049052"
+ },
+ {
+  "code": "UNS",
+  "name": "UnsolvedMath Erdos Problem #47",
+  "url": "https://www.unsolvedmath.com/problems/EP-47"
+ },
+ {
+  "code": "USER",
+  "name": "用户提供的调研资料(2026-12-21)",
+  "url": "本地材料"
+ }
+]
