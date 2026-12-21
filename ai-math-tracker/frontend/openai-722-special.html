@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特别专题 · OpenAI 722 篇数学手稿事件 | AI 数学进展追踪台</title>
+<style>
+  :root{
+    --hero1:#0b1026; --hero2:#1b1b4b; --gold:#fbbf24; --ink:#141824; --muted:#64748b;
+    --line:#e6e9f0; --bg:#f6f7fb; --card:#fff; --blue:#3b5bdb; --red:#dc2626; --amber:#d97706;
+    --green:#0f9d58; --shadow:0 4px 20px rgba(20,24,36,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--hero1) 0%,var(--hero2) 100%);color:#fff;padding:54px 24px 70px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.22),transparent 65%)}
+  .crumb{max-width:1040px;margin:0 auto 26px;font-size:12px;color:#a5b4d4;letter-spacing:.4px}
+  .crumb a{color:#a5b4d4;text-decoration:none} .crumb a:hover{color:#fff} .crumb span{margin:0 8px;color:#4b5b86}
+  .hero-in{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+  .badge{display:inline-block;border:1px solid rgba(251,191,36,.5);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:20px}
+  .hero h1{margin:0;font-size:42px;line-height:1.25;font-weight:800;letter-spacing:-1px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .lead{margin:18px 0 0;max-width:760px;color:#c7d2e8;font-size:16px}
+  .hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:12px;color:#93a4c8}
+  .hero .meta b{color:#e2e8f5;font-weight:600}
+
+  /* Stat strip */
+  .stats{background:#fff;border-bottom:1px solid var(--line)}
+  .stat-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:0 24px}
+  .stat{padding:24px 8px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .n{font-size:34px;font-weight:800;line-height:1;color:var(--blue)}
+  .stat .n.gold{color:#b8860b} .stat .n.red{color:var(--red)}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* Layout */
+  .wrap{max-width:1040px;margin:0 auto;padding:44px 24px 70px}
+  section{margin-bottom:46px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:10px}
+  .sec-h .no{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:1px}
+  .sec-h h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.3px}
+
+  .callout{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px;margin:0 0 26px;font-size:14px}
+  .callout b{color:#92400e}
+
+  /* Timeline */
+  .tl{position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--red))}
+  .tl-item{position:relative;padding:0 0 22px 12px}
+  .tl-item:before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+  .tl-item.bad:before{border-color:var(--red)}
+  .tl-date{font-size:13px;font-weight:800;color:var(--blue)}
+  .tl-item.bad .tl-date{color:var(--red)}
+  .tl-body{font-size:14px;color:#334155;margin-top:4px}
+
+  /* Problem cards */
+  .cat{margin-bottom:14px}
+  .cat-h{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .cat-h .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:var(--shadow)}
+  .chip.flag{border-color:#fecaca;background:#fff7f7;color:#991b1b}
+
+  /* Two column cards */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 12px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card h3 .ic{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:#eef2ff;color:var(--blue)}
+  .card.red h3 .ic{background:#fef2f2;color:var(--red)}
+  .card ul{margin:0;padding-left:18px} .card li{margin-bottom:8px;font-size:14px;color:#334155}
+  .card li b{color:var(--ink)}
+  .quote{background:#f8fafc;border-left:3px solid var(--muted);padding:10px 14px;margin:12px 0 0;font-size:13px;color:#475569;font-style:italic}
+
+  /* Ladder */
+  .ladder{display:flex;flex-wrap:wrap;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .step{flex:1;min-width:150px;padding:18px 16px;border-right:1px solid var(--line);position:relative}
+  .step:last-child{border-right:0}
+  .step .s-no{font-size:11px;color:var(--muted);letter-spacing:1px}
+  .step .s-t{font-size:14px;font-weight:700;margin:6px 0 4px}
+  .step .s-d{font-size:12px;color:var(--muted)}
+  .step.on{background:#f0fdf4} .step.on .s-t{color:var(--green)}
+
+  /* Source */
+  .src{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+  .src h3{margin:0 0 10px;font-size:15px}
+  .src ol{margin:0;padding-left:20px} .src li{font-size:13px;margin-bottom:8px;word-break:break-all}
+  .src a{color:var(--blue);text-decoration:none} .src a:hover{text-decoration:underline}
+  .src .access{color:var(--muted);font-size:12px}
+
+  .foot{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot a{color:var(--blue);text-decoration:none}
+
+  @media(max-width:640px){
+    .hero h1{font-size:30px}.hero{padding:40px 20px 54px}.wrap{padding:32px 18px 56px}
+    .sec-h h2{font-size:19px}.stat .n{font-size:27px}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="crumb"><a href="https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h">AI 数学进展追踪台</a><span>›</span>特别专题<span>›</span>OpenAI 722 事件</div>
+  <div class="hero-in">
+    <div class="badge">特别专题 · SPECIAL REPORT</div>
+    <h1>一次性宣称 <em>722</em> 篇数学手稿<br>史上最大规模 AI 数学宣称事件</h1>
+    <p class="lead">2026 年 10 月 6 日，OpenAI 在 GitHub 批量发布 722 篇数学手稿，覆盖 372 个问题族——从 Hilbert 第十问题到矩阵乘法指数。这是 AI 公司有史以来最大胆的一次研究级数学宣称，也是「宣称」与「验证」张力最集中的样本。</p>
+    <div class="meta">
+      <span><b>主体</b>　OpenAI</span>
+      <span><b>时间</b>　2026-10-06</span>
+      <span><b>载体</b>　GitHub 公开仓库</span>
+      <span><b>口径</b>　研究级未解问题，不含竞赛题</span>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-in">
+    <div class="stat"><div class="n">722</div><div class="l">篇数学手稿</div></div>
+    <div class="stat"><div class="n">372</div><div class="l">个问题族</div></div>
+    <div class="stat"><div class="n gold">~42%</div><div class="l">核心成果附 Lean</div></div>
+    <div class="stat"><div class="n red">3</div><div class="l">篇手稿撤回</div></div>
+    <div class="stat"><div class="n red">14</div><div class="l">篇手稿修订</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="callout">
+    <b>先说清楚这件事的性质：</b>这是 <b>公司官方宣称</b>，不是数学界认证。发布时未运行检查器，官方承认「未形式化部分可能有问题」；次日即撤回 3 篇、修订 14 篇。本页按「AI 公司自己宣称证明」口径收录——公司敢公开宣称有声誉成本，但也必须同时看到它经不起逐行核验的部分。
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>事件时间线</h2></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2026-10-06　发布</div>
+        <div class="tl-body">OpenAI 在 GitHub 一次性放出 <b>722 篇手稿 / 372 个问题族</b>，覆盖数论、代数几何、分析、群论、计算复杂性等。约 42% 核心成果带 Lean 形式化，其余未形式化；发布时未运行检查器。</div>
+      </div>
+      <div class="tl-item bad">
+        <div class="tl-date">2026-10-07　撤回与修订</div>
+        <div class="tl-body">次日撤回 <b>3 篇</b>涉 Hodge 猜想的手稿——符号错误（-1 记成 +1），依赖构造另两篇一并撤回；同时修订 <b>14 篇</b>。Lekili / Sheridan 指出正负自交约定弄反，非简单可修。</div>
+      </div>
+      <div class="tl-item bad">
+        <div class="tl-date">随后　质量争议</div>
+        <div class="tl-body">官方承认「未形式化部分可能有问题」；Connes 刚性猜想反例（八月的十项进展之一）被 Nielsen 逐行驳回——「AI 证对了每句话，但已跟原猜想无关」。语义错位成为主要失败模式，而非算术错误。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">持续　数学界消化中</div>
+        <div class="tl-body">克雷研究所截至 12 月 4 日未认定任何千禧年问题因此获解。大量成果停留在「宣称」或「Lean 形式化」台阶，尚未走完独立复核 → 数学界接受。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>代表问题清单（可点名部分）</h2></div>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:14px">722 篇手稿无公开逐条清单，以下为报告中可点名的代表问题，按领域归类。带红框者为已被撤回 / 驳回的条目。</p>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>数论与代数学</div><div class="chips">
+      <div class="chip">Hilbert 第十问题 over ℚ</div>
+      <div class="chip">Catalan 常数无理性</div>
+      <div class="chip">Kaplansky 零因子反例</div>
+      <div class="chip">Wall D(2) 反例</div>
+      <div class="chip">ζ 奇值代数独立</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>代数几何</div><div class="chips">
+      <div class="chip">CM 阿贝尔簇有理 Hodge</div>
+      <div class="chip flag">Hodge 猜想相关 3 篇（已撤回）</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>群论与组合</div><div class="chips">
+      <div class="chip">非 sofic 群</div>
+      <div class="chip">Hilbert–Smith 全维</div>
+      <div class="chip">自由群因子同构</div>
+      <div class="chip">唯一游戏猜想</div>
+      <div class="chip">Hadwiger 反例</div>
+      <div class="chip flag">Connes 刚性反例（被驳回）</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>计算复杂性</div><div class="chips">
+      <div class="chip">矩阵乘法指数 ω ≤ 9/4</div>
+      <div class="chip">ETH 否证</div>
+      <div class="chip">VP ≠ VNP</div>
+      <div class="chip">算术电路下界</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>分析与其他</div><div class="chips">
+      <div class="chip">Kakeya 极大函数</div>
+      <div class="chip">球堆积 / 码界</div>
+      <div class="chip">多色 Ramsey #183</div>
+      <div class="chip">Erdős #146 / #180</div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>为什么这件事值得单独立页</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="ic">↑</span>规模空前</h3>
+        <ul>
+          <li><b>372 个问题族</b>一次性覆盖，超过任何单家机构一年的公开宣称量。</li>
+          <li>从千禧年级（Hodge、Hilbert）到复杂性核心（VP≠VNP、ETH），跨度极大。</li>
+          <li>把「AI 做研究」从单题演示推进到<b>批量生产</b>的量级。</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3><span class="ic">!</span>质量存疑</h3>
+        <ul>
+          <li>约 <b>42%</b> 有 Lean，其余未形式化；官方明说「可能有问题」。</li>
+          <li>发布时<b>未运行检查器</b>——先放出、后校验。</li>
+          <li>次日撤回 3 篇、修订 14 篇；Hodge 手稿符号约定弄反，非简单可修。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3><span class="ic">◎</span>核心教训：失败模式是「语义错位」，不是算错</h3>
+      <p style="margin:0;font-size:14px;color:#334155">Lean 形式化通过 ≠ 证明了原猜想。Connes 刚性反例中，形式命题与原猜想不对齐；Navier–Stokes 的自然语言稿与 Lean 稿出现 m+4 / m+5 不一致。代码通过不等于论文通过——这是理解这批成果最关键的一把尺子。</p>
+      <div class="quote">「AI 证对了每句话，但已跟原猜想无关。」——Nielsen 逐行复核 3.7 万行 Lean 后的评价</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>证据台阶：这批成果停在哪一级</h2></div>
+    <div class="ladder">
+      <div class="step"><div class="s-no">STEP 1</div><div class="s-t">公司官方宣称</div><div class="s-d">这批全部到达</div></div>
+      <div class="step on"><div class="s-no">STEP 2</div><div class="s-t">Lean 形式化</div><div class="s-d">约 42% 到达</div></div>
+      <div class="step"><div class="s-no">STEP 3</div><div class="s-t">独立复核</div><div class="s-d">少数到达</div></div>
+      <div class="step"><div class="s-no">STEP 4</div><div class="s-t">数学界接受</div><div class="s-d">尚未到达</div></div>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">口径提醒：「官方宣称」是公司的自我陈述，有声誉成本但也可能出错；「被否定」含明确驳回、撤回、降级为文献检索；「争议中」指数学界尚无共识。官方宣称 ≠ 学术成立。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>来源与访问日期</h2></div>
+    <div class="src">
+      <h3>原始出处（网址原样保留）</h3>
+      <ol>
+        <li>OpenAI 十项进展公告：<a href="https://openai.com/index/ten-advances-in-mathematics/" target="_blank" rel="noopener">https://openai.com/index/ten-advances-in-mathematics/</a></li>
+        <li>OpenAI GitHub 数学仓库：<a href="https://github.com/openai/math" target="_blank" rel="noopener">https://github.com/openai/math</a></li>
+        <li>Navier–Stokes 中文公告：<a href="https://openai.com/zh-Hans-CN/index/navier-stokes-solution/" target="_blank" rel="noopener">https://openai.com/zh-Hans-CN/index/navier-stokes-solution/</a></li>
+        <li>稿码不一致（剑桥/KCL 团队）：arXiv:2610.08144</li>
+        <li>澎湃《2026，AI 给数学家带来危机》：<a href="https://www.thepaper.cn/newsDetail_forward_33635526" target="_blank" rel="noopener">https://www.thepaper.cn/newsDetail_forward_33635526</a></li>
+      </ol>
+      <p class="access" style="margin:14px 0 0">访问日期：2026-12-20 · 数据口径与逐条明细见追踪台「AI 大模型 2026 数学突破调研 v2.0」报告。722 篇手稿无公开逐条清单，本页代表问题从可点名记录中抽取，非完整枚举。</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>AI 数学进展追踪台 · 特别专题 · 2026-12-21</span>
+    <span><a href="https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h">← 返回追踪台看板</a></span>
+  </div>
+
+</div>
+</body>
+</html>

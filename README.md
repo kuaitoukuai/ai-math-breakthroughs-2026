@@ -26,6 +26,12 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 
 Full report: [AI大模型2026数学突破调研_2026-12-20.md](./AI大模型2026数学突破调研_2026-12-20.md)（中文，含逐公司宣称清单、被否定案例表、来源网址、交接启动包）。
 
+## 特别专题 Special Report
+
+- [OpenAI 722 篇数学手稿事件](./ai-math-tracker/frontend/openai-722-special.html) — 2026-10-06 一次性宣称 722 篇 / 372 个问题族，42% 附 Lean，次日撤回 3 篇、修订 14 篇。独立宣传展示页，含时间线、代表问题清单、证据台阶与原始出处。
+
+A standalone showcase page for the largest single AI math claim event: OpenAI's 722 manuscripts / 372 problem families (2026-10-06), with timeline, named-problem list, evidence ladder and sources.
+
 ## 数据说明 Disclaimer
 
 数据为 2026-12-20 前公开报道汇总，未逐条同行评审。"官方宣称" ≠ "学术成立"。详见报告第二层的已知限制。
