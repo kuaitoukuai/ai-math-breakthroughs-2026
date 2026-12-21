@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 数学进展追踪台 · 研究级未解问题</title>
+<script defer src="https://cdn.bootcdn.net/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1d24; --muted:#6b7280; --line:#e5e7eb;
+    --blue:#2563eb; --blue-soft:#eff6ff; --teal:#0d9488; --amber:#d97706; --red:#dc2626; --red-soft:#fef2f2;
+    --green:#16a34a; --purple:#7c3aed; --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:14px}
+  img{max-width:100%;height:auto}
+  .wrap{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px}
+  h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .scope{background:var(--blue-soft);color:var(--blue);border-radius:8px;padding:8px 12px;font-size:12px;max-width:420px}
+  .tabs{display:flex;gap:6px;margin:20px 0 18px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 16px;cursor:pointer;font-size:13px;color:var(--muted)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}
+  .panel.active{display:block}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12px;color:var(--muted)}
+  .kpi .num{font-size:30px;font-weight:700;margin-top:6px;line-height:1}
+  .kpi .hint{font-size:11px;color:var(--muted);margin-top:8px}
+  .kpi.danger .num{color:var(--red)} .kpi.good .num{color:var(--green)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:15px;margin:0 0 14px;font-weight:600}
+  .chartbox{position:relative;height:300px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .toolbar select,.toolbar input,.form input,.form select,.form textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);font-size:13px;font-family:inherit}
+  .toolbar input{flex:1;min-width:160px}
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:500}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;cursor:pointer;user-select:none}
+  tr:hover td{background:#fafbfc}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap}
+  .tag.cn{background:#eff6ff;color:#2563eb} .tag.foreign{background:#f3f4f6;color:#4b5563}
+  .tag.refute{background:var(--red-soft);color:var(--red)} .tag.dispute{background:#fffbeb;color:var(--amber)}
+  .tag.verify{background:#f0fdf4;color:var(--green)} .tag.claim{background:#faf5ff;color:var(--purple)}
+  .tag.proof{background:#ecfeff;color:#0e7490} .tag.counter{background:#fff7ed;color:#c2410c}
+  .tag.partial{background:#f5f3ff;color:#6d28d9}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  .empty,.loading,.error{padding:40px 20px;text-align:center;color:var(--muted)}
+  .error{color:var(--red)}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12px;color:var(--muted);font-weight:500}
+  .field.wide{grid-column:1/-1}
+  .form input,.form select,.form textarea{width:100%}
+  .form textarea{min-height:80px;resize:vertical}
+  .form-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+  .msg{font-size:13px;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none}
+  .msg.ok{display:block;background:#f0fdf4;color:var(--green)} .msg.bad{display:block;background:var(--red-soft);color:var(--red)}
+  .footnote{color:var(--muted);font-size:12px;margin-top:8px}
+  .pill{font-size:11px;background:#f3f4f6;color:var(--muted);border-radius:6px;padding:2px 7px;margin-left:6px}
+  @media(max-width:700px){h1{font-size:20px}.kpi .num{font-size:25px}th,td{padding:8px 6px;font-size:12px}}
+  /* ===== OpenAI 722 专题（作用域隔离） ===== */
+#special{
+    --hero1:#0b1026; --hero2:#1b1b4b; --gold:#fbbf24; --ink:#141824; --muted:#64748b;
+    --line:#e6e9f0; --bg:#f6f7fb; --card:#fff; --blue:#3b5bdb; --red:#dc2626; --amber:#d97706;
+    --green:#0f9d58; --shadow:0 4px 20px rgba(20,24,36,.06);
+  }#special *{box-sizing:border-box}#special .hero{background:linear-gradient(135deg,var(--hero1) 0%,var(--hero2) 100%);color:#fff;padding:54px 24px 70px;position:relative;overflow:hidden}#special .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.22),transparent 65%)}#special .crumb{max-width:1040px;margin:0 auto 26px;font-size:12px;color:#a5b4d4;letter-spacing:.4px}#special .crumb a{color:#a5b4d4;text-decoration:none}#special .crumb a:hover{color:#fff}#special .crumb span{margin:0 8px;color:#4b5b86}#special .hero-in{max-width:1040px;margin:0 auto;position:relative;z-index:1}#special .badge{display:inline-block;border:1px solid rgba(251,191,36,.5);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:20px}#special .hero h1{margin:0;font-size:42px;line-height:1.25;font-weight:800;letter-spacing:-1px}#special .hero h1 em{font-style:normal;color:var(--gold)}#special .hero .lead{margin:18px 0 0;max-width:760px;color:#c7d2e8;font-size:16px}#special .hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:12px;color:#93a4c8}#special .hero .meta b{color:#e2e8f5;font-weight:600}#special .stats{background:#fff;border-bottom:1px solid var(--line)}#special .stat-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:0 24px}#special .stat{padding:24px 8px;text-align:center;border-right:1px solid var(--line)}#special .stat:last-child{border-right:0}#special .stat .n{font-size:34px;font-weight:800;line-height:1;color:var(--blue)}#special .stat .n.gold{color:#b8860b}#special .stat .n.red{color:var(--red)}#special .stat .l{font-size:12px;color:var(--muted);margin-top:8px}#special .wrap{max-width:1040px;margin:0 auto;padding:44px 24px 70px}#special section{margin-bottom:46px}#special .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:10px}#special .sec-h .no{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:1px}#special .sec-h h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.3px}#special .callout{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px;margin:0 0 26px;font-size:14px}#special .callout b{color:#92400e}#special .tl{position:relative;padding-left:26px}#special .tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--red))}#special .tl-item{position:relative;padding:0 0 22px 12px}#special .tl-item:before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue)}#special .tl-item.bad:before{border-color:var(--red)}#special .tl-date{font-size:13px;font-weight:800;color:var(--blue)}#special .tl-item.bad .tl-date{color:var(--red)}#special .tl-body{font-size:14px;color:#334155;margin-top:4px}#special .cat{margin-bottom:14px}#special .cat-h{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}#special .cat-h .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}#special .chips{display:flex;flex-wrap:wrap;gap:8px}#special .chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:var(--shadow)}#special .chip.flag{border-color:#fecaca;background:#fff7f7;color:#991b1b}#special .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}#special .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}#special .card h3{margin:0 0 12px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}#special .card h3 .ic{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:#eef2ff;color:var(--blue)}#special .card.red h3 .ic{background:#fef2f2;color:var(--red)}#special .card ul{margin:0;padding-left:18px}#special .card li{margin-bottom:8px;font-size:14px;color:#334155}#special .card li b{color:var(--ink)}#special .quote{background:#f8fafc;border-left:3px solid var(--muted);padding:10px 14px;margin:12px 0 0;font-size:13px;color:#475569;font-style:italic}#special .ladder{display:flex;flex-wrap:wrap;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}#special .step{flex:1;min-width:150px;padding:18px 16px;border-right:1px solid var(--line);position:relative}#special .step:last-child{border-right:0}#special .step .s-no{font-size:11px;color:var(--muted);letter-spacing:1px}#special .step .s-t{font-size:14px;font-weight:700;margin:6px 0 4px}#special .step .s-d{font-size:12px;color:var(--muted)}#special .step.on{background:#f0fdf4}#special .step.on .s-t{color:var(--green)}#special .src{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}#special .src h3{margin:0 0 10px;font-size:15px}#special .src ol{margin:0;padding-left:20px}#special .src li{font-size:13px;margin-bottom:8px;word-break:break-all}#special .src a{color:var(--blue);text-decoration:none}#special .src a:hover{text-decoration:underline}#special .src .access{color:var(--muted);font-size:12px}#special .foot{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}#special .foot a{color:var(--blue);text-decoration:none}@media(max-width:640px){#special .hero h1{font-size:30px}#special .hero{padding:40px 20px 54px}#special .wrap{padding:32px 18px 56px}#special .sec-h h2{font-size:19px}#special .stat .n{font-size:27px}
+  }
+
+</style>
+
+<style>
+  /* ===== v5：顶级问题库 / 未解问题分级 / 消息来源 ===== */
+  .v5-intro{margin-bottom:16px}
+  .v5-intro h2{font-size:16px;margin:0 0 8px}
+  .v5-intro p{margin:4px 0;font-size:13px;color:#374151}
+  .v5-tool{font-size:12px!important;color:var(--muted)!important;word-break:break-all}
+  .v5-h{font-size:15px;margin:22px 0 12px;font-weight:600}
+  #claims td,#unsolved td{font-size:12.5px}
+  #claims td.v5-q{min-width:200px;max-width:280px;font-weight:500}
+  #claims td.v5-note{min-width:260px;max-width:360px;color:#4b5563}
+  #unsolved td.v5-q{min-width:170px;max-width:230px;font-weight:600}
+  #unsolved td.v5-stmt{min-width:200px;max-width:270px;color:#374151}
+  #unsolved td.v5-prog{min-width:240px;max-width:340px}
+  .v5-en{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
+  .v5-sub{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+  .v5-src{min-width:140px;max-width:230px;font-size:11.5px;word-break:break-all}
+  .v5-src a{margin-right:2px}
+  .v5-num{font-weight:700;text-align:center;white-space:nowrap}
+  .v5-num.zero{color:#9ca3af;font-weight:400}
+  .v5-neg{color:var(--red);font-weight:700}
+  .tag.l0{background:#ede9fe;color:#6d28d9}.tag.l1{background:#fee2e2;color:#b91c1c}
+  .tag.l2{background:#fef3c7;color:#b45309}.tag.l3{background:#dcfce7;color:#15803d}
+  .tag.l4{background:#dbeafe;color:#1d4ed8}.tag.gray{background:#f3f4f6;color:#6b7280}
+  .lv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+  .lv-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:box-shadow .15s}
+  .lv-card:hover{box-shadow:0 4px 14px rgba(16,24,40,.1)}
+  .lv-card.active{outline:2px solid var(--ink);outline-offset:-1px}
+  .lv-card .lv-k{font-size:12px;font-weight:800;letter-spacing:.5px}
+  .lv-card .lv-n{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 2px}
+  .lv-card .lv-name{font-size:13px;font-weight:600}
+  .lv-card .lv-desc{font-size:11px;color:var(--muted);margin-top:2px}
+  .lv-card.l0{border-left-color:#7c3aed}.lv-card.l0 .lv-k,.lv-card.l0 .lv-n{color:#7c3aed}
+  .lv-card.l1{border-left-color:#dc2626}.lv-card.l1 .lv-k,.lv-card.l1 .lv-n{color:#dc2626}
+  .lv-card.l2{border-left-color:#d97706}.lv-card.l2 .lv-k,.lv-card.l2 .lv-n{color:#d97706}
+  .lv-card.l3{border-left-color:#16a34a}.lv-card.l3 .lv-k,.lv-card.l3 .lv-n{color:#16a34a}
+  .lv-card.l4{border-left-color:#2563eb}.lv-card.l4 .lv-k,.lv-card.l4 .lv-n{color:#2563eb}
+  .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:8px}
+  .news-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+  .news-card .nt{font-size:14px;font-weight:600;line-height:1.45}
+  .news-card .nt a{color:var(--ink)}
+  .news-card .nt a:hover{color:var(--blue)}
+  .news-card .nm{font-size:11.5px;color:var(--muted)}
+  .news-card .ns{font-size:12.5px;color:#374151;margin:0}
+  .news-card .nl{font-size:11.5px;margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;word-break:break-all}
+  .v5-list{margin:0;padding-left:18px;font-size:13px}
+  .v5-list li{margin-bottom:6px;word-break:break-all}
+  .v5-details{margin-top:14px}
+  .v5-details summary{cursor:pointer;font-weight:600;font-size:14px}
+  @media(max-width:700px){.news-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+  /* ===== v6：能力榜 ===== */
+  .v6-p{font-size:13px;color:#374151;margin:4px 0 10px}
+  .v6-rule td,.v6-rule th{font-size:12px;padding:7px 8px}
+  .v6-rule th{cursor:default}
+  #scoreTable td,#scoreTable th{font-size:12.5px}
+  #scoreTable td.v6-verdict{min-width:240px;max-width:340px;color:#374151}
+  .sc-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px;box-shadow:var(--shadow);margin-bottom:16px}
+  .sc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sc-rank{font-size:20px;font-weight:800;color:var(--blue)}
+  .sc-name{font-size:18px;font-weight:700}
+  .sc-score{margin-left:auto;font-size:22px;font-weight:800}
+  .sc-score small{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+  .sc-verdict{font-size:14px;color:#111827;margin:4px 0 8px}
+  .sc-meta{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .sc-process{font-size:12.5px;color:#374151;background:#f9fafb;border-left:3px solid var(--line);padding:8px 12px;border-radius:6px;margin-bottom:12px}
+  .sc-ev td,.sc-ev th{font-size:12px;padding:7px 6px}
+  .sc-ev th{cursor:default}
+  .sc-ev td.v6-ev-note{min-width:260px;max-width:380px;color:#4b5563}
+  .sc-ev td.v6-ev-prob{min-width:150px;max-width:220px;font-weight:600}
+  .sc-ev td.v6-ev-src{min-width:120px;max-width:200px;font-size:11px;word-break:break-all}
+  .sc-ev td.v6-ev-pts{white-space:nowrap;font-weight:600}
+  .tag.t4{background:#dcfce7;color:#15803d}.tag.t3{background:#dbeafe;color:#1d4ed8}
+  .tag.t25{background:#ccfbf1;color:#0f766e}.tag.t2{background:#ede9fe;color:#6d28d9}
+  .tag.t1{background:#fef3c7;color:#b45309}.tag.t0{background:#fee2e2;color:#b91c1c}
+  .tag.mcls{background:#fee2e2;color:#b91c1c}.tag.hcls{background:#fef3c7;color:#b45309}
+  .tag.rcls{background:#e0e7ff;color:#4338ca}.tag.fcls{background:#f3f4f6;color:#6b7280}
+  .v6-others-card{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>AI 数学进展追踪台</h1>
+      <div class="sub">研究级未解问题 · 国内外 AI 公司「宣称证明」与「被否定」持续追踪 · 顶级问题库 53 条 / 未解问题分级 62 条 / 消息来源 20 条 / 能力榜 · 数据截止 2026-12-21</div>
+    </div>
+    <div class="scope"><b>口径</b>：只统计公开未证明的研究级难题（千禧年七题、著名猜想、Erdős/OEIS 题库）。<b>不含</b> IMO/AIME 等竞赛题，不含已证定理的形式化。</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="dash">总览看板</button>
+    <button class="tab" data-tab="list">全部记录</button>
+    <button class="tab" data-tab="entry">录入新进展</button>
+    <button class="tab" data-tab="special">722 专题</button>
+    <button class="tab" data-tab="claims">顶级问题库</button>
+    <button class="tab" data-tab="unsolved">未解问题分级</button>
+    <button class="tab" data-tab="sources">消息来源</button>
+    <button class="tab" data-tab="score">能力榜</button>
+  </div>
+
+  <!-- 看板 -->
+  <section class="panel active" id="dash">
+    <div class="kpis">
+      <div class="kpi"><div class="label">研究级宣称总数</div><div class="num" id="kpiTotal">—</div><div class="hint">可点名 + 批量条目</div></div>
+      <div class="kpi danger"><div class="label">被人类否定 / 撤回</div><div class="num" id="kpiRefuted">—</div><div class="hint">铁证 8 + 争议 2</div></div>
+      <div class="kpi"><div class="label">否定率</div><div class="num" id="kpiRate">—</div><div class="hint">被否定 ÷ 总数</div></div>
+      <div class="kpi good"><div class="label">国外 / 国内</div><div class="num" id="kpiRegion">—</div><div class="hint">海外机构 : 中国机构</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>各公司宣称数 <span class="pill">红=含被否定</span></h2><div class="chartbox"><canvas id="chartCompany" role="img" aria-label="各公司宣称数柱状图">各公司宣称数</canvas></div></div>
+      <div class="card"><h2>验证状态分布</h2><div class="chartbox"><canvas id="chartStatus" role="img" aria-label="验证状态分布环形图">验证状态分布</canvas></div></div>
+      <div class="card"><h2>逐月宣称趋势 <span class="pill">2026</span></h2><div class="chartbox"><canvas id="chartMonth" role="img" aria-label="逐月宣称趋势折线图">逐月趋势</canvas></div></div>
+      <div class="card"><h2>问题类别构成</h2><div class="chartbox"><canvas id="chartCategory" role="img" aria-label="问题类别构成柱状图">问题类别</canvas></div></div>
+    </div>
+    <div class="footnote">口径说明：状态分为「官方宣称 / Lean 形式化 / 专家核验 / 被否定 / 争议中 / 待核实」。「被否定」含明确驳回、撤回、降级为文献检索；「争议中」指数学界尚无共识。官方宣称 ≠ 学术成立。</div>
+  </section>
+
+  <!-- 明细 -->
+  <section class="panel" id="list">
+    <div class="toolbar">
+      <select id="fCompany"><option value="">全部公司</option></select>
+      <select id="fRegion"><option value="">全部地区</option></select>
+      <select id="fStatus"><option value="">全部状态</option></select>
+      <select id="fType"><option value="">全部宣称类型</option></select>
+      <input id="fSearch" type="search" placeholder="搜索问题名称 / 备注…">
+      <button class="btn ghost" id="btnReset">重置</button>
+      <span class="pill" id="listCount">—</span>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <div id="listState" class="loading">正在加载数据…</div>
+      <table id="dataTable" style="display:none">
+        <thead><tr>
+          <th data-sort="日期">日期 ↓</th><th data-sort="公司">公司</th><th data-sort="地区">地区</th>
+          <th data-sort="问题名称">问题 / 猜想</th><th data-sort="问题类别">类别</th><th data-sort="宣称类型">类型</th>
+          <th data-sort="验证状态">验证状态</th><th>来源</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 录入 -->
+  <section class="panel" id="entry">
+    <div class="card">
+      <h2>录入一条新进展</h2>
+      <div class="msg" id="formMsg"></div>
+      <form class="form" id="entryForm">
+        <div class="field"><label>公司 / 机构 *</label><select name="公司" data-sp-bindable="database" data-sp-database-id="db:math_claims" required><option value="">请选择</option></select></div>
+        <div class="field"><label>地区 *</label><select name="地区" required><option value="">请选择</option></select></div>
+        <div class="field"><label>日期 *</label><input name="日期" type="date" required></div>
+        <div class="field"><label>问题类别</label><select name="问题类别"><option value="">请选择</option></select></div>
+        <div class="field"><label>宣称类型 *</label><select name="宣称类型" required><option value="">请选择</option></select></div>
+        <div class="field"><label>验证状态 *</label><select name="验证状态" required><option value="">请选择</option></select></div>
+        <div class="field wide"><label>问题 / 猜想名称 *</label><input name="问题名称" required placeholder="如：Erdős 单位距离猜想"></div>
+        <div class="field"><label>悬置年限</label><input name="悬置年限" type="number" min="0" placeholder="如 80"></div>
+        <div class="field"><label>来源链接</label><input name="来源链接" type="url" placeholder="https://…"></div>
+        <div class="field wide"><label>备注 / 核验说明</label><textarea name="备注" placeholder="谁核验的？是否形式化？有何争议？"></textarea></div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">提交入库</button>
+          <button class="btn ghost" type="button" id="btnClear">清空草稿</button>
+          <span class="pill">提交后看板实时更新</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 722 专题 -->
+  <section class="panel" id="special">
+<div class="hero">
+  <div class="crumb"><a href="#" data-goto="dash">AI 数学进展追踪台</a><span>›</span>特别专题<span>›</span>OpenAI 722 事件</div>
+  <div class="hero-in">
+    <div class="badge">特别专题 · SPECIAL REPORT</div>
+    <h1>一次性宣称 <em>722</em> 篇数学手稿<br>史上最大规模 AI 数学宣称事件</h1>
+    <p class="lead">2026 年 10 月 6 日，OpenAI 在 GitHub 批量发布 722 篇数学手稿，覆盖 372 个问题族——从 Hilbert 第十问题到矩阵乘法指数。这是 AI 公司有史以来最大胆的一次研究级数学宣称，也是「宣称」与「验证」张力最集中的样本。</p>
+    <div class="meta">
+      <span><b>主体</b>　OpenAI</span>
+      <span><b>时间</b>　2026-10-06</span>
+      <span><b>载体</b>　GitHub 公开仓库</span>
+      <span><b>口径</b>　研究级未解问题，不含竞赛题</span>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-in">
+    <div class="stat"><div class="n">722</div><div class="l">篇数学手稿</div></div>
+    <div class="stat"><div class="n">372</div><div class="l">个问题族</div></div>
+    <div class="stat"><div class="n gold">~42%</div><div class="l">核心成果附 Lean</div></div>
+    <div class="stat"><div class="n red">3</div><div class="l">篇手稿撤回</div></div>
+    <div class="stat"><div class="n red">14</div><div class="l">篇手稿修订</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="callout">
+    <b>先说清楚这件事的性质：</b>这是 <b>公司官方宣称</b>，不是数学界认证。发布时未运行检查器，官方承认「未形式化部分可能有问题」；次日即撤回 3 篇、修订 14 篇。本页按「AI 公司自己宣称证明」口径收录——公司敢公开宣称有声誉成本，但也必须同时看到它经不起逐行核验的部分。
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>事件时间线</h2></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2026-10-06　发布</div>
+        <div class="tl-body">OpenAI 在 GitHub 一次性放出 <b>722 篇手稿 / 372 个问题族</b>，覆盖数论、代数几何、分析、群论、计算复杂性等。约 42% 核心成果带 Lean 形式化，其余未形式化；发布时未运行检查器。</div>
+      </div>
+      <div class="tl-item bad">
+        <div class="tl-date">2026-10-07　撤回与修订</div>
+        <div class="tl-body">次日撤回 <b>3 篇</b>涉 Hodge 猜想的手稿——符号错误（-1 记成 +1），依赖构造另两篇一并撤回；同时修订 <b>14 篇</b>。Lekili / Sheridan 指出正负自交约定弄反，非简单可修。</div>
+      </div>
+      <div class="tl-item bad">
+        <div class="tl-date">随后　质量争议</div>
+        <div class="tl-body">官方承认「未形式化部分可能有问题」；Connes 刚性猜想反例（八月的十项进展之一）被 Nielsen 逐行驳回——「AI 证对了每句话，但已跟原猜想无关」。语义错位成为主要失败模式，而非算术错误。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">持续　数学界消化中</div>
+        <div class="tl-body">克雷研究所截至 12 月 4 日未认定任何千禧年问题因此获解。大量成果停留在「宣称」或「Lean 形式化」台阶，尚未走完独立复核 → 数学界接受。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>代表问题清单（可点名部分）</h2></div>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:14px">722 篇手稿无公开逐条清单，以下为报告中可点名的代表问题，按领域归类。带红框者为已被撤回 / 驳回的条目。</p>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>数论与代数学</div><div class="chips">
+      <div class="chip">Hilbert 第十问题 over ℚ</div>
+      <div class="chip">Catalan 常数无理性</div>
+      <div class="chip">Kaplansky 零因子反例</div>
+      <div class="chip">Wall D(2) 反例</div>
+      <div class="chip">ζ 奇值代数独立</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>代数几何</div><div class="chips">
+      <div class="chip">CM 阿贝尔簇有理 Hodge</div>
+      <div class="chip flag">Hodge 猜想相关 3 篇（已撤回）</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>群论与组合</div><div class="chips">
+      <div class="chip">非 sofic 群</div>
+      <div class="chip">Hilbert–Smith 全维</div>
+      <div class="chip">自由群因子同构</div>
+      <div class="chip">唯一游戏猜想</div>
+      <div class="chip">Hadwiger 反例</div>
+      <div class="chip flag">Connes 刚性反例（被驳回）</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>计算复杂性</div><div class="chips">
+      <div class="chip">矩阵乘法指数 ω ≤ 9/4</div>
+      <div class="chip">ETH 否证</div>
+      <div class="chip">VP ≠ VNP</div>
+      <div class="chip">算术电路下界</div>
+    </div></div>
+
+    <div class="cat"><div class="cat-h"><span class="dot"></span>分析与其他</div><div class="chips">
+      <div class="chip">Kakeya 极大函数</div>
+      <div class="chip">球堆积 / 码界</div>
+      <div class="chip">多色 Ramsey #183</div>
+      <div class="chip">Erdős #146 / #180</div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>为什么这件事值得单独立页</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="ic">↑</span>规模空前</h3>
+        <ul>
+          <li><b>372 个问题族</b>一次性覆盖，超过任何单家机构一年的公开宣称量。</li>
+          <li>从千禧年级（Hodge、Hilbert）到复杂性核心（VP≠VNP、ETH），跨度极大。</li>
+          <li>把「AI 做研究」从单题演示推进到<b>批量生产</b>的量级。</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3><span class="ic">!</span>质量存疑</h3>
+        <ul>
+          <li>约 <b>42%</b> 有 Lean，其余未形式化；官方明说「可能有问题」。</li>
+          <li>发布时<b>未运行检查器</b>——先放出、后校验。</li>
+          <li>次日撤回 3 篇、修订 14 篇；Hodge 手稿符号约定弄反，非简单可修。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3><span class="ic">◎</span>核心教训：失败模式是「语义错位」，不是算错</h3>
+      <p style="margin:0;font-size:14px;color:#334155">Lean 形式化通过 ≠ 证明了原猜想。Connes 刚性反例中，形式命题与原猜想不对齐；Navier–Stokes 的自然语言稿与 Lean 稿出现 m+4 / m+5 不一致。代码通过不等于论文通过——这是理解这批成果最关键的一把尺子。</p>
+      <div class="quote">「AI 证对了每句话，但已跟原猜想无关。」——Nielsen 逐行复核 3.7 万行 Lean 后的评价</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>证据台阶：这批成果停在哪一级</h2></div>
+    <div class="ladder">
+      <div class="step"><div class="s-no">STEP 1</div><div class="s-t">公司官方宣称</div><div class="s-d">这批全部到达</div></div>
+      <div class="step on"><div class="s-no">STEP 2</div><div class="s-t">Lean 形式化</div><div class="s-d">约 42% 到达</div></div>
+      <div class="step"><div class="s-no">STEP 3</div><div class="s-t">独立复核</div><div class="s-d">少数到达</div></div>
+      <div class="step"><div class="s-no">STEP 4</div><div class="s-t">数学界接受</div><div class="s-d">尚未到达</div></div>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">口径提醒：「官方宣称」是公司的自我陈述，有声誉成本但也可能出错；「被否定」含明确驳回、撤回、降级为文献检索；「争议中」指数学界尚无共识。官方宣称 ≠ 学术成立。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>来源与访问日期</h2></div>
+    <div class="src">
+      <h3>原始出处（网址原样保留）</h3>
+      <ol>
+        <li>OpenAI 十项进展公告：<a href="https://openai.com/index/ten-advances-in-mathematics/" target="_blank" rel="noopener">https://openai.com/index/ten-advances-in-mathematics/</a></li>
+        <li>OpenAI GitHub 数学仓库：<a href="https://github.com/openai/math" target="_blank" rel="noopener">https://github.com/openai/math</a></li>
+        <li>Navier–Stokes 中文公告：<a href="https://openai.com/zh-Hans-CN/index/navier-stokes-solution/" target="_blank" rel="noopener">https://openai.com/zh-Hans-CN/index/navier-stokes-solution/</a></li>
+        <li>稿码不一致（剑桥/KCL 团队）：arXiv:2610.08144</li>
+        <li>澎湃《2026，AI 给数学家带来危机》：<a href="https://www.thepaper.cn/newsDetail_forward_33635526" target="_blank" rel="noopener">https://www.thepaper.cn/newsDetail_forward_33635526</a></li>
+      </ol>
+      <p class="access" style="margin:14px 0 0">访问日期：2026-12-20 · 数据口径与逐条明细见追踪台「AI 大模型 2026 数学突破调研 v2.0」报告。722 篇手稿无公开逐条清单，本页代表问题从可点名记录中抽取，非完整枚举。</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>AI 数学进展追踪台 · 特别专题 · 2026-12-21</span>
+    <span><a href="#" data-goto="dash">← 返回追踪台看板</a></span>
+  </div>
+
+</div>
+  </section>
+</div>
+
+  <!-- 顶级问题库 -->
+  <section class="panel" id="claims">
+    <div class="card v5-intro">
+      <h2>顶级数学问题 · 宣称事件库 <span class="pill">53 条 · 2024-01 ~ 2026-12</span></h2>
+      <p><b>口径</b>：顶级数学问题 = 千禧年大奖难题级、希尔伯特问题级、或悬置数十年的中心猜想；<b>剔除</b>竞赛题、常规 Erdős 清扫、OEIS 猜想、基准测试题。主口径 = 计入「公司宣称 / 被否定」两条线的记录，其余以「旁证 / 批量层 / 社区背景」保留并标注。</p>
+      <p>本页 53 条 = v2.0 的 46 条 + 12-21 增补 7 条（4D 光滑庞加莱×2、BSD、Rubinstein 核验、Sutherland 41 项核验、FLT 新证法、Clay 声明）；每行带「是否计入主口径」原始判定与来源。</p>
+    </div>
+    <div class="kpis" id="claimsKpis"></div>
+    <div class="toolbar">
+      <select id="cYear"><option value="">全部年份</option></select>
+      <select id="cRegion"><option value="">全部地区</option></select>
+      <select id="cType"><option value="">全部数据类型</option></select>
+      <select id="cMain"><option value="">主口径：全部</option><option value="yes">仅主口径</option><option value="no">仅非主口径</option></select>
+      <input id="cSearch" type="search" placeholder="搜索主体 / 问题 / 说明…">
+      <button class="btn ghost" id="cReset">重置</button>
+      <span class="pill" id="cCount">—</span>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table id="claimsTable">
+        <thead><tr>
+          <th>月份</th><th>地区</th><th>主体 / 机构</th><th>公开未证明问题</th><th>宣称数</th><th>状态</th><th>否定 / 撤回</th><th>口径与证据说明</th><th>来源</th>
+        </tr></thead>
+        <tbody id="claimsBody"></tbody>
+      </table>
+    </div>
+    <div class="footnote">状态标记：S1 已核验 / S2 待核验 / S3 被否定（含争议标注）/ 批量层单列 / 旁证 / 社区事件。「被否定」含明确驳回、撤回、降级；「争议中」指数学界尚无共识。官方宣称 ≠ 学术成立。</div>
+  </section>
+
+  <!-- 未解问题分级 -->
+  <section class="panel" id="unsolved">
+    <div class="card v5-intro">
+      <h2>未解数学问题 · 五级难度库 <span class="pill">62 条</span></h2>
+      <p>按「为什么还没被解决」分级：<b>L0</b> 原理上不可解（算力再大也无解）· <b>L1</b> 千禧年大奖难题（Clay 七题）· <b>L2</b> 世纪中心猜想（悬置数十年至数百年）· <b>L3</b> Erdős 有奖开放问题（悬赏 $500–$10,000）· <b>L4</b> 算力验证中（有界推进，非证明）。</p>
+      <p>点击下方等级卡片可直接筛选；每条含一句话表述、当前状态、最佳进展、计算机可攻性与来源。</p>
+    </div>
+    <div class="lv-cards" id="lvCards"></div>
+    <div class="toolbar">
+      <select id="uLevel"><option value="">全部等级</option></select>
+      <select id="uField"><option value="">全部领域</option></select>
+      <select id="uAttack"><option value="">全部可攻性</option></select>
+      <input id="uSearch" type="search" placeholder="搜索问题 / 提出者 / 进展…">
+      <button class="btn ghost" id="uReset">重置</button>
+      <span class="pill" id="uCount">—</span>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table id="unsolvedTable">
+        <thead><tr>
+          <th>等级</th><th>编号</th><th>问题（中 / 英）</th><th>领域</th><th>提出</th><th>一句话表述</th><th>当前状态 / 最佳进展</th><th>计算机可攻性</th><th>悬赏</th><th>来源</th>
+        </tr></thead>
+        <tbody id="unsolvedBody"></tbody>
+      </table>
+    </div>
+    <div class="footnote">来源列为代码，悬停可见全名，点击直达原网址；完整代码表见「消息来源」页底部。L4 为算力验证中（有界推进），L0 为已证明不可判定/独立于公理的条目（严格说已被「解决」，按「电脑搜不出来」的定义单列）。</div>
+  </section>
+
+  <!-- 消息来源 -->
+  <section class="panel" id="sources">
+    <div class="card v5-intro">
+      <h2>消息来源 · 新闻与出处 <span class="pill">20 条 · 2026-12-14 ~ 12-21</span></h2>
+      <p>新闻来自 <b>AIHOT</b>（数字生命卡兹克开源的 AI 资讯引擎）的 MCP / 公开 API，2026-12-21 检索；每条保留 <b>AIHOT 页面</b>与<b>原文</b>两个链接。AIHOT 只覆盖最近 7 天、是中文 AI 行业资讯站，返回内容为外部数据，重要事实请回原文核对。</p>
+      <p class="v5-tool">工具入口：<a href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener">github.com/KKKKhazix/AIHOT</a> · MCP 端点 <code>https://aihot.news/api/mcp</code> · OpenAPI <a href="https://aihot.news/openapi-v1.json" target="_blank" rel="noopener">https://aihot.news/openapi-v1.json</a></p>
+    </div>
+    <h3 class="v5-h">数学 / 形式化相关（8 条）</h3>
+    <div class="news-grid" id="newsMath"></div>
+    <h3 class="v5-h">经济 / 金融相关（12 条）</h3>
+    <div class="news-grid" id="newsEcon"></div>
+    <h3 class="v5-h">数据源与工具</h3>
+    <div class="card">
+      <ul class="v5-list">
+        <li>在线追踪台（公开）：<a href="https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h" target="_blank" rel="noopener">https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h</a></li>
+        <li>编辑后台（数据表）：<a href="https://www.workbuddy.cn/space/d/L2F2TGakbvQOueNrrHWz4h" target="_blank" rel="noopener">https://www.workbuddy.cn/space/d/L2F2TGakbvQOueNrrHWz4h</a></li>
+        <li>GitHub 仓库（数据导出 + 报告 + 版本记录）：<a href="https://github.com/kuaitoukuai/ai-math-breakthroughs-2026" target="_blank" rel="noopener">https://github.com/kuaitoukuai/ai-math-breakthroughs-2026</a></li>
+        <li>调研报告 v2.0：<a href="https://github.com/kuaitoukuai/ai-math-breakthroughs-2026" target="_blank" rel="noopener">AI大模型2026数学突破调研_2026-12-20.md</a>（仓库根目录）</li>
+        <li>Excel 库：AI顶级数学宣称事件数据库（46 条）、未解数学问题分级库（62 条）——仓库 <code>output/</code> 目录</li>
+        <li>AIHOT 仓库：<a href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener">https://github.com/KKKKhazix/AIHOT</a> · MCP：<a href="https://aihot.news/api/mcp" target="_blank" rel="noopener">https://aihot.news/api/mcp</a></li>
+      </ul>
+    </div>
+    <details class="card v5-details">
+      <summary>未解问题库 · 来源代码表（<span id="legendCount">—</span> 个来源，点击展开）</summary>
+      <div style="overflow-x:auto;margin-top:12px">
+        <table id="legendTable">
+          <thead><tr><th>代码</th><th>来源名称</th><th>网址</th></tr></thead>
+          <tbody id="legendBody"></tbody>
+        </table>
+      </div>
+    </details>
+    <div class="footnote">访问日期：2026-12-21。新闻清单原始文件：AIHOT数学经济新闻搜索清单_2026-12-21.md（含 31 条去重结果与 11 条噪声说明）。</div>
+  </section>
+
+  <!-- 能力榜 -->
+  <section class="panel" id="score">
+    <div class="card v5-intro">
+      <h2>AI 公司顶级数学能力计分卡 <span class="pill">2026-12-21 · 编辑部侧写</span></h2>
+      <p><b>为什么用顶级数学问题当尺子</b>：今天的 AI 在几乎所有「有标准答案」的考试里都接近满分，常人已无从判断谁更强——就像让一个二本学生评价清华和哈佛。但「公开未证明的顶级数学问题」是人类智识的公共标尺：没有参考答案、悬置几十年；每多走一步都要被数学界和机器（Lean 内核）同时检验。看一家 AI 公司在这些题上<b>敢碰什么、走到哪一步、被谁核验、有没有被推翻</b>，就能从侧面看出它的真实能力。</p>
+      <p><b>声明</b>：这是依据公开报道做的<b>能力侧写</b>，不是权威排名。权重是主观选择，<b>硬事实（日期/事件/验证状态）与判断（权重/分数）分开标注</b>；「宣称」≠「成立」，「Lean 通过」≠「人类理解」，「独立核验」≠「同行评审」。</p>
+    </div>
+
+    <div class="card" style="overflow-x:auto">
+      <h2>主榜 · 顶级数学攻坚指数 <span class="pill">千禧年 / 世纪级名题</span></h2>
+      <table id="scoreTable">
+        <thead><tr>
+          <th>排名</th><th>公司 / 机构</th><th>地区</th><th>主榜得分</th><th>指数</th><th>千禧年级</th><th>世纪级</th><th>被否定</th><th>平均验证</th><th>流程</th><th>一句话点评</th>
+        </tr></thead>
+        <tbody id="scoreBody"></tbody>
+      </table>
+      <div class="footnote">主榜只统计 M（千禧年 7 题）与 H（世纪级名题）两级；研究级开放问题（Erdős/OEIS 等）另列副榜，避免批量刷分。指数以榜首为 100。「被否定」列含被驳回、撤回、降级。</div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h2>计分方法（透明可改）</h2>
+        <p class="v6-p">单个结果得分 = <b>问题权重 W</b> × <b>验证系数 V</b>；被撤回/被驳回再扣 <b>0.3W</b>。</p>
+        <table class="v6-rule">
+          <thead><tr><th>问题等级</th><th>权重 W</th><th>验证等级</th><th>系数 V</th></tr></thead>
+          <tbody>
+            <tr><td>千禧年难题（Clay 七题）</td><td>5</td><td>T4 同行评审 / 广泛认可</td><td>1.00</td></tr>
+            <tr><td>世纪级名题（悬置 ≥30 年 / 菲尔兹奖级猜想）</td><td>3</td><td>T3 独立专家核验</td><td>0.80</td></tr>
+            <tr><td>研究级开放问题（Erdős / OEIS 等）</td><td>1（仅副榜）</td><td>T2.5 形式化 + 独立编译/初检（有争议）</td><td>0.65</td></tr>
+            <tr><td>已证定理形式化 / 基准题</td><td>0（不计分）</td><td>T2 形式化 / 开源可复检</td><td>0.50</td></tr>
+            <tr><td>—</td><td>—</td><td>T1 仅官方宣称</td><td>0.25</td></tr>
+            <tr><td>—</td><td>—</td><td>T0 被否定 / 撤回</td><td>0（另扣分）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>怎么读这张榜</h2>
+        <ul class="v5-list">
+          <li><b>看「验证等级」而不是「宣称数量」</b>：喊了 10 道题全是 T1，不如一道走到 T3。</li>
+          <li><b>看扣分</b>：撤回、被驳、降级都会掉分——公开宣称有声誉成本，但批量发布风险更高。</li>
+          <li><b>看流程</b>：同行评审？接受独立核验？开源可复检？还是只发 GitHub 绕过审稿？</li>
+          <li><b>两条路线</b>：OpenAI / Anthropic 主攻千禧年与世纪级题；DeepMind 不碰千禧年，把 Erdős/OEIS 清扫做到 Science 同行评审——不是谁对谁错，是两种能力观。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="v5-h">公司证据卡（主榜）</h3>
+    <div id="scoreCards"></div>
+
+    <h3 class="v5-h">主榜之外：研究级赛道产出（副榜，不并入主榜得分）</h3>
+    <div class="card" style="overflow-x:auto">
+      <table id="rBoardTable">
+        <thead><tr><th>#</th><th>主体</th><th>地区</th><th>开放问题数</th><th>最高验证</th><th>说明 / 来源</th></tr></thead>
+        <tbody id="rBoardBody"></tbody>
+      </table>
+      <div class="footnote">副榜衡量的是「可验证产出规模」，不是「顶级问题攻坚」：Erdős 清扫、OEIS 猜想、自建题库的题量可以很大。</div>
+    </div>
+
+    <div class="card v6-others-card">
+      <h2>其余主体的位置</h2>
+      <ul class="v5-list" id="othersList"></ul>
+    </div>
+
+    <div class="footnote" id="scoreCaveat"></div>
+  </section>
+
+<script>
+(function(){
+  var smart = window.__SMART_PAGE__;
+  var db = smart && smart.database;
+  var DATABASE_ID = 'db:math_claims';
+  var allRows = [];
+  var SCHEMA_OPTIONS = {};
+  var charts = {};
+  var sortField = '日期', sortDir = -1;
+
+  var SELECT_FIELDS = ['公司','地区','问题类别','宣称类型','验证状态'];
+  var OPTION_SETS = {
+    '公司':[['OpenAI','OpenAI'],['Google DeepMind','Google DeepMind'],['Anthropic','Anthropic'],['xAI','xAI'],['腾讯混元','腾讯混元'],['字节 Seed','字节 Seed'],['阿里通义','阿里通义'],['Kimi 月之暗面','Kimi 月之暗面'],['DeepSeek','DeepSeek'],['智谱 GLM','智谱 GLM'],['其他','其他']],
+    '地区':[['国外','国外'],['国内','国内']],
+    '问题类别':[['千禧年大奖','千禧年大奖'],['著名猜想','著名猜想'],['Erdős/OEIS','Erdős/OEIS'],['经典清单','经典清单'],['其他开放问题','其他开放问题']],
+    '宣称类型':[['宣称证明','宣称证明'],['宣称反例','宣称反例'],['部分进展','部分进展']],
+    '验证状态':[['官方宣称','官方宣称'],['Lean形式化','Lean形式化'],['专家核验','专家核验'],['被否定','被否定'],['争议中','争议中'],['待核实','待核实']]
+  };
+
+  function val(row, field){
+    var v = row[field];
+    if(v==null) return '';
+    if(typeof v === 'object'){
+      if(Array.isArray(v)) return v.map(function(x){return x && (x.text||x.name)||'';}).join(',');
+      if('text' in v) return v.text;
+      if('link' in v) return v.link;
+    }
+    return String(v);
+  }
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  function escapeHtml(s){return esc(s);}
+  function byId(id){return document.getElementById(id);}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  function tagSpan(cls,text){return el('span','tag '+cls,text);}
+
+  function boot(){
+    document.querySelectorAll('.tab').forEach(function(t){
+      t.addEventListener('click',function(){
+        document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+        document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+        t.classList.add('active');
+        byId(t.getAttribute('data-tab')).classList.add('active');
+        window.scrollTo(0,0);
+        if(t.getAttribute('data-tab')==='dash') renderCharts();
+      });
+    });
+    document.querySelectorAll('[data-goto]').forEach(function(a){
+      a.addEventListener('click',function(ev){
+        ev.preventDefault();
+        var target=a.getAttribute('data-goto');
+        var t=document.querySelector('.tab[data-tab="'+target+'"]');
+        if(t)t.click();
+      });
+    });
+    if(!db){
+      byId('listState').className='error';
+      byId('listState').textContent='数据服务不可用：当前环境未注入数据SDK，请通过 WorkBuddy 托管页面访问。';
+      return;
+    }
+    loadSchemaThenData();
+    bindForm();
+    bindFilters();
+  }
+
+  function loadSchemaThenData(){
+    var p = db.getSchema ? db.getSchema({databaseId:DATABASE_ID}) : Promise.resolve({properties:[]});
+    Promise.resolve(p).catch(function(){return {properties:[]};}).then(function(schema){
+      (schema.properties||[]).forEach(function(f){
+        if(f.type==='select'||f.type==='multi_select'){
+          SCHEMA_OPTIONS[f.name]=(f.config&&f.config.options)||[];
+        }
+      });
+      // 用真实 schema 的选项覆盖默认（若有），否则用内置集合填充表单
+      SELECT_FIELDS.forEach(function(field){
+        var opts = SCHEMA_OPTIONS[field];
+        var pairs = (opts&&opts.length)?opts.map(function(o){return [o.text,o.id||o.text];}):OPTION_SETS[field];
+        fillSelect('entryForm',field,pairs,true);
+      });
+      loadAll();
+      fillFilter('fCompany','公司'); fillFilter('fRegion','地区');
+      fillFilter('fStatus','验证状态'); fillFilter('fType','宣称类型');
+      restoreDraft();
+    });
+  }
+
+  function fillSelect(formName, field, pairs, keepFirst){
+    var form = byId(formName); if(!form) return;
+    var el = form.querySelector('[name="'+field+'"]'); if(!el) return;
+    while(el.firstChild) el.removeChild(el.firstChild);
+    if(keepFirst){var o0=document.createElement('option');o0.value='';o0.textContent='请选择';el.appendChild(o0);}
+    pairs.forEach(function(pr){
+      var o=document.createElement('option');o.value=pr[1];o.textContent=pr[0];el.appendChild(o);
+    });
+  }
+  function fillFilter(id, field){
+    var el=byId(id); if(!el) return;
+    var opts=SCHEMA_OPTIONS[field];
+    var pairs=(opts&&opts.length)?opts.map(function(o){return [o.text,o.id||o.text];}):OPTION_SETS[field];
+    pairs.forEach(function(pr){var o=document.createElement('option');o.value=pr[0];o.textContent=pr[0];el.appendChild(o);});
+  }
+
+  function loadAll(cursor, acc, guard){
+    acc=acc||[]; guard=guard||0;
+    if(guard>100){finishLoad(acc);return;}
+    var pr;
+    try{pr=db.query({databaseId:DATABASE_ID,pageSize:200,sorts:[{property:'日期',direction:'descending'}],startCursor:cursor});}catch(e){showListError(e);return;}
+    Promise.resolve(pr).then(function(res){
+      acc=acc.concat(res.results||[]);
+      var next=res.nextCursor;
+      if(res.hasMore&&next&&next!==cursor&&(res.results||[]).length){loadAll(next,acc,guard+1);}
+      else finishLoad(acc);
+    }).catch(showListError);
+  }
+  function showListError(err){
+    console.error('[database] 加载失败:',err);
+    byId('listState').className='error';
+    byId('listState').textContent='数据加载失败：'+(err&&err.message||'请稍后重试');
+  }
+  function finishLoad(rows){
+    allRows=rows||[];
+    byId('listState').style.display='none';
+    byId('dataTable').style.display='';
+    renderTable(); renderCharts(); renderKPIs();
+  }
+
+  function renderKPIs(){
+    var total=allRows.length;
+    var refuted=allRows.filter(function(r){return val(r,'验证状态')==='被否定';}).length;
+    var foreign=allRows.filter(function(r){return val(r,'地区')==='国外';}).length;
+    var china=allRows.filter(function(r){return val(r,'地区')==='国内';}).length;
+    byId('kpiTotal').textContent=total;
+    byId('kpiRefuted').textContent=refuted;
+    byId('kpiRate').textContent=(total?Math.round(refuted/total*100):0)+'%';
+    byId('kpiRegion').textContent=foreign+' / '+china;
+  }
+
+  function groupCount(field){
+    var m={}; allRows.forEach(function(r){var k=val(r,field)||'未标注';m[k]=(m[k]||0)+1;});
+    return Object.keys(m).map(function(k){return [k,m[k]];}).sort(function(a,b){return b[1]-a[1];});
+  }
+  function statusTag(s){
+    var cls='claim';
+    if(s==='被否定')cls='refute'; else if(s==='争议中')cls='dispute';
+    else if(s==='专家核验'||s==='Lean形式化')cls='verify';
+    else if(s==='宣称证明')cls='proof'; else if(s==='宣称反例')cls='counter'; else if(s==='部分进展')cls='partial';
+    return tagSpan(cls,s);
+  }
+  function typeTag(t){
+    var cls=t==='宣称反例'?'counter':t==='部分进展'?'partial':'proof';
+    return tagSpan(cls,t);
+  }
+
+  function renderCharts(){
+    if(typeof Chart==='undefined') return;
+    var gridColor='rgba(120,120,140,.12)', tickColor='#6b7280';
+    function mk(id,cfg){var c=byId(id);if(!c)return;if(charts[id])charts[id].destroy();charts[id]=new Chart(c.getContext('2d'),cfg);}
+    Chart.defaults.font.family='-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif';
+    Chart.defaults.color=tickColor;
+
+    var comp=groupCount('公司');
+    mk('chartCompany',{type:'bar',data:{labels:comp.map(function(x){return x[0];}),datasets:[{label:'宣称数',data:comp.map(function(x){return x[1];}),backgroundColor:'#2563eb',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tickColor,maxRotation:45,minRotation:0},grid:{display:false}},y:{beginAtZero:true,ticks:{stepSize:1,color:tickColor},grid:{color:gridColor}}}}});
+
+    var st=groupCount('验证状态');
+    var stColor={'被否定':'#dc2626','争议中':'#d97706','专家核验':'#16a34a','Lean形式化':'#0d9488','官方宣称':'#7c3aed','待核实':'#9ca3af'};
+    mk('chartStatus',{type:'doughnut',data:{labels:st.map(function(x){return x[0];}),datasets:[{data:st.map(function(x){return x[1];}),backgroundColor:st.map(function(x){return stColor[x[0]]||'#9ca3af';}),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:tickColor,boxWidth:12,font:{size:11}}}}}});
+
+    var mm={}; allRows.forEach(function(r){var d=val(r,'日期').slice(0,7);if(d)mm[d]=(mm[d]||0)+1;});
+    var months=Object.keys(mm).sort();
+    mk('chartMonth',{type:'line',data:{labels:months,datasets:[{label:'宣称数',data:months.map(function(k){return mm[k];}),borderColor:'#0d9488',backgroundColor:'rgba(13,148,136,.12)',fill:true,tension:.3,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tickColor,maxRotation:45},grid:{display:false}},y:{beginAtZero:true,ticks:{stepSize:1,color:tickColor},grid:{color:gridColor}}}}});
+
+    var cat=groupCount('问题类别');
+    mk('chartCategory',{type:'bar',data:{labels:cat.map(function(x){return x[0];}),datasets:[{label:'数量',data:cat.map(function(x){return x[1];}),backgroundColor:'#7c3aed',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{stepSize:1,color:tickColor},grid:{color:gridColor}},y:{ticks:{color:tickColor},grid:{display:false}}}}});
+  }
+
+  function filtered(){
+    var c=byId('fCompany').value,rg=byId('fRegion').value,st=byId('fStatus').value,ty=byId('fType').value;
+    var q=byId('fSearch').value.trim().toLowerCase();
+    return allRows.filter(function(r){
+      if(c&&val(r,'公司')!==c)return false;
+      if(rg&&val(r,'地区')!==rg)return false;
+      if(st&&val(r,'验证状态')!==st)return false;
+      if(ty&&val(r,'宣称类型')!==ty)return false;
+      if(q){var hay=(val(r,'问题名称')+' '+val(r,'备注')).toLowerCase();if(hay.indexOf(q)===-1)return false;}
+      return true;
+    });
+  }
+  function renderTable(){
+    var rows=filtered();
+    rows.sort(function(a,b){
+      var av=val(a,sortField),bv=val(b,sortField);
+      if(av<bv)return -1*sortDir; if(av>bv)return 1*sortDir; return 0;
+    });
+    byId('listCount').textContent='共 '+rows.length+' 条';
+    var tb=byId('tbody'); tb.innerHTML='';
+    if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="empty">无匹配记录</td></tr>';return;}
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      var years=val(r,'悬置年限');
+      tr.appendChild(el('td',null,val(r,'日期').slice(0,10)));
+      tr.appendChild(el('td',null,val(r,'公司')));
+      var region=val(r,'地区');
+      var tdRegion=el('td'); tdRegion.appendChild(tagSpan(region==='国内'?'cn':'foreign',region)); tr.appendChild(tdRegion);
+      var tdName=el('td',null,val(r,'问题名称'));
+      if(years){tdName.appendChild(document.createTextNode(' '));tdName.appendChild(el('span','pill','悬'+years+'年'));}
+      tr.appendChild(tdName);
+      tr.appendChild(el('td',null,val(r,'问题类别')));
+      var tdType=el('td'); tdType.appendChild(typeTag(val(r,'宣称类型'))); tr.appendChild(tdType);
+      var tdStatus=el('td'); tdStatus.appendChild(statusTag(val(r,'验证状态'))); tr.appendChild(tdStatus);
+      var src=val(r,'来源链接'); var tdSrc=el('td');
+      if(src){var a=el('a',null,'链接');a.href=src;a.target='_blank';a.rel='noopener';tdSrc.appendChild(a);}else{tdSrc.textContent='—';}
+      tr.appendChild(tdSrc);
+      tb.appendChild(tr);
+    });
+  }
+  function bindFilters(){
+    ['fCompany','fRegion','fStatus','fType'].forEach(function(id){byId(id).addEventListener('change',renderTable);});
+    byId('fSearch').addEventListener('input',renderTable);
+    byId('btnReset').addEventListener('click',function(){['fCompany','fRegion','fStatus','fType'].forEach(function(id){byId(id).value='';});byId('fSearch').value='';renderTable();});
+    document.querySelectorAll('th[data-sort]').forEach(function(th){
+      th.addEventListener('click',function(){var f=th.getAttribute('data-sort');sortDir=(sortField===f)?-1*sortDir:-1;sortField=f;renderTable();});
+    });
+  }
+
+  function bindForm(){
+    var form=byId('entryForm');
+    form.addEventListener('input',debounce(saveDraft,300));
+    form.addEventListener('change',debounce(saveDraft,300));
+    byId('btnClear').addEventListener('click',function(){try{localStorage.removeItem('amath_draft');}catch(e){}form.reset();showMsg('','ok');});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=form.querySelector('[type=submit]'); if(btn){btn.disabled=true;btn.textContent='提交中…';}
+      var props={};
+      var fields={'公司':'select','地区':'select','日期':'date','问题类别':'select','宣称类型':'select','验证状态':'select','问题名称':'text','悬置年限':'number','备注':'text'};
+      Object.keys(fields).forEach(function(f){
+        var el=form.querySelector('[name="'+f+'"]'); if(!el)return; var v=el.value;
+        if(!v)return;
+        var t=fields[f];
+        if(t==='number'){ props[f]={number:parseFloat(v)}; }
+        else { var pv={}; pv[t]=v; props[f]=pv; }
+      });
+      var urlEl=form.querySelector('[name="来源链接"]');
+      if(urlEl&&urlEl.value){props['来源链接']={url:{text:'来源',link:urlEl.value}};}
+      var pr; try{pr=db.addRecord({databaseId:DATABASE_ID,properties:props});}catch(err){fail(err);return;}
+      Promise.resolve(pr).then(function(){
+        try{localStorage.removeItem('amath_draft');}catch(e){}
+        form.reset();showMsg('已入库！看板与明细已刷新。','ok');
+        loadAll();
+      }).catch(fail).then(function(){if(btn){btn.disabled=false;btn.textContent='提交入库';}});
+      function fail(err){console.error('[database] 提交失败:',err);showMsg('提交失败：'+(err&&err.message||'请稍后重试')+'（草稿已保留）','bad');if(btn){btn.disabled=false;btn.textContent='提交入库';}}
+    });
+  }
+  function showMsg(text,kind){var m=byId('formMsg');m.className='msg '+(kind||'ok');m.textContent=text;if(!text)m.className='msg';}
+  function debounce(fn,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){fn.apply(c,a);},ms);};}
+  function saveDraft(){
+    var form=byId('entryForm');var d={};
+    Array.prototype.forEach.call(form.querySelectorAll('[name]'),function(el){if(el.name!=='来源链接'||el.value)d[el.name]=el.value;});
+    try{localStorage.setItem('amath_draft',JSON.stringify(d));}catch(e){}
+  }
+  function restoreDraft(){
+    var form=byId('entryForm');var d;try{d=JSON.parse(localStorage.getItem('amath_draft')||'{}');}catch(e){}
+    Object.keys(d||{}).forEach(function(k){var el=form.querySelector('[name="'+k+'"]');if(el)el.value=d[k];});
+  }
+
+  boot();
+  // defer 的 Chart.js 可能在数据加载后才就绪，补一次渲染兜底
+  window.addEventListener('load',function(){ if(typeof Chart!=='undefined') renderCharts(); });
+})();
+</script>
+<script type="application/json" id="claimsData">[{"序号":1,"月份":"2026-01","国内外":"国外","主体/机构":"（旁证，不计入主口径）","公开未证明问题":"1 个 Erdős 问题（剑桥本科生 + GPT-5.2/Harmonic Aristotle）","宣称数量(题)":0,"状态":"主体非机构官方宣称","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"首个被社区记录的自主 AI 解决 Erdős 问题；主体为个人研究者，未计入","来源":"airesearchcenter.org/insights/erdos-verification-constraint","是否计入主口径":"否","数据类型":"旁证"},{"序号":2,"月份":"2026-04","国内外":"国内","主体/机构":"北大 AI4Math（高校团队）","公开未证明问题":"交换代数 Anderson 猜想","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"约 1.9 万行 Lean 4，效率≥10× 资深 Lean 专家；主体放宽到高校 AI 团队","来源":"stdaily.com 2026-04/06","是否计入主口径":"是（放宽口径）","数据类型":"主口径"},{"序号":3,"月份":"2026-05","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"Erdős 1946 单位距离猜想（1946，80 年）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"官方博客 + 9 位数学家联署评述，Gowers 称可投 Annals；Sawin 细化 δ=0.014","来源":"arex-research.com；thepaper.cn；airesearchcenter.org","是否计入主口径":"是","数据类型":"主口径"},{"序号":4,"月份":"2026-05","国内外":"国外","主体/机构":"Google / DeepMind","公开未证明问题":"9 个 Erdős 开放问题（2 个悬置>50 年）","宣称数量(题)":9,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"5月为单位距离公布后两日的首次预告；10/8 Science 论文为正式发表，不重复计数","来源":"airesearchcenter.org；stdaily.com 2026-10/12","是否计入主口径":"否（Erdős 清扫）","数据类型":"Erdős 清扫"},{"序号":5,"月份":"2026-07","国内外":"国外","主体/机构":"Anthropic（Levent Alpöge + Claude Fable 5）","公开未证明问题":"雅可比猜想（1939，87 年）三维反例","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"三行公式反例，数学家当日内复核、SymPy 独立脚本验证，几天内形式化；陶哲轩重构解释","来源":"DeepTech 深科技；CMS Notes 2026-09","是否计入主口径":"是","数据类型":"主口径"},{"序号":6,"月份":"2026-07","国内外":"国外","主体/机构":"AI 辅助生成 Lean 代码（Ramana Kumar）","公开未证明问题":"考拉兹猜想「推翻」宣称","宣称数量(题)":1,"状态":"S3 被否定","否定撤回数(件)":1,"否定方":"Kiran Gopinathan + Lean 官方团队","宣称到否定间隔(天)":3,"口径与证据说明":"7/25 代码通过 Lean；3 天后构造出让 Lean 接受「假」的证明，定位为 Lean 4 内核嵌套归纳类型漏洞，猜想未被推翻","来源":"人民日报客户端 rmharticle/30053569497","是否计入主口径":"是（反面案例）","数据类型":"否定线"},{"序号":7,"月份":"2026-09","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"Navier–Stokes 存在性与光滑性（千禧年难题，外力条件下爆破）","宣称数量(题)":1,"状态":"S3 被否定","否定撤回数(件)":1,"否定方":"Bastounis/Circelli/Hansen（arXiv）","宣称到否定间隔(天)":28,"口径与证据说明":"9/8 公司独立署名发布、约 1 万智能体 88h；10/6《Navier–Stokes lost in translation》指出自然语言与 Lean 至少两处不一致（引理8.6 m+4 vs m+5）；11/2 克雷官网仍未列为已解决","来源":"人民网 2026-10/16；中科院物理所/网易 2026-11/07；OpenAI 官方说明","是否计入主口径":"是","数据类型":"主口径+否定线"},{"序号":8,"月份":"2026-10","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"722 篇数学手稿 / 372 结果族（含准黎曼猜想、四维挂谷等）","宣称数量(题)":0,"状态":"批量层单列","否定撤回数(件)":3,"否定方":"OpenAI 自行勘误（错误被发现）","宣称到否定间隔(天)":1,"口径与证据说明":"不计入逐条主口径，另设批量漏斗图；10/7 撤回 3 篇 Hodge 猜想相关（符号错误），修订 14 篇、更新引用 13 篇，722→719；300/719≈42% 主结果已形式化。补：Trellner 报告称仅 162/722 篇附 Lean 形式化，与 42% 口径有出入，需注明","来源":"人民网 2026-10/16；机器之心；澎湃 2026-10；thepaper 34229550；trellner.com/reports/openai-maths-results-need-full-logs","是否计入主口径":"否（批量层）","数据类型":"批量层"},{"序号":9,"月份":"2026-10","国内外":"国外","主体/机构":"DeepMind AlphaProof Nexus","公开未证明问题":"44 个 OEIS 开放猜想","宣称数量(题)":44,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"Science 10/8 + 全部 Lean 验证；同论文 9 个 Erdős 已在 5 月预告计入，避免重复；与 9 个 Erdős 同篇发表于 Science（10-12 同行评审，AlphaProof Nexus）","来源":"stdaily.com 2026-10/12；新华网","是否计入主口径":"否（OEIS 排除）","数据类型":"OEIS 清扫"},{"序号":10,"月份":"2026-10","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"全维 Kakeya/Stein 限制猜想、ETH 推翻","宣称数量(题)":2,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"10/18 得证、10/19 完成 Lean；报告标注证据 C，未宣布解决质量间隙","来源":"科普中国；原调研报告","是否计入主口径":"是","数据类型":"主口径"},{"序号":11,"月份":"2026-10","国内外":"国内","主体/机构":"上海 AI Lab 书生-S2 + 许地生团队","公开未证明问题":"三维 Ghys 猜想（30+ 年）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"人机协同，首轮 400 页推导，多轮交互后完整解决；arXiv 预印本 + GitHub 代码公开","来源":"sciencenet 2026-10；腾讯新闻 2026-12-19","是否计入主口径":"是","数据类型":"主口径"},{"序号":12,"月份":"2026-11","国内外":"国外","主体/机构":"Anthropic（Alpöge + Claude）","公开未证明问题":"黎曼猜想/广义黎曼猜想（1859，167 年）","宣称数量(题)":1,"状态":"S3 被否定（存争议，见说明）","否定撤回数(件)":1,"否定方":"J. L. Nielsen（PhilArchive）","宣称到否定间隔(天)":1,"口径与证据说明":"11/20 宣称，1700 万行 Lean / 175187 模块；Nielsen 指出 anyGeometry 恒真(24 文件/118 次)、geoDegenerate 退化模型、hExpl6 高度函数 rfl 空壳，判为同义反复。注：Lean FRO 与 Mathlib Initiative 11/21 曾发验证通过声明，学界存在分歧。补：克雷研究所 12/4 将状态由 Unsolved 改为 Active（待验证），丘成桐称\"数学进入新纪元\"、梅纳德 98-99% 把握、Sutherland 独立编译通过；用户资料分析文本明确\"黎曼是质疑但未否定/争议中\"，与表格\"S3 被否定\"矛盾，本库按\"争议中（未撤回）\"归类","来源":"平行智能/网易；光明网 2026-11/24；nrb.bg；中山日报 2026-12-07；中国新闻周刊 2026-11-22；科技日报 2026-11/24；百度百科词条","是否计入主口径":"是","数据类型":"主口径+争议"},{"序号":13,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI GPT-6.3 Astra","公开未证明问题":"10 个长期未解问题（非 sofic 群、Connes 刚性猜想、Ehrhart 体积猜想、3 个 Erdős 等）","宣称数量(题)":10,"状态":"9 项 S2 + 1 项 S3","否定撤回数(件)":1,"否定方":"J. L. Nielsen","宣称到否定间隔(天)":1,"口径与证据说明":"249 页手稿 + Lean 4 证书，仓库 sorry 数为 0，算力约 $2000；Connes 反例次日被逐行核查 37000 行 Lean 后驳回（构造的群不满足 ICC 与性质(T)）；其余若干证明被数学家找到 bug，数量未披露","来源":"顶端新闻 145ED5E740B84975；singularity.kiwi；百度百科 Astra","是否计入主口径":"是","数据类型":"主口径+否定线"},{"序号":14,"月份":"2026-12","国内外":"国外","主体/机构":"Anthropic（Alpöge + Claude，匿名同事）","公开未证明问题":"8 项数论成果（abc 猜想、Vojta、有效 Mordell、Zilber–Pink、GRH 新证、Skolem 可判定性等）","宣称数量(题)":8,"状态":"S1 已核验（41 命题全过）","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"12/7 仅公布 41 个 Lean 陈述(7424 行、全为 sorry)；12/12 补齐 1457 万行/100327 模块，Sutherland 独立验证 41 项全 Pass 并为 abc/GRH 建立衔接证明；代码被系统性混淆，AGMAI 发声明要求公开未混淆源码与自然语言版本。按 8 项成果计，不按 41 个命题计；12-14 Sutherland 独立机检 41/41 通过（1458 万行，Claude Code + 多检查器）","来源":"量子位；网易；nrb.bg；AGIDaily；智源社区 hub.baai.ac.cn/view/60746","是否计入主口径":"是","数据类型":"主口径"},{"序号":15,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI GPT-6.3 Astra + 人","公开未证明问题":"Brocard/阶乘平方问题（150 年）","宣称数量(题)":1,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"用 12/14 开源不等式、24h 内接棒终结，860 个 Lean4 模块从源码一遍编译全过","来源":"36kr 4116138670835462；原调研报告","是否计入主口径":"是","数据类型":"主口径"},{"序号":16,"月份":"2026-12","国内外":"国内","主体/机构":"腾讯混元","公开未证明问题":"HYM140 开放问题官方口径解出 65 道（Hy4 52 + HyProver 13；含悬置 65 年 Hammer 的 X 射线问题）","宣称数量(题)":65,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"自建 140 道开放问题题库，Hy4 单模型 52 道 + HyProver 协同 13 道 = 官方 65 道；GPT-6 Astra 评判 + 人工专家复核；开源权重、416 条轨迹、HyProver；自披露幻觉率 9.5%（约 5 题）；官方博客 12-03 称协同数学家已核验整理丘成桐圆周作用猜想与五维 Petty 等距点猜想","来源":"hunyuan.tencent.com/h5/research；view.inews.qq.com 2026-12-04；arex-research.com；凤凰科技 2026-12-04","是否计入主口径":"否（基准题）","数据类型":"基准题"},{"序号":17,"月份":"2024-01","国内外":"国外","主体/机构":"Google DeepMind","公开未证明问题":"AlphaGeometry（IMO 几何题）","宣称数量(题)":0,"状态":"旁证","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"1 月发布，几何题接近金牌水平。属竞赛题，按新口径排除，仅作能力背景","来源":"thepaper.cn/newsDetail_forward_29681233；ecas.cas.cn","是否计入主口径":"否（竞赛题）","数据类型":"旁证"},{"序号":18,"月份":"2024-03","国内外":"国外","主体/机构":"Google DeepMind","公开未证明问题":"FunSearch 解决 cap set 极值组合学问题 + 在线装箱","宣称数量(题)":2,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"Nature 论文：LLM 程序搜索发现 cap set 新构造，超越已知最佳结果；属极值组合学核心问题但非\"顶级悬案\"级，列为 S1 已核验旁证","来源":"acmis.gzu.edu.cn/2024/0412/c9111a215463","是否计入主口径":"否（非顶级）","数据类型":"旁证"},{"序号":19,"月份":"2024-07","国内外":"国外","主体/机构":"Google DeepMind","公开未证明问题":"AlphaProof + AlphaGeometry 2 在 IMO 2024 达银牌（28/42）","宣称数量(题)":0,"状态":"旁证","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"7/25 发布，解 6 题中的 4 题，差 1 分金牌。竞赛题，排除","来源":"news.sciencenet.cn/htmlnews/2024/7/527356.shtm；人民网 2024-08-05","是否计入主口径":"否（竞赛题）","数据类型":"旁证"},{"序号":20,"月份":"2025-07","国内外":"国外","主体/机构":"OpenAI + Google","公开未证明问题":"IMO 2025 金牌（6 题解 5 题）","宣称数量(题)":0,"状态":"旁证","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"竞赛题，排除。但标志能力跃迁","来源":"thepaper.cn/newsDetail_forward_33131164；ianwang.me/writing/ai-cake-applications","是否计入主口径":"否（竞赛题）","数据类型":"旁证"},{"序号":21,"月份":"2025-10","国内外":"国外","主体/机构":"OpenAI（Mark Sellke + Bubeck）","公开未证明问题":"GPT-5 \"解决\" 10 道 Erdős 问题（#223/#339/#494/#515/#621/#822/#883/#903/#1043/#1079）","宣称数量(题)":10,"状态":"S3 被否定","否定撤回数(件)":1,"否定方":"Thomas Bloom（Erdős 网站维护者）、Hassabis、LeCun","宣称到否定间隔(天)":1,"口径与证据说明":"10/17-18 宣称，数小时内被驳：实为文献检索找到已有解，非原创。Bubeck 删帖道歉，Hassabis 称\" embarrass ing\"。铁证级否定案例","来源":"thepaper.cn/newsDetail_forward_33131164；technews.tw/?p=1455721；163.com/dy/article/KCABQR8K0511AQHO","是否计入主口径":"否（Erdős 清扫）","数据类型":"否定线"},{"序号":22,"月份":"2025-11","国内外":"国外","主体/机构":"Edison Scientific","公开未证明问题":"AI 科学家 Kosmos（读 1500 篇论文/写 4.2 万行代码/12 小时）","宣称数量(题)":0,"状态":"旁证","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"独立科学家评估结论约 80% 准确。AI for Science 工具，非单一数学问题宣称，列旁证","来源":"ianwang.me/writing/ai-cake-applications","是否计入主口径":"否（工具）","数据类型":"旁证"},{"序号":23,"月份":"2025-12","国内外":"国外","主体/机构":"Google DeepMind","公开未证明问题":"Aletheia 扫 700 道 Erdős 自主解 4 道（13 个有意义解中 9 个文献检索）","宣称数量(题)":4,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"arXiv:2601.22401（1 月发表）。论文自陈\"不宣称 Level 3/4 突破\"；作者称题目冷门而非困难。Erdős 清扫，排除","来源":"thepaper.cn/newsDetail_forward_33635526；原调研报告","是否计入主口径":"否（Erdős 清扫）","数据类型":"Erdős 清扫"},{"序号":24,"月份":"2026-06","国内外":"国外","主体/机构":"数学界（IMU 背书）","公开未证明问题":"莱顿宣言（Leiden Declaration on AI and Mathematics）","宣称数量(题)":0,"状态":"社区事件","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"6/2 发布，10/29 定稿，呼吁应对 AI 用于数学研究的挑战，国际数学联盟背书","来源":"idellambrogio.github.io/AIpocalypse_math.pdf","是否计入主口径":"否（社区事件）","数据类型":"社区背景"},{"序号":25,"月份":"2026-07","国内外":"国外","主体/机构":"AI + 三位数学家","公开未证明问题":"麦克斯韦猜想（The Maxwell Conjecture is False）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"7/29 arXiv 四页短文构造反例，致谢称核心思路来自 GPT-5.6 Sol。物理经典猜想，AI 作为证伪方","来源":"new.qq.com/rain/a/20260806A0C9F200","是否计入主口径":"是","数据类型":"主口径"},{"序号":26,"月份":"2026-07","国内外":"国外","主体/机构":"Anthropic + Alpöge","公开未证明问题":"六维球面存在复结构","宣称数量(题)":1,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"8 月宣传，100 多页论文，与 Claude 合作；未计入千禧年清单","来源":"news.sciencenet.cn/htmlnews/2026/9/570863.shtm","是否计入主口径":"否（非顶级）","数据类型":"旁证"},{"序号":27,"月份":"2026-08","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"数学与理论计算机科学十项进展（非 sofic 群、Connes 刚性反例、量子并行重复、CVP 困难性、Ehrhart 体积猜想、多色 Ramsey #183、Erdős #146/#180、球堆积/码界/算术电路下界）","宣称数量(题)":10,"状态":"含 1 项 S3 被否定","否定撤回数(件)":1,"否定方":"J. L. Nielsen","宣称到否定间隔(天)":1,"口径与证据说明":"8/1 发布，全 Lean，token 成本约 2000 美元；Connes 刚性反例被 Nielsen 逐行驳回（构造群非 ICC、不具性质(T)）；量子博弈证明关键条件方向写反；球堆积论证被指与 Miller 2016 工作重合，后修改表述","来源":"openai.com/index/ten-advances-in-mathematics/；news.qq.com/rain/a/20260913A09DOG00","是否计入主口径":"是","数据类型":"主口径+否定线"},{"序号":28,"月份":"2026-09","国内外":"国外","主体/机构":"Anthropic","公开未证明问题":"费马大定理证明形式化（1300 万行 Lean，11 天，30300 中间定理）","宣称数量(题)":0,"状态":"旁证","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"9/4 前后完成，属已证定理的形式化，按新口径明确排除","来源":"peopleapp.com/rmharticle/30053569497","是否计入主口径":"否（已证定理形式化）","数据类型":"旁证"},{"序号":29,"月份":"2026-09","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"Yang–Mills 存在性（不含质量间隙）","宣称数量(题)":1,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"9/10 或 10/16 公布，未获独立验证","来源":"原调研报告","是否计入主口径":"是（边界）","数据类型":"主口径"},{"序号":30,"月份":"2026-09","国内外":"国外","主体/机构":"数学界","公开未证明问题":"25 位菲尔兹奖得主《人工智能在数学中的严重错位》联合声明","宣称数量(题)":0,"状态":"社区事件","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"9/11 发表，后增至 28 位 + 8000 数学家；批评 AI 公司以解数学题作模型基准损害数学科学","来源":"chinanews.com.cn/gj/2026/09-18/10698641.shtm","是否计入主口径":"否（社区事件）","数据类型":"社区背景"},{"序号":31,"月份":"2026-09","国内外":"国外","主体/机构":"数学界","公开未证明问题":"人类数学协会（Association for Human Mathematics, AHM）成立","宣称数量(题)":0,"状态":"社区事件","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"9/29 成立，Peter Scholze 等首批 10 名成员，现超 1000；主张保护数学作为人类事业","来源":"idellambrogio.github.io/AIpocalypse_math.pdf","是否计入主口径":"否（社区事件）","数据类型":"社区背景"},{"序号":32,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"12 篇数学手稿：扩展黎曼猜想、abc 猜想、Schanuel 猜想等","宣称数量(题)":3,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"12/12 GitHub 公开，附 Lean 代码；MIT Sutherland 复核确认扩展黎曼与 abc 形式化证明通过全部机器检查，外部专家确认逻辑无缺陷。机器检查通过 ≠ 传统数学界认定","来源":"百度百科 2026·11Anthropic 与 OpenAI 宣称证明黎曼猜想事件；163.com","是否计入主口径":"是","数据类型":"主口径"},{"序号":33,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"Beal 猜想","宣称数量(题)":1,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"12/16 宣称证明，Lean 翻译完成，未获独立验证；MIT Sutherland 提醒\"Lean 检查 ≠ 论文宣称\"。常被媒体以\"百万美元级\"并列，但非 Clay 七题","来源":"原调研报告","是否计入主口径":"是（同级别，单列）","数据类型":"主口径"},{"序号":34,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"12-12 十二篇（Schanuel、abc、Mumford–Tate、ζ 奇值代数独立、Vojta、Bombieri–Lang、Zilber–Pink、Dedekind ζ 的 ERH 等）","宣称数量(题)":12,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"12 月批量宣称，与 Anthropic 8 项数论成果部分重叠","来源":"原调研报告；百度百科","是否计入主口径":"是","数据类型":"主口径"},{"序号":35,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"Erdős–Mollin–Walsh","宣称数量(题)":1,"状态":"S2 待核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"12/14 宣称","来源":"原调研报告","是否计入主口径":"否（Erdős 清扫）","数据类型":"Erdős 清扫"},{"序号":36,"月份":"2026-12","国内外":"国内","主体/机构":"字节 Seed","公开未证明问题":"三维粘性挂谷猜想 Lean 形式化（约 180 万行，90% 由 Seed-Prover 生成）","宣称数量(题)":1,"状态":"旁证","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"原证明是王虹/Zahl 2025 人类成果，属形式化，按新口径不计入研究级宣称","来源":"原调研报告","是否计入主口径":"否（已证定理形式化）","数据类型":"旁证"},{"序号":37,"月份":"2026-12","国内外":"国内","主体/机构":"阿里","公开未证明问题":"BermudaScope：约 20 年猜想反例","宣称数量(题)":1,"状态":"待核实","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"媒体称找到反例，未指明具体命题、无形式化与第三方验证，记为未核实宣称","来源":"原调研报告","是否计入主口径":"否（待核实）","数据类型":"旁证"},{"序号":38,"月份":"2026-11","国内外":"国内","主体/机构":"Kimi 月之暗面","公开未证明问题":"Erdős #263 Lean 证明","宣称数量(题)":1,"状态":"S3 被否定","否定撤回数(件)":1,"否定方":"官方 TCSExam 论文 / 站点","宣称到否定间隔(天)":0,"口径与证据说明":"官方 TCSExam 论文显示 30 道开放猜想无一独立解出；Erdős #263 的 Lean 证明被站点判 rejected","来源":"原调研报告","是否计入主口径":"否（Erdős 清扫）","数据类型":"否定线"},{"序号":39,"月份":"2026-12","国内外":"国内","主体/机构":"智谱 GLM-5.4","公开未证明问题":"拆解黎曼证明、条件性 Vandiver 结果","宣称数量(题)":0,"状态":"待核实","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"个人署名、未过 arXiv、作者自陈\"可能有错\"","来源":"原调研报告","是否计入主口径":"否（个人署名）","数据类型":"旁证"},{"序号":40,"月份":"2026-05","国内外":"国外","主体/机构":"Google DeepMind","公开未证明问题":"Erdős #26 弱化版反例","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"4/16 结果，Erdős 清扫","来源":"原调研报告","是否计入主口径":"否（Erdős 清扫）","数据类型":"Erdős 清扫"},{"序号":41,"月份":"2026-12","国内外":"国外","主体/机构":"Anthropic","公开未证明问题":"不变子空间问题（反例）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"署名 Claude, Anthropic，5 页论文 + 3640 行 Lean，陶哲轩称出人意料地初等","来源":"原调研报告","是否计入主口径":"是","数据类型":"主口径"},{"序号":42,"月份":"2026-07","国内外":"国外","主体/机构":"xAI","公开未证明问题":"双素数猜想渐近密度上界","宣称数量(题)":1,"状态":"官方宣称","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"xAI 技术博客官方宣称，模型自主完成","来源":"原调研报告","是否计入主口径":"否（非顶级）","数据类型":"旁证"},{"序号":43,"月份":"2026-07","国内外":"国外","主体/机构":"xAI","公开未证明问题":"Poisson 半群超压缩在 S⁴ 失效","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"Grok 4.20，经 UCI 教授 Ivanisvili 验证，给出新 Bellman 函数显式公式","来源":"原调研报告","是否计入主口径":"否（非顶级）","数据类型":"旁证"},{"序号":44,"月份":"2026-12","国内外":"国内","主体/机构":"腾讯混元","公开未证明问题":"Hammer 点源 X 射线问题（反例）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"悬置 65 年，HYM140 基准，Hy4 8 次尝试成功 1 次，HyProver 推广到一般维度；官方 HyProver 将该结果推广到一般维数与阶弦函数版本","来源":"原调研报告","是否计入主口径":"是（放宽口径）","数据类型":"主口径"},{"序号":45,"月份":"2026-10","国内外":"国内","主体/机构":"腾讯混元","公开未证明问题":"丘成桐圆周作用猜想（反例）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"预印本，无 Lean 形式化；腾讯 Hyra 2.0 页面：协同数学家已核验并整理好证明","来源":"原调研报告","是否计入主口径":"否（待核实）","数据类型":"旁证"},{"序号":46,"月份":"2026-07","国内外":"国内","主体/机构":"腾讯混元","公开未证明问题":"和差集指数上确界 = 2（加法组合学）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"悬 50 余年，Hyra + Hy3，arXiv:2607.27199，附 Lean 4 形式化。国产开源模型首次全自动解决数学开放问题","来源":"hy.tencent.com/research/hymath","是否计入主口径":"否（非顶级）","数据类型":"旁证"},{"序号":47,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"四维光滑庞加莱猜想（证伪：构造怪四维球面，6 篇手稿）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；MIT Sutherland 独立核验单个怪球面，确认猜想不成立；「无穷多个怪球面家族」截至 12-21 未全面独立核验","来源":"thepaper.cn/newsDetail_forward_34699708；thepaper.cn/newsDetail_forward_34681670","是否计入主口径":"是","数据类型":"主口径"},{"序号":48,"月份":"2026-12","国内外":"国外","主体/机构":"Anthropic（Alpöge + Claude）","公开未证明问题":"四维光滑庞加莱猜想（独立证伪，11 月中旬完成、12-07 公开）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"与 OpenAI 同期独立得到；经 Manolescu 等 12-07 公开 Lean 代码/纲要/文字证明；Sutherland 独立核验单个怪球面","来源":"thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387","是否计入主口径":"是","数据类型":"主口径"},{"序号":49,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"BSD 猜想（千禧年，秩猜想；896 页，同批 4 篇 2569 页、23600 个 Lean 文件）","宣称数量(题)":1,"状态":"S1 已核验","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"Sutherland 12-20 独立检查 8/8、40/40 通过（Claude Code + 隔离机器 + 多检查器）；命题保真与文字证明待社区审阅；克雷仍列未解；同批另宣称所有阿贝尔簇 Sha 有限（606 页）","来源":"news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm；finance.sina.com.cn/stock/t/2026-12-20/doc-inkeumtr8183882.shtml","是否计入主口径":"是","数据类型":"主口径"},{"序号":50,"月份":"2026-12","国内外":"国外","主体/机构":"数学界（滑铁卢大学 Michael Rubinstein）","公开未证明问题":"OpenAI 扩展黎曼猜想形式化独立验证（1083 文件 / 约 20 万行，多检查器通过）","宣称数量(题)":0,"状态":"社区事件","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"用 Claude Code 在滑铁卢大学服务器完成；强调「机检通过 ≠ 命题准确表达原猜想」","来源":"news.qq.com/rain/a/20261213A0C8IQ00","是否计入主口径":"否（社区事件）","数据类型":"社区背景"},{"序号":51,"月份":"2026-12","国内外":"国外","主体/机构":"数学界（MIT Andrew Sutherland）","公开未证明问题":"Anthropic 41 项数论命题形式化独立核验（1458 万行，41/41 全过）","宣称数量(题)":0,"状态":"社区事件","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"Claude Code + 多独立证明检查器交叉核验；命题保真待确认；同日 Nature 两篇报道","来源":"163.com/dy/article/LE6NNTSH0556I485.html；sohu.com/a/1115077601_122135404","是否计入主口径":"否（社区事件）","数据类型":"社区背景"},{"序号":52,"月份":"2026-12","国内外":"国外","主体/机构":"OpenAI","公开未证明问题":"费马大定理新证法（与 Beal 证明同批，12-14 更新）","宣称数量(题)":0,"状态":"旁证","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"已证定理的新证明，不计入未解问题；同期 12-14 另公布 Beal 猜想证明","来源":"news.qq.com/rain/a/20261221A07UQY00","是否计入主口径":"否（已证定理）","数据类型":"旁证"},{"序号":53,"月份":"2026-12","国内外":"国外","主体/机构":"数学界（Clay 数学研究所）","公开未证明问题":"就 Alpöge 黎曼猜想宣称发声明：历史性时刻，但人类严格理解需艰难过程","宣称数量(题)":0,"状态":"社区事件","否定撤回数(件)":0,"否定方":"","宣称到否定间隔(天)":0,"口径与证据说明":"12-02 表示尚未决定是否颁发 100 万美元；规则需发表满两年 + 全球普遍认可；截至 12-20 官网仍列 RH/BSD 为未解","来源":"news.qq.com/rain/a/20261213A0C8IQ00","是否计入主口径":"否（社区事件）","数据类型":"社区背景"}]</script>
+<script type="application/json" id="unsolvedData">[{"等级":"L0","编号":"L0-01","问题名称":"停机问题","英文名":"Halting Problem","领域":"可计算性/逻辑","提出年份":"1936","提出者":"Alan Turing","一句话表述":"判定任意图灵机在给定输入上是否终停","当前状态":"已证明不可判定","最佳进展与难点":"图灵1936证明不存在通用判定算法；奠定计算机理论基础","计算机可攻性":"原理上不可解","悬赏":"无","AI介入情况":"无","来源代码":"H10"},{"等级":"L0","编号":"L0-02","问题名称":"希尔伯特第十问题","英文名":"Hilbert's Tenth Problem","领域":"数论/可计算性","提出年份":"1900 / 1970","提出者":"Hilbert / Matiyasevich","一句话表述":"判定整系数多项式方程有无整数解","当前状态":"已证明不可解","最佳进展与难点":"1970 Matiyasevich证明通用算法不存在；2026 OpenAI等把不可解性推广到有理数域","计算机可攻性":"原理上不可解","悬赏":"无","AI介入情况":"2026有AI新进展","来源代码":"H10"},{"等级":"L0","编号":"L0-03","问题名称":"连续统假设","英文名":"Continuum Hypothesis","领域":"集合论","提出年份":"1878","提出者":"Cantor","一句话表述":"实数集的基数是否等于阿列夫一","当前状态":"已证明独立","最佳进展与难点":"Godel 1940与Cohen 1963证明在ZFC中既不能证真也不能证伪","计算机可攻性":"独立于公理","悬赏":"无","AI介入情况":"无","来源代码":"HILB"},{"等级":"L0","编号":"L0-04","问题名称":"算术公理相容性","英文名":"Godel Incompleteness","领域":"数理逻辑","提出年份":"1931","提出者":"Kurt Godel","一句话表述":"任何含算术的一致形式系统都存在不可判定命题","当前状态":"已证明","最佳进展与难点":"已在Isabelle等多个证明助手中形式化","计算机可攻性":"原理上不可解","悬赏":"无","AI介入情况":"无","来源代码":"CODEX"},{"等级":"L0","编号":"L0-05","问题名称":"谓词逻辑判定问题","英文名":"Entscheidungsproblem","领域":"逻辑","提出年份":"1936","提出者":"Church / Turing","一句话表述":"判定一阶逻辑公式是否普遍有效","当前状态":"已证明不可判定","最佳进展与难点":"Church与Turing分别独立证明不可判定","计算机可攻性":"原理上不可解","悬赏":"无","AI介入情况":"无","来源代码":"DEC"},{"等级":"L0","编号":"L0-06","问题名称":"Erdos问题中的ZFC独立问题","英文名":"Erdos problems independent of ZFC","领域":"组合数学","提出年份":"—","提出者":"Erdos","一句话表述":"4题独立于ZFC、14题不能从ZFC单独证明或证伪","当前状态":"已证明独立","最佳进展与难点":"社区数据库按公理独立性标记；相关悬赏保留","计算机可攻性":"独立于公理","悬赏":"原悬赏","AI介入情况":"无","来源代码":"ERDA"},{"等级":"L1","编号":"L1-01","问题名称":"黎曼猜想","英文名":"Riemann Hypothesis","领域":"数论","提出年份":"1859","提出者":"Bernhard Riemann","一句话表述":"zeta函数全部非平凡零点实部为二分之一","当前状态":"宣称待验证","最佳进展与难点":"2026-11 Alpoge与Claude产1700万行Lean通过机器检查；12-12 OpenAI扩展RH；CMI列Active","计算机可攻性":"可形式化验证未获共识","悬赏":"100万美元","AI介入情况":"深度介入","来源代码":"CMI"},{"等级":"L1","编号":"L1-02","问题名称":"庞加莱猜想","英文名":"Poincare Conjecture","领域":"拓扑","提出年份":"1904","提出者":"Poincare","一句话表述":"单连通闭三维流形同胚于三维球面","当前状态":"已解决","最佳进展与难点":"2002-03 Perelman证明；2010获千禧年奖（拒绝）","计算机可攻性":"已解决","悬赏":"100万美元(拒领)","AI介入情况":"无","来源代码":"CMI"},{"等级":"L1","编号":"L1-03","问题名称":"P对NP问题","英文名":"P versus NP","领域":"计算复杂性","提出年份":"1971","提出者":"Cook / Levin","一句话表述":"多项式时间可验证是否等于多项式时间可求解","当前状态":"开放","最佳进展与难点":"无严肃完整宣称；natural proofs等障碍定理排除多类技术路线","计算机可攻性":"需全新数学思想","悬赏":"100万美元","AI介入情况":"局部介入(ETH、VP不等于VNP)","来源代码":"CMI"},{"等级":"L1","编号":"L1-04","问题名称":"霍奇猜想","英文名":"Hodge Conjecture","领域":"代数几何","提出年份":"1950","提出者":"W.V.D. Hodge","一句话表述":"特定上同调类是否由代数子簇的有理组合表示","当前状态":"开放","最佳进展与难点":"除子与低维特例已证；2026被中国科协列10大前沿；Nature列为AI未攻克","计算机可攻性":"需全新数学思想","悬赏":"100万美元","AI介入情况":"特例宣称(被质疑)","来源代码":"STD"},{"等级":"L1","编号":"L1-05","问题名称":"纳维-斯托克斯存在性与光滑性","英文名":"Navier-Stokes Existence and Smoothness","领域":"偏微分方程","提出年份":"1934","提出者":"Navier / Stokes","一句话表述":"三维不可压缩流体光滑解是否对一切时间全局存在","当前状态":"宣称待验证","最佳进展与难点":"2026两个AI爆破宣称；自然语言稿与Lean稿不一致；CMI列Active","计算机可攻性":"可形式化验证未获共识","悬赏":"100万美元","AI介入情况":"深度介入","来源代码":"OBS"},{"等级":"L1","编号":"L1-06","问题名称":"杨-米尔斯存在性与质量间隙","英文名":"Yang-Mills Existence and Mass Gap","领域":"数学物理","提出年份":"2000","提出者":"Jaffe / Witten","一句话表述":"四维量子杨米尔斯理论存在且有质量间隙大于零","当前状态":"部分解决","最佳进展与难点":"2026-10 OpenAI证纯YM存在性(11-09 Gross委员会认可)；质量间隙仍开放","计算机可攻性":"部分可形式化","悬赏":"100万美元","AI介入情况":"存在性部分","来源代码":"WSJ"},{"等级":"L1","编号":"L1-07","问题名称":"BSD猜想","英文名":"Birch and Swinnerton-Dyer","领域":"数论/代数几何","提出年份":"1963","提出者":"Birch / Swinnerton-Dyer","一句话表述":"椭圆曲线有理点秩等于其L函数在s=1零点阶","当前状态":"宣称待验证","最佳进展与难点":"2026-12-20 OpenAI 896页宣称覆盖全部秩；未同行评审；CMI仍列未解","计算机可攻性":"可形式化验证未获共识","悬赏":"100万美元","AI介入情况":"深度介入","来源代码":"WSJ"},{"等级":"L2","编号":"L2-01","问题名称":"哥德巴赫猜想","英文名":"Goldbach's Conjecture","领域":"数论","提出年份":"1742","提出者":"Goldbach","一句话表述":"每个大于2的偶数都是两个素数之和","当前状态":"开放","最佳进展与难点":"陈景润证1+2；弱版2013 Helfgott证；强版验至4乘10的18次方","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"CODEX"},{"等级":"L2","编号":"L2-02","问题名称":"孪生素数猜想","英文名":"Twin Prime Conjecture","领域":"数论","提出年份":"1849","提出者":"de Polignac","一句话表述":"存在无穷多对差恰为2的素数","当前状态":"开放","最佳进展与难点":"张益唐7000万→Polymath246→2026 AI降至186；奇偶障碍未破","计算机可攻性":"有界推进中","悬赏":"无","AI介入情况":"AI给出关键步骤","来源代码":"SCNT"},{"等级":"L2","编号":"L2-03","问题名称":"Collatz猜想(3x+1)","英文名":"Collatz Conjecture","领域":"数论/动力系统","提出年份":"1937","提出者":"Collatz","一句话表述":"任意正整数按偶除2奇乘3加1迭代终到1","当前状态":"开放","最佳进展与难点":"计算机验证到2的68至71次方；Tao 2019证明几乎所有轨道有界","计算机可攻性":"仅有限验证","悬赏":"1.2亿日元","AI介入情况":"无","来源代码":"OBS"},{"等级":"L2","编号":"L2-04","问题名称":"逆伽罗瓦问题","英文名":"Inverse Galois Problem","领域":"代数","提出年份":"19世纪","提出者":"Galois","一句话表述":"每个有限群是否都是某有理数域上多项式的伽罗瓦群","当前状态":"开放","最佳进展与难点":"Serre称过去约40年几乎零进展；2026-08 AI构造10,200,960阶M23群对应多项式","计算机可攻性":"需全新数学思想","悬赏":"无","AI介入情况":"AI构造特例","来源代码":"NAT"},{"等级":"L2","编号":"L2-05","问题名称":"abc猜想","英文名":"abc Conjecture","领域":"数论","提出年份":"1985","提出者":"Oesterle / Masser","一句话表述":"互质整数a+b=c时三者大小受 Radical 约束","当前状态":"争议","最佳进展与难点":"望月新一IUTT证明未获数学界广泛接受","计算机可攻性":"需全新数学思想","悬赏":"无","AI介入情况":"无","来源代码":"NUM"},{"等级":"L2","编号":"L2-06","问题名称":"不变子空间问题","英文名":"Invariant Subspace Problem","领域":"泛函分析","提出年份":"1970s","提出者":"—","一句话表述":"希尔伯特空间上有界线性算子是否都有非平凡不变子空间","当前状态":"宣称待验证","最佳进展与难点":"2026-12 Anthropic宣称构造反例(5页论文)；尚无广泛独立复现","计算机可攻性":"宣称证伪","悬赏":"无","AI介入情况":"宣称证伪","来源代码":"USER"},{"等级":"L2","编号":"L2-07","问题名称":"亲吻数问题","英文名":"Kissing Number Problem","领域":"离散几何","提出年份":"1694","提出者":"Newton / Gregory","一句话表述":"n维欧氏空间中等球可相切的最大数目","当前状态":"部分解决","最佳进展与难点":"仅少数维度有精确解；2026中国团队PackingStar刷新多维度纪录","计算机可攻性":"有界推进中","悬赏":"无","AI介入情况":"多智能体强化学习","来源代码":"MATH"},{"等级":"L2","编号":"L2-08","问题名称":"孤独跑者猜想","英文名":"Lonely Runner Conjecture","领域":"数论","提出年份":"1967","提出者":"Cusick / Wills","一句话表述":"n跑者各恒速绕圈时每人某刻离所有人至少1/n圈","当前状态":"部分解决","最佳进展与难点":"7人2008已证；2025-26计算机辅助预印本称推进到15","计算机可攻性":"有界推进中","悬赏":"无","AI介入情况":"计算机辅助","来源代码":"OBS"},{"等级":"L2","编号":"L2-09","问题名称":"完美长方体","英文名":"Perfect Cuboid","领域":"数论/几何","提出年份":"—","提出者":"—","一句话表述":"是否存在棱长、三面对角线、体对角线全为整数的长方体","当前状态":"开放","最佳进展与难点":"未发现；已在极大范围搜索","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"OBS"},{"等级":"L2","编号":"L2-10","问题名称":"奇完全数","英文名":"Odd Perfect Numbers","领域":"数论","提出年份":"古希腊","提出者":"—","一句话表述":"是否存在奇完全数(等于其真因子之和)","当前状态":"开放","最佳进展与难点":"若存在则大于10的1500次方；数学最古老开放问题之一","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"OBS"},{"等级":"L2","编号":"L2-11","问题名称":"欧拉-马歇罗尼常数有理性","英文名":"Euler-Mascheroni Constant","领域":"分析/数论","提出年份":"18世纪","提出者":"Euler","一句话表述":"gamma等于调和级数减ln n的极限是否有理","当前状态":"开放","最佳进展与难点":"未定；Open Problem Garden三星标记","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"UNSOL"},{"等级":"L2","编号":"L2-12","问题名称":"Mahler 3/2问题","英文名":"Mahler's 3/2 Problem","领域":"动力系统/数论","提出年份":"20世纪","提出者":"Mahler","一句话表述":"3x/2映射轨道是否存在有界稠密轨道","当前状态":"开放","最佳进展与难点":"已证测度零结果；机器可检验部分特例","计算机可攻性":"有界推进中","悬赏":"无","AI介入情况":"机器检查","来源代码":"ONT"},{"等级":"L2","编号":"L2-13","问题名称":"Schinzel猜想H","英文名":"Schinzel's Hypothesis H","领域":"数论","提出年份":"1960","提出者":"Schinzel","一句话表述":"一组不可约多项式有无穷多n使其同时取素数","当前状态":"开放","最佳进展与难点":"包含孪生素数猜想；遇奇偶障碍","计算机可攻性":"需全新数学思想","悬赏":"无","AI介入情况":"无","来源代码":"PP"},{"等级":"L2","编号":"L2-14","问题名称":"Polignac猜想","英文名":"Polignac's Conjecture","领域":"数论","提出年份":"1849","提出者":"de Polignac","一句话表述":"每个正偶数都是无穷多相邻素数的间隔","当前状态":"开放","最佳进展与难点":"孪生素数为其特例；弱版有界推进","计算机可攻性":"需全新数学思想","悬赏":"无","AI介入情况":"无","来源代码":"UNSOL"},{"等级":"L2","编号":"L2-15","问题名称":"勒让德猜想","英文名":"Legendre's Conjecture","领域":"数论","提出年份":"19世纪","提出者":"Legendre","一句话表述":"n的平方与(n+1)的平方之间必有一个素数","当前状态":"开放","最佳进展与难点":"未证；数值验证到大范围","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"NUM"},{"等级":"L2","编号":"L2-16","问题名称":"梅森素数无限性","英文名":"Mersenne Primes","领域":"数论","提出年份":"1639","提出者":"Mersenne","一句话表述":"形如2的p次方减1的素数是否有无穷多","当前状态":"开放","最佳进展与难点":"已发现51个已知梅森素数；分布仍为猜想","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"UNSOL"},{"等级":"L2","编号":"L2-17","问题名称":"n平方加1素数无限性","英文名":"n^2+1 Primes","领域":"数论","提出年份":"19世纪","提出者":"—","一句话表述":"是否有无穷多n使n平方加1为素数","当前状态":"开放","最佳进展与难点":"Landau四问题之一","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"UNSOL"},{"等级":"L2","编号":"L2-18","问题名称":"费马数有限质数","英文名":"Fermat Primes","领域":"数论","提出年份":"17世纪","提出者":"Fermat","一句话表述":"费马数只有有限个是素数","当前状态":"开放","最佳进展与难点":"n=0至4为素数；欧拉证F5合数；其余大量已验为合数","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"NUM"},{"等级":"L2","编号":"L2-19","问题名称":"回文数猜想(196 Lychrel)","英文名":"Lychrel Numbers","领域":"数论","提出年份":"20世纪","提出者":"—","一句话表述":"196经反转相加迭代是否永不产生回文数","当前状态":"开放","最佳进展与难点":"计算机验证到数百万位仍未回文","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"UNSOL"},{"等级":"L2","编号":"L2-20","问题名称":"欧拉砖(体对角线整数)","英文名":"Euler Brick","领域":"数论/几何","提出年份":"—","提出者":"Euler","一句话表述":"是否存在棱长与三面对角线均为整数且体对角线也为整数的盒子","当前状态":"开放","最佳进展与难点":"面对角线整数解已知；体对角线整数仍未找到","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"UNSOL"},{"等级":"L2","编号":"L2-21","问题名称":"Schanuel猜想","英文名":"Schanuel's Conjecture","领域":"超越数论","提出年份":"1960s","提出者":"Schanuel","一句话表述":"复数代数独立性的一般性断言","当前状态":"开放","最佳进展与难点":"Open Problem Garden四星；蕴含大量超越性结果","计算机可攻性":"需全新数学思想","悬赏":"无","AI介入情况":"无","来源代码":"OPG"},{"等级":"L2","编号":"L2-22","问题名称":"Tarski指数函数问题","英文名":"Tarski's Exponential Function Problem","领域":"逻辑/分析","提出年份":"20世纪","提出者":"Tarski","一句话表述":"实数指数函数理论的可判定性与o-minimal结构","当前状态":"开放","最佳进展与难点":"核心部分仍未解决；Garden两星","计算机可攻性":"需全新数学思想","悬赏":"无","AI介入情况":"无","来源代码":"OPG"},{"等级":"L2","编号":"L2-23","问题名称":"矩阵乘法指数","英文名":"Matrix Multiplication Exponent","领域":"计算复杂性/代数","提出年份":"1969","提出者":"Strassen","一句话表述":"矩阵乘法渐近指数omega的精确值","当前状态":"开放","最佳进展与难点":"已知omega小于2.372；下界2；2026 AI推进上界","计算机可攻性":"有界推进中","悬赏":"无","AI介入情况":"AI推进","来源代码":"WSJ"},{"等级":"L2","编号":"L2-24","问题名称":"四色定理","英文名":"Four Colour Theorem","领域":"图论/拓扑","提出年份":"1852","提出者":"Guthrie","一句话表述":"任何平面地图可用四色使相邻区域异色","当前状态":"已解决","最佳进展与难点":"1976 Appel与Haken证明；首个主要依赖计算机的定理","计算机可攻性":"已解决","悬赏":"无","AI介入情况":"无","来源代码":"CODEX"},{"等级":"L2","编号":"L2-25","问题名称":"费马大定理","英文名":"Fermat's Last Theorem","领域":"数论","提出年份":"1637","提出者":"Fermat","一句话表述":"n大于2时 x的n次方加y的n次方等于z的n次方 无正整数解","当前状态":"已解决","最佳进展与难点":"1994 Wiles证明；2026-09 Claude用11天转形式化(1300万行)","计算机可攻性":"已解决","悬赏":"无","AI介入情况":"形式化重做","来源代码":"WSJ"},{"等级":"L3","编号":"L3-01","问题名称":"Erdos #142 r_k(N)渐近公式","英文名":"Asymptotic formula for r_k(N)","领域":"加性组合","提出年份":"c. 1940","提出者":"Erdos","一句话表述":"算术级数自由集大小r_k(N)的渐近公式","当前状态":"开放","最佳进展与难点":"数据库标$10000；AI求解状态NA","计算机可攻性":"需全新数学思想","悬赏":"10000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-02","问题名称":"Erdos #3 发散倒数和集","英文名":"Arithmetic progressions in divergent reciprocal sets","领域":"加性组合","提出年份":"—","提出者":"Erdos","一句话表述":"倒数和发散的整数集是否含任意长算术级数","当前状态":"开放","最佳进展与难点":"Szemeredi相关；数据库标$5000","计算机可攻性":"需全新数学思想","悬赏":"5000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-03","问题名称":"Erdos #20 Sunflower猜想","英文名":"Sunflower Conjecture","领域":"组合数学","提出年份":"1976","提出者":"Erdos / Rado","一句话表述":"一致集合中sunflower大小的界","当前状态":"开放","最佳进展与难点":"数据库标$1000；求解状态NA","计算机可攻性":"需全新数学思想","悬赏":"1000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-04","问题名称":"Erdos #30 Sidon集最大规模","英文名":"Sidon Sets bounds","领域":"加性组合","提出年份":"—","提出者":"Erdos","一句话表述":"Sidon集最大规模h(N)的界","当前状态":"开放","最佳进展与难点":"经典Sidon集问题；$1000悬赏","计算机可攻性":"需全新数学思想","悬赏":"1000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-05","问题名称":"Erdos #64 最小度三次图2幂圈","英文名":"Power-of-two cycles in graphs","领域":"图论","提出年份":"—","提出者":"Erdos","一句话表述":"最小度至少3的图是否含2的幂长度圈","当前状态":"开放","最佳进展与难点":"数据库标$1000","计算机可攻性":"需全新数学思想","悬赏":"1000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-06","问题名称":"Erdos #592 序数分拆Ramsey","英文名":"Partition ordinals Ramsey","领域":"集合论/组合","提出年份":"—","提出者":"Erdos","一句话表述":"可数序数的Ramsey性质","当前状态":"开放","最佳进展与难点":"数据库标$1000","计算机可攻性":"需全新数学思想","悬赏":"1000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-07","问题名称":"Erdos #625 余色数","英文名":"Cochromatic number growth","领域":"图论","提出年份":"—","提出者":"Erdos","一句话表述":"随机图色数与团覆盖数之差增长","当前状态":"开放","最佳进展与难点":"数据库标$1000","计算机可攻性":"需全新数学思想","悬赏":"1000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-08","问题名称":"Erdos #687 Jacobsthal函数界","英文名":"Jacobsthal function bounds","领域":"数论","提出年份":"—","提出者":"Erdos","一句话表述":"Jacobsthal函数Y(x)的上下界","当前状态":"开放","最佳进展与难点":"数据库标$1000","计算机可攻性":"需全新数学思想","悬赏":"1000美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-09","问题名称":"Erdos #1 子集和互异","英文名":"Subset sums distinctness","领域":"加性组合","提出年份":"—","提出者":"Erdos","一句话表述":"集合子集和是否全互异的界","当前状态":"开放","最佳进展与难点":"数据库标$500","计算机可攻性":"需全新数学思想","悬赏":"500美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-10","问题名称":"Erdos #89 不同距离","英文名":"Distinct distances","领域":"组合几何","提出年份":"—","提出者":"Erdos","一句话表述":"n点确定多少不同距离","当前状态":"开放","最佳进展与难点":"当前最佳约n/根号log n；AI Evolving标记","计算机可攻性":"有界推进中","悬赏":"500美元","AI介入情况":"AI在攻","来源代码":"ERDV"},{"等级":"L3","编号":"L3-11","问题名称":"Erdos #90 单位距离问题","英文名":"Unit distance problem","领域":"组合几何","提出年份":"1946","提出者":"Erdos","一句话表述":"单位距离点对最大值","当前状态":"开放","最佳进展与难点":"2026-05 OpenAI宣称；Sawin细化delta约0.014；AI Evolving","计算机可攻性":"宣称待验证","悬赏":"500美元","AI介入情况":"深度介入","来源代码":"ERDV"},{"等级":"L3","编号":"L3-12","问题名称":"Erdos #92 等距点","英文名":"Equidistant points","领域":"组合几何","提出年份":"—","提出者":"Erdos","一句话表述":"等距点集规模上界","当前状态":"开放","最佳进展与难点":"数据库标$500","计算机可攻性":"需全新数学思想","悬赏":"500美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-13","问题名称":"Erdos #107 快乐结局问题","英文名":"Happy Ending problem","领域":"组合几何","提出年份":"1933","提出者":"Erdos / Szekeres","一句话表述":"凸多边形所需点数是否等于2的n-2次方加1","当前状态":"开放","最佳进展与难点":"小n已知；一般情形开放；$500","计算机可攻性":"有界推进中","悬赏":"500美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-14","问题名称":"Erdos #39 无限Sidon集增长","英文名":"Infinite Sidon set growth","领域":"加性组合","提出年份":"—","提出者":"Erdos","一句话表述":"无限Sidon集能否达n的二分之一减epsilon","当前状态":"开放","最佳进展与难点":"当前最佳Ruzsa界n的根号2减1；Erdos曾悬$100","计算机可攻性":"需全新数学思想","悬赏":"500美元","AI介入情况":"无","来源代码":"ERD"},{"等级":"L3","编号":"L3-15","问题名称":"Erdos #47 单位分数","英文名":"Unit fractions","领域":"数论","提出年份":"—","提出者":"Erdos","一句话表述":"倒数和大于delta log N的集合是否含和为1的子集","当前状态":"已解决(Lean)","最佳进展与难点":"维护者标PROVED LEAN；悬赏$100","计算机可攻性":"已形式化","悬赏":"100美元","AI介入情况":"2026形式化解决","来源代码":"UNS"},{"等级":"L3","编号":"L3-16","问题名称":"Erdos #28 和集密度","英文名":"Sumset density","领域":"加性组合","提出年份":"—","提出者":"Erdos","一句话表述":"A+A余有限时卷积上极限是否为无穷","当前状态":"开放","最佳进展与难点":"数据库标$500","计算机可攻性":"需全新数学思想","悬赏":"500美元","AI介入情况":"无","来源代码":"ERDV"},{"等级":"L3","编号":"L3-17","问题名称":"Erdos #66 卷积极限","英文名":"Convolution limit","领域":"加性组合","提出年份":"—","提出者":"Erdos","一句话表述":"卷积与log n之比极限是否存在且非零","当前状态":"开放","最佳进展与难点":"已有部分证明(Lean)；$500","计算机可攻性":"部分进展","悬赏":"500美元","AI介入情况":"形式化参与","来源代码":"ERDV"},{"等级":"L3","编号":"L3-18","问题名称":"Erdos #74 无限色图局部二部","英文名":"Locally bipartite subgraphs","领域":"图论","提出年份":"—","提出者":"Erdos","一句话表述":"无限色图是否含局部二部子图","当前状态":"开放","最佳进展与难点":"已有部分证明；$500","计算机可攻性":"部分进展","悬赏":"500美元","AI介入情况":"形式化参与","来源代码":"ERDV"},{"等级":"L4","编号":"L4-01","问题名称":"哥德巴赫强版验证","英文名":"Goldbach computational check","领域":"数论","提出年份":"—","提出者":"—","一句话表述":"强哥德巴赫在4乘10的18次方内验证无反例","当前状态":"仅数值验证","最佳进展与难点":"计算机验证到4乘10的18次方；不能证明无限","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"CODEX"},{"等级":"L4","编号":"L4-02","问题名称":"Collatz大规模验证","英文名":"Collatz computational check","领域":"数论","提出年份":"—","提出者":"—","一句话表述":"3x+1猜想对2的68至71次方内所有起点成立","当前状态":"仅数值验证","最佳进展与难点":"计算机穷举到该量级；无一般证明","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"OBS"},{"等级":"L4","编号":"L4-03","问题名称":"孪生素数间距纪录","英文名":"Twin prime gap record","领域":"数论","提出年份":"—","提出者":"Zhang / Polymath / AI","一句话表述":"有限素数间隙上界不断刷新","当前状态":"有界推进中","最佳进展与难点":"7000万→4680→600→246→240→212→188→186","计算机可攻性":"有界推进中","悬赏":"无","AI介入情况":"AI贡献关键步骤","来源代码":"SCNT"},{"等级":"L4","编号":"L4-04","问题名称":"黎曼零点数值验证","英文名":"Riemann zeros verification","领域":"数论","提出年份":"—","提出者":"—","一句话表述":"zeta函数非平凡零点前10万亿个均在临界线","当前状态":"仅数值验证","最佳进展与难点":"已验证超10万亿个零点；数值证据非证明","计算机可攻性":"仅有限验证","悬赏":"无","AI介入情况":"无","来源代码":"CODEX"},{"等级":"L4","编号":"L4-05","问题名称":"孤独跑者计算机辅助","英文名":"Lonely runner computer-assisted","领域":"数论","提出年份":"—","提出者":"—","一句话表述":"用计算机辅助证明更多跑者情形成立","当前状态":"有界推进中","最佳进展与难点":"2025-26预印本称推进到15人；待同行评审","计算机可攻性":"有界推进中","悬赏":"无","AI介入情况":"计算机辅助","来源代码":"OBS"},{"等级":"L4","编号":"L4-06","问题名称":"Erdos数据库Lean形式化进度","英文名":"Erdos formalization in Lean","领域":"形式化数学","提出年份":"—","提出者":"DeepMind / 社区","一句话表述":"把Erdos问题陈述与解在Lean中形式化","当前状态":"大规模推进中","最佳进展与难点":"1221题中1103题陈述已形式化；518题解经Lean检查","计算机可攻性":"可形式化验证","悬赏":"原悬赏","AI介入情况":"AI深度参与","来源代码":"ERDA"}]</script>
+<script type="application/json" id="newsData">[{"cat":"数学","date":"12-20","subject":"OpenAI","summary":"发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想（秩猜想），GitHub 发布 Lean + 自然语言两版，均未经同行评审","title":"OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想","source":"Rohan Paul","page":"https://aihot.news/items/flv25a9dmvw9dy4yals2bp92w","orig":"https://x.com/rohanpaul_ai/status/2134529067810795788"},{"cat":"数学","date":"12-20","subject":"OpenAI","summary":"另一家报道：内部 AI 模型提出 BSD 猜想弱形式解法，附 Clay 研究所与 Scott Aaronson 回应","title":"OpenAI 称内部 AI 模型提出 Birch and Swinnerton-Dyer 猜想证明","source":"The Decoder：AI News","page":"https://aihot.news/items/boi4fn05liwezqfdwpa68reup","orig":"https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/"},{"cat":"数学","date":"12-18","subject":"Google Research","summary":"Gemini 驱动的 Cogentic 多智能体系统（Gemini 4 Argon/Carbon/Neon）在数论、博弈论等开放问题取得多项定理级进展，含 Lean 4 形式化与专家核实","title":"Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破","source":"Google Research：Blog","page":"https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq","orig":"https://research.google/blog/mathematical-proof-discovery-with-gemini/"},{"cat":"数学","date":"12-17","subject":"Anthropic","summary":"数学家 Alpöge 借 Claude 完成 41 项猜想证明（abc、扩展黎曼、Vojta 等），15 个 Lean 工程 14577554 行代码经 MIT Sutherland 独立验证通过；但代码混淆遭数学界谴责","title":"Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责","source":"IT之家·人工智能","page":"https://aihot.news/items/xqoqgfsws929v0tsa08ptujm6","orig":"https://www.ithome.com/1/043/583.htm"},{"cat":"数学","date":"12-18","subject":"Google DeepMind","summary":"AlphaProof Code 对 Signal 加密代码做机器码级形式化验证，证明只有收发双方可读","title":"Google DeepMind 用 AlphaProof Code 对 Signal 加密代码完成机器码级形式化验证","source":"Rohan Paul","page":"https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp","orig":"https://x.com/rohanpaul_ai/status/2133782186000310464"},{"cat":"数学","date":"12-17","subject":"Amazon Science","summary":"用 LLM 在机器码层面形式化验证并优化 ML-KEM（后量子加密）实现","title":"Amazon 用 LLM 在机器码层面形式化验证并优化 ML-KEM 实现","source":"Amazon Science","page":"https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5","orig":"https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level"},{"cat":"数学","date":"12-18","subject":"Anthropic","summary":"Claude Conjectures：生物学智能体产出数百条可验证猜想，附 1 亿美元资助（Dario Amodei 发布）","title":"Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想","source":"Dario Amodei","page":"https://aihot.news/items/cuyobrnr0tj0xwvixkqnaupvn","orig":"https://x.com/DarioAmodei/status/2133656852638634030"},{"cat":"数学","date":"12-17","subject":"Anthropic","summary":"Claude Conjectures 官方论文页：公开数百条生物学猜想目录","title":"Anthropic 发布 Claude Conjectures：Claude 智能体产出数百条生物学猜想并开放目录","source":"Anthropic：Newsroom","page":"https://aihot.news/items/jdqlqh03jora0d8chn1na926q","orig":"https://www.anthropic.com/conjectures"},{"cat":"经济","date":"12-15","subject":"Anthropic","summary":"Economic Index 报告：AI 高暴露行业生产率增长加速，但失业与薪资未见变化","title":"Anthropic Economic Index 报告：AI 高暴露行业生产率增长加速但失业与薪资未见变化","source":"Anthropic：Research","page":"https://aihot.news/items/vsidesorf9n9q35humm5ocpns","orig":"https://www.anthropic.com/research/economic-index-december-2026-report"},{"cat":"经济","date":"12-15","subject":"Anthropic","summary":"经济指数 12 月数据发布：Claude 使用向更广任务扩散","title":"Anthropic 经济指数 2026 年 12 月数据发布：Claude 使用向更广任务扩散","source":"Anthropic：Research","page":"https://aihot.news/items/ltgqsp0wdbym7xv16crdk44ml","orig":"https://www.anthropic.com/research/economic-index-data-release-december-2026"},{"cat":"经济","date":"12-21","subject":"Anthropic","summary":"为 Terawulf 数据中心债券提供贴息支持","title":"Anthropic 为 Terawulf 数据中心债券提供贴息支持","source":"IT之家·人工智能","page":"https://aihot.news/items/xdeef90ccegjot9p0cngpriax","orig":"https://www.ithome.com/1/044/889.htm"},{"cat":"经济","date":"12-21","subject":"OpenAI","summary":"贷款方据报收紧对 OpenAI 的五年期贷款","title":"贷款方据报收紧对 OpenAI 的五年期贷款","source":"The Decoder：AI News","page":"https://aihot.news/items/gv3gfn06m3d47rk0buywkjvhw","orig":"https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/"},{"cat":"经济","date":"12-20","subject":"Google","summary":"谷歌财经应用登陆 iOS，提供 AI 驱动金融问答","title":"谷歌财经应用登陆 iOS 平台，提供 AI 驱动的金融问答功能","source":"IT之家·人工智能","page":"https://aihot.news/items/pg3e4mlgvygp94ffx0lddfpey","orig":"https://www.ithome.com/1/044/723.htm"},{"cat":"经济","date":"12-19","subject":"Stripe","summary":"联合创始人：未来五年将迎来史上最大经济变革","title":"Stripe 联合创始人：未来五年将迎来史上最大经济变革","source":"Alex Heath","page":"https://aihot.news/items/xifycfjxjtgj6nmeacxrrum3x","orig":"https://x.com/alexeheath/status/2134314563495768110"},{"cat":"经济","date":"12-20","subject":"","summary":"程序员就业市场分化：掌握 AI 智能体技能可获显著薪资溢价","title":"程序员就业市场分化：掌握 AI 智能体技能可获显著薪资溢价","source":"IT之家·人工智能","page":"https://aihot.news/items/ld4tzi40525epc1fcplzplgg8","orig":"https://www.ithome.com/1/044/675.htm"},{"cat":"经济","date":"12-18","subject":"MiniMax","summary":"发布金融评测基准 FLE v1.0","title":"MiniMax 发布金融评测基准 FLE v1.0","source":"MiniMax","page":"https://aihot.news/items/tg2dld9u9ejrsdqav7de0kx93","orig":"https://x.com/MiniMax_AI/status/2133938510096658755"},{"cat":"经济","date":"12-18","subject":"风投","summary":"押注 AI 投资智能体，担忧金融「赌博化」","title":"风投押注 AI 投资智能体，担忧金融“赌博化”","source":"Newcomer 新闻长文","page":"https://aihot.news/items/pkd2i2904x6isnu32hw4ydi9k","orig":"https://www.newcomer.co/p/vcs-push-ai-investment-agents-amid"},{"cat":"经济","date":"12-21","subject":"经济学家","summary":"预测 Anthropic 或值 60 万亿美元","title":"经济学家预测 Anthropic 或值 60 万亿美元","source":"Rohan Paul","page":"https://aihot.news/items/vi0b6dhxmk28h6beq4y34xmmh","orig":"https://x.com/rohanpaul_ai/status/2134780748372889813"},{"cat":"经济","date":"12-17","subject":"思科","summary":"前 CEO 钱伯斯警告：五年内恐有半数 AI 企业倒下","title":"前思科 CEO 钱伯斯警告：未来五年内恐将有半数 AI 企业倒下","source":"IT之家·人工智能","page":"https://aihot.news/items/v5due58v8pd3d6xcutptjfff5","orig":"https://www.ithome.com/1/043/246.htm"},{"cat":"经济","date":"12-17","subject":"Stripe","summary":"联合创始人谈 75 亿美元收购 OpenRouter 的原因","title":"Stripe 联合创始人谈 75 亿美元收购 OpenRouter 的原因","source":"Alex Heath","page":"https://aihot.news/items/zw5t7zmn697a5jvw8k98toqx3","orig":"https://x.com/alexeheath/status/2133374305459372067"}]</script>
+<script type="application/json" id="srcLegendData">[{"code":"CMI","name":"Clay数学研究所 千禧年难题页","url":"https://www.claymath.org/millennium-problems"},{"code":"OBS","name":"math.observer 开放问题活索引","url":"http://math.observer/"},{"code":"CODEX","name":"The Codex 证明状态板","url":"https://thecodex.expert/mathematics/proof-status"},{"code":"ERD","name":"Erdos Problems 官方站","url":"https://www.erdosproblems.com/"},{"code":"ERDV","name":"Erdos Problems 悬赏交互表","url":"https://erdos.vercel.app/"},{"code":"ERDA","name":"Erdos Problem a Day 状态总板","url":"https://erdosproblemaday.com/board"},{"code":"L2S","name":"LeftToSolve AI攻击前沿题库","url":"https://lefttosolve.com/programs"},{"code":"OPG","name":"Open Problem Garden","url":"http://garden.irmacs.sfu.ca/"},{"code":"HILB","name":"Wikiwand 希尔伯特23问题","url":"https://www.wikiwand.com/zh/希尔伯特问题"},{"code":"UNSOL","name":"Wikiwand 未解决的数学问题","url":"https://www.wikiwand.com/zh/未解决的数学问题"},{"code":"NAT","name":"Nature盘点AI未攻克三大难题(网易转载)","url":"https://www.163.com/dy/article/LE21IB43051193U6.html"},{"code":"STD","name":"科技日报 人工智能尚未攻克的三大数学难题","url":"https://www.stdaily.com/web/gdxw/2026-12/19/content_632552.html"},{"code":"NUM","name":"科普中国 16个数论难题(袁岚峰)","url":"https://www.kepuchina.cn/article/articleinfo?ar_id=579556&business_type=100"},{"code":"H10","name":"Wolfram MathWorld Hilbert's Tenth Problem","url":"https://mathworld.wolfram.com/HilbertsTenthProblem.html"},{"code":"DEC","name":"百度百科 判定问题","url":"https://baike.baidu.com/item/判定问题/9517770"},{"code":"MATH","name":"百度百科 数学难题","url":"https://baike.baidu.com/item/数学难题"},{"code":"SCNT","name":"科学网 孪生素数间隙刷新至186","url":"https://news.sciencenet.cn/htmlnews/2026/9/571059.shtm"},{"code":"WSJ","name":"华尔街见闻 千禧年7大难题AI或已拿下5个","url":"https://wallstreetcn.com/articles/3788531"},{"code":"ONT","name":"Ontological Mathematics 机器攻前沿","url":"https://www.ontologicalmathematics.org/instruments/frontier-problems"},{"code":"PP","name":"澎湃 AI接连刷新素数间隔纪录","url":"https://www.thepaper.cn/newsDetail_forward_34049052"},{"code":"UNS","name":"UnsolvedMath Erdos Problem #47","url":"https://www.unsolvedmath.com/problems/EP-47"},{"code":"USER","name":"用户提供的调研资料(2026-12-21)","url":"本地材料"}]</script>
+
+<script>
+(function(){
+  function byId(id){return document.getElementById(id);}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=String(text);return n;}
+  function tag(cls,text){return el('span','tag '+cls,text);}
+  function loadJson(id){try{return JSON.parse(byId(id).textContent);}catch(e){return [];}}
+
+  var CLAIMS=loadJson('claimsData');
+  var UNSOLVED=loadJson('unsolvedData');
+  var NEWS=loadJson('newsData');
+  var SRCLEGEND=loadJson('srcLegendData');
+  var LEG={}; SRCLEGEND.forEach(function(s){LEG[s.code]=s;});
+
+  /* ---------- 来源文本 → 可点击链接（无 innerHTML） ---------- */
+  function isDomain(tok){return /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/\S*)?$/i.test(tok);}
+  function sourceNode(text){
+    var wrap=el('span');
+    String(text||'').split(/[；;]/).forEach(function(part,idx){
+      part=part.trim(); if(!part) return;
+      if(idx>0) wrap.appendChild(document.createTextNode('；'));
+      var sp=part.indexOf(' ');
+      var first=sp>0?part.slice(0,sp):part;
+      var rest=sp>0?part.slice(sp):'';
+      var a=null;
+      if(/^https?:\/\//i.test(first)) a=el('a',null,first.replace(/^https?:\/\//i,''));
+      else if(isDomain(first)) a=el('a',null,first);
+      if(a){
+        a.href=/^https?:\/\//i.test(first)?first:('https://'+first);
+        a.target='_blank'; a.rel='noopener';
+        wrap.appendChild(a);
+        if(rest) wrap.appendChild(document.createTextNode(rest));
+      } else {
+        wrap.appendChild(document.createTextNode(part));
+      }
+    });
+    return wrap;
+  }
+
+  /* ---------- 顶级问题库 ---------- */
+  function isMain(r){return String(r['是否计入主口径']||'').charAt(0)==='是';}
+  function claimStatusCls(s){
+    s=String(s||'');
+    if(s.indexOf('被否定')>=0) return 'refute';
+    if(s.indexOf('已核验')>=0) return 'verify';
+    if(s.indexOf('待核验')>=0||s.indexOf('待核实')>=0) return 'dispute';
+    if(s.indexOf('批量')>=0) return 'claim';
+    if(s.indexOf('旁证')>=0||s.indexOf('社区')>=0) return 'gray';
+    return 'claim';
+  }
+  function typeCls(t){
+    if(t==='主口径'||t==='主口径+否定线'||t==='主口径+争议') return 'cn';
+    if(t==='否定线') return 'refute';
+    if(t==='批量层') return 'claim';
+    return 'gray';
+  }
+  function kpiCard(label,num,hint,cls){
+    var d=el('div','kpi'+(cls?' '+cls:''));
+    d.appendChild(el('div','label',label));
+    d.appendChild(el('div','num',num));
+    if(hint) d.appendChild(el('div','hint',hint));
+    return d;
+  }
+  function fillSelect(id,values,keepFirst){
+    var sel=byId(id); if(!sel) return;
+    values.forEach(function(v){
+      var o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o);
+    });
+  }
+  function renderClaimsKpis(){
+    var box=byId('claimsKpis'); if(!box) return;
+    box.textContent='';
+    var total=CLAIMS.length, main=0, ref=0, foreign=0, months={};
+    CLAIMS.forEach(function(r){
+      if(isMain(r)) main++;
+      ref+=Number(r['否定撤回数(件)'])||0;
+      if(r['国内外']==='国外') foreign++;
+      months[String(r['月份']).slice(0,7)]=1;
+    });
+    box.appendChild(kpiCard('收录事件', total, '2024-01 ~ 2026-12 · 去重后', ''));
+    box.appendChild(kpiCard('计入主口径', main, '千禧年级 / 希尔伯特级 / 中心悬案', ''));
+    box.appendChild(kpiCard('被否定 / 撤回', ref, '件 · 含 Hodge 撤回 3 篇与逐案驳回', 'danger'));
+    box.appendChild(kpiCard('国外 / 国内', foreign+' / '+(total-foreign), '海外机构 : 中国机构', ''));
+    box.appendChild(kpiCard('覆盖月份', Object.keys(months).length, '有记录的月份数', ''));
+  }
+  function renderClaims(){
+    var body=byId('claimsBody'); if(!body) return;
+    body.textContent='';
+    var y=byId('cYear').value, rg=byId('cRegion').value, ty=byId('cType').value, mn=byId('cMain').value;
+    var q=byId('cSearch').value.trim().toLowerCase();
+    var rows=CLAIMS.filter(function(r){
+      if(y && String(r['月份']).slice(0,4)!==y) return false;
+      if(rg && r['国内外']!==rg) return false;
+      if(ty && r['数据类型']!==ty) return false;
+      if(mn==='yes' && !isMain(r)) return false;
+      if(mn==='no' && isMain(r)) return false;
+      if(q){
+        var hay=[r['主体/机构'],r['公开未证明问题'],r['口径与证据说明'],r['状态'],r['否定方'],r['来源'],r['是否计入主口径']].join(' ').toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+    byId('cCount').textContent='显示 '+rows.length+' / '+CLAIMS.length+' 条';
+    if(!rows.length){
+      var tr0=el('tr'); var td0=el('td','empty','没有符合条件的记录'); td0.colSpan=9; tr0.appendChild(td0); body.appendChild(tr0); return;
+    }
+    rows.forEach(function(r){
+      var tr=el('tr');
+      tr.appendChild(el('td',null,r['月份']));
+      var tdR=el('td'); tdR.appendChild(tag(r['国内外']==='国内'?'cn':'foreign',r['国内外'])); tr.appendChild(tdR);
+      tr.appendChild(el('td',null,r['主体/机构']));
+      tr.appendChild(el('td','v5-q',r['公开未证明问题']));
+      var nClaim=Number(r['宣称数量(题)'])||0;
+      tr.appendChild(el('td','v5-num'+(nClaim?'':' zero'),nClaim?String(nClaim):'—'));
+      var tdS=el('td');
+      tdS.appendChild(tag(claimStatusCls(r['状态']),r['状态']));
+      tdS.appendChild(el('span','v5-sub',(isMain(r)?'计入主口径：':'不计入：')+r['是否计入主口径']));
+      tr.appendChild(tdS);
+      var tdF=el('td');
+      var nRef=Number(r['否定撤回数(件)'])||0;
+      if(nRef){
+        tdF.appendChild(el('span','v5-neg','−'+nRef+' 件'));
+        if(r['否定方']) tdF.appendChild(el('span','v5-sub',r['否定方']));
+        if(Number(r['宣称到否定间隔(天)'])) tdF.appendChild(el('span','v5-sub','间隔 '+r['宣称到否定间隔(天)']+' 天'));
+      } else tdF.appendChild(el('span',null,'—'));
+      tr.appendChild(tdF);
+      tr.appendChild(el('td','v5-note',r['口径与证据说明']));
+      var tdSrc=el('td','v5-src'); tdSrc.appendChild(sourceNode(r['来源'])); tr.appendChild(tdSrc);
+      body.appendChild(tr);
+    });
+  }
+
+  /* ---------- 未解问题分级 ---------- */
+  var LV=[
+    {k:'L0',name:'原理不可解',desc:'算力再大也无解'},
+    {k:'L1',name:'千禧年大奖',desc:'Clay 七题'},
+    {k:'L2',name:'世纪中心猜想',desc:'悬置数十年至数百年'},
+    {k:'L3',name:'Erdős 有奖开放',desc:'悬赏 $500–$10,000'},
+    {k:'L4',name:'算力验证中',desc:'有界推进，非证明'}
+  ];
+  function lvCls(l){return l==='L0'?'l0':l==='L1'?'l1':l==='L2'?'l2':l==='L3'?'l3':'l4';}
+  function uStatusCls(s){
+    s=String(s||'');
+    if(s.indexOf('不可判定')>=0||s.indexOf('不可解')>=0||s.indexOf('独立')>=0) return 'l0';
+    if(s.indexOf('已解决')>=0||s.indexOf('已证明')>=0) return 'verify';
+    if(s.indexOf('宣称')>=0) return 'claim';
+    if(s.indexOf('争议')>=0) return 'refute';
+    if(s.indexOf('部分')>=0) return 'partial';
+    if(s.indexOf('推进')>=0||s.indexOf('数值')>=0) return 'dispute';
+    return 'dispute';
+  }
+  function uAtkCls(a){
+    a=String(a||'');
+    if(a.indexOf('原理上不可解')>=0||a.indexOf('独立于公理')>=0) return 'l0';
+    if(a.indexOf('需全新')>=0) return 'refute';
+    if(a.indexOf('已解决')>=0) return 'verify';
+    if(a.indexOf('宣称')>=0) return 'claim';
+    if(a.indexOf('有限验证')>=0||a.indexOf('有界推进')>=0) return 'dispute';
+    if(a.indexOf('形式化')>=0) return 'cn';
+    return 'gray';
+  }
+  function legendNode(code){
+    var wrap=el('span');
+    String(code||'').split(/[\/、;；,，]/).forEach(function(c,i){
+      c=c.trim(); if(!c) return;
+      if(i>0) wrap.appendChild(document.createTextNode(' · '));
+      var s=LEG[c];
+      if(s&&/^https?:\/\//i.test(s.url)){
+        var a=el('a',null,c); a.href=s.url; a.target='_blank'; a.rel='noopener'; a.title=s.name; wrap.appendChild(a);
+      } else wrap.appendChild(document.createTextNode(c));
+    });
+    return wrap;
+  }
+  function renderLvCards(){
+    var box=byId('lvCards'); if(!box) return;
+    box.textContent='';
+    var cur=byId('uLevel').value;
+    LV.forEach(function(lv){
+      var n=0; UNSOLVED.forEach(function(r){if(r['等级']===lv.k)n++;});
+      var c=el('div','lv-card '+lvCls(lv.k)+(cur===lv.k?' active':''));
+      c.setAttribute('role','button'); c.setAttribute('tabindex','0');
+      c.appendChild(el('div','lv-k',lv.k));
+      c.appendChild(el('div','lv-n',String(n)));
+      c.appendChild(el('div','lv-name',lv.name));
+      c.appendChild(el('div','lv-desc',lv.desc));
+      function pick(){ var sel=byId('uLevel'); sel.value=(sel.value===lv.k?'':lv.k); renderUnsolved(); }
+      c.addEventListener('click',pick);
+      c.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();}});
+      box.appendChild(c);
+    });
+  }
+  function renderUnsolved(){
+    var body=byId('unsolvedBody'); if(!body) return;
+    body.textContent='';
+    var lv=byId('uLevel').value, fd=byId('uField').value, at=byId('uAttack').value;
+    var q=byId('uSearch').value.trim().toLowerCase();
+    var rows=UNSOLVED.filter(function(r){
+      if(lv && r['等级']!==lv) return false;
+      if(fd && r['领域']!==fd) return false;
+      if(at && r['计算机可攻性']!==at) return false;
+      if(q){
+        var hay=[r['编号'],r['问题名称'],r['英文名'],r['领域'],r['提出者'],r['一句话表述'],r['当前状态'],r['最佳进展与难点'],r['计算机可攻性'],r['悬赏'],r['AI介入情况']].join(' ').toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+    byId('uCount').textContent='显示 '+rows.length+' / '+UNSOLVED.length+' 条';
+    renderLvCards();
+    if(!rows.length){
+      var tr0=el('tr'); var td0=el('td','empty','没有符合条件的问题'); td0.colSpan=10; tr0.appendChild(td0); body.appendChild(tr0); return;
+    }
+    rows.forEach(function(r){
+      var tr=el('tr');
+      var tdL=el('td'); tdL.appendChild(tag(lvCls(r['等级']),r['等级'])); tr.appendChild(tdL);
+      tr.appendChild(el('td',null,r['编号']));
+      var qd=el('td','v5-q'); qd.appendChild(document.createTextNode(r['问题名称'])); qd.appendChild(el('span','v5-en',r['英文名'])); tr.appendChild(qd);
+      tr.appendChild(el('td',null,r['领域']));
+      var yr=el('td'); yr.appendChild(document.createTextNode(r['提出年份'])); if(r['提出者']) yr.appendChild(el('span','v5-sub',r['提出者'])); tr.appendChild(yr);
+      tr.appendChild(el('td','v5-stmt',r['一句话表述']));
+      var st=el('td','v5-prog'); st.appendChild(tag(uStatusCls(r['当前状态']),r['当前状态'])); st.appendChild(el('span','v5-sub',r['最佳进展与难点'])); tr.appendChild(st);
+      var ad=el('td'); ad.appendChild(tag(uAtkCls(r['计算机可攻性']),r['计算机可攻性'])); tr.appendChild(ad);
+      tr.appendChild(el('td',null,r['悬赏']));
+      var sc=el('td','v5-src'); sc.appendChild(legendNode(r['来源代码'])); tr.appendChild(sc);
+      body.appendChild(tr);
+    });
+  }
+
+  /* ---------- 消息来源 ---------- */
+  function newsCard(n){
+    var c=el('div','news-card');
+    var t=el('div','nt');
+    var a=el('a',null,n.title); a.href=n.page; a.target='_blank'; a.rel='noopener'; t.appendChild(a); c.appendChild(t);
+    var meta=[n.date,n.subject,n.source].filter(Boolean).join(' · ');
+    c.appendChild(el('div','nm',meta));
+    if(n.summary) c.appendChild(el('p','ns',n.summary));
+    var links=el('div','nl');
+    var l1=el('a',null,'AIHOT 页面 ↗'); l1.href=n.page; l1.target='_blank'; l1.rel='noopener'; links.appendChild(l1);
+    if(n.orig){var l2=el('a',null,'原文 ↗'); l2.href=n.orig; l2.target='_blank'; l2.rel='noopener'; links.appendChild(l2);}
+    c.appendChild(links);
+    return c;
+  }
+  function renderNews(){
+    var m=byId('newsMath'), e=byId('newsEcon'); if(!m||!e) return;
+    m.textContent=''; e.textContent='';
+    NEWS.forEach(function(n){ (n.cat==='数学'?m:e).appendChild(newsCard(n)); });
+  }
+  function renderLegend(){
+    var body=byId('legendBody'); if(!body) return;
+    body.textContent='';
+    byId('legendCount').textContent=String(SRCLEGEND.length);
+    SRCLEGEND.forEach(function(s){
+      var tr=el('tr');
+      tr.appendChild(el('td',null,s.code));
+      tr.appendChild(el('td',null,s.name));
+      var td=el('td','v5-src');
+      if(/^https?:\/\//i.test(s.url)){
+        var a=el('a',null,s.url); a.href=s.url; a.target='_blank'; a.rel='noopener'; td.appendChild(a);
+      } else td.appendChild(document.createTextNode(s.url));
+      tr.appendChild(td);
+      body.appendChild(tr);
+    });
+  }
+
+  /* ---------- 初始化 ---------- */
+  function initClaims(){
+    var years={}; CLAIMS.forEach(function(r){years[String(r['月份']).slice(0,4)]=1;});
+    fillSelect('cYear',Object.keys(years).sort());
+    fillSelect('cRegion',['国外','国内']);
+    var types={}; CLAIMS.forEach(function(r){types[r['数据类型']]=1;});
+    fillSelect('cType',Object.keys(types));
+    ['cYear','cRegion','cType','cMain'].forEach(function(id){byId(id).addEventListener('change',renderClaims);});
+    byId('cSearch').addEventListener('input',renderClaims);
+    byId('cReset').addEventListener('click',function(){
+      ['cYear','cRegion','cType','cMain'].forEach(function(id){byId(id).value='';});
+      byId('cSearch').value=''; renderClaims();
+    });
+    renderClaimsKpis(); renderClaims();
+  }
+  function initUnsolved(){
+    fillSelect('uLevel',['L0','L1','L2','L3','L4']);
+    var fields={}; UNSOLVED.forEach(function(r){fields[r['领域']]=1;});
+    fillSelect('uField',Object.keys(fields).sort());
+    var atks={}; UNSOLVED.forEach(function(r){atks[r['计算机可攻性']]=1;});
+    fillSelect('uAttack',Object.keys(atks));
+    ['uLevel','uField','uAttack'].forEach(function(id){byId(id).addEventListener('change',renderUnsolved);});
+    byId('uSearch').addEventListener('input',renderUnsolved);
+    byId('uReset').addEventListener('click',function(){
+      ['uLevel','uField','uAttack'].forEach(function(id){byId(id).value='';});
+      byId('uSearch').value=''; renderUnsolved();
+    });
+    renderLvCards(); renderUnsolved();
+  }
+  initClaims();
+  initUnsolved();
+  renderNews();
+  renderLegend();
+})();
+</script>
+
+<script type="application/json" id="scorecardData">{"meta":{"title":"AI 公司顶级数学能力计分卡","date":"2026-12-21","description":"用「公开未证明的顶级数学问题」作为公共标尺，按问题权重 × 验证深度 − 撤回扣分，对国内外 AI 公司做一次能力侧写。","rubric":{"weights":{"M":5,"H":3,"R":1,"F":0},"weights_label":{"M":"千禧年难题","H":"世纪级名题（悬置 ≥30 年 / 菲尔兹奖级著名猜想）","R":"研究级开放问题（Erdős/OEIS/一般开放问题）","F":"已证定理形式化 / 基准题（不计分）"},"tiers":{"T0":0.0,"T1":0.25,"T2":0.5,"T2.5":0.65,"T3":0.8,"T4":1.0},"tier_label":{"T0":"被否定 / 撤回","T1":"仅官方宣称","T2":"形式化 / 开源可复检","T2.5":"形式化 + 独立编译/初检（有争议）","T3":"独立专家核验","T4":"同行评审 / 广泛认可"},"formula":"主榜得分 = Σ(问题权重W × 验证系数V) − 扣分（每起被撤回/驳回的 M/H 级宣称 −0.3W）；综合指数 = 主榜得分 ÷ 榜首得分 × 100。R 级不并入主榜，另列副榜。","caveat":"这是编辑部依据公开报道做的侧写，不是权威排名：样本小（2026 年 9–12 月集中爆发）、结果多数仍在验证途中、权重含主观判断。「宣称」≠「成立」；「Lean 通过」≠「人类理解」；「独立核验」≠「同行评审」。"},"class_label":{"M":"千禧年难题","H":"世纪级名题","R":"研究级开放问题","F":"形式化/基准（不计分）"}},"companies":[{"id":"openai","name":"OpenAI","region":"国外","type":"闭源模型公司","process":"C+","verdict":"面最广、爆发力最强，也是翻车最多的。千禧年 4 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上。","process_note":"C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）。","score":16.0,"index":100,"m_count":4,"h_count":9,"refuted_count":3,"avg_v":0.4,"penalty":3.3,"evidence":[{"date":"2026-09-08","cls":"M","tier":"T0","problem":"纳维–斯托克斯存在性与光滑性（千禧年）","points":0.0,"penalty":1.5,"note":"宣布约 1 万智能体 88h 给出「外力条件下爆破」；10-06 被指自然语言稿与 Lean 稿至少两处不一致（引理 8.6 m+4 vs m+5）；克雷未认定","source":"OpenAI 官方说明；Bastounis/Circelli/Hansen arXiv 2610.08144"},{"date":"2026-09-29","cls":"M","tier":"T1","problem":"杨–米尔斯存在性（千禧年，仅存在性、不含质量间隙）","points":1.25,"penalty":0.0,"note":"纯 YM 存在性宣称；质量间隙仍开放；未见独立形式化","source":"原调研报告；WSJ wallstreetcn.com/articles/3788531"},{"date":"2026-12-12","cls":"M","tier":"T3","problem":"黎曼猜想 / 广义黎曼猜想（千禧年）","points":4.0,"penalty":0.0,"note":"扩展 RH 手稿 145 页（所有数域 Dedekind ζ 函数）；Rubinstein 12-12 独立机检 1083 文件约 20 万行、多检查器通过；Sutherland 检查全过；题述保真与文字证明待社区审阅","source":"news.qq.com/rain/a/20261213A0C8IQ00；news.qq.com/rain/a/20261213A08J0I00"},{"date":"2026-12-19","cls":"M","tier":"T3","problem":"BSD 猜想（千禧年，秩猜想）","points":4.0,"penalty":0.0,"note":"896 页（同批 4 篇共 2569 页、23600 个 Lean 文件）；Sutherland 12-20 独立检查 8/8、40/40 通过；克雷仍列未解，同行评审待完成","source":"news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm"},{"date":"2026-12-04","cls":"H","tier":"T3","problem":"四维光滑庞加莱猜想（证伪，构造怪四维球面）","points":2.4,"penalty":0.0,"note":"6 篇手稿、两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；Sutherland 独立核验单个怪球面；「无穷家族」未全面独立核验","source":"thepaper.cn/newsDetail_forward_34699708；thepaper.cn/newsDetail_forward_34681670"},{"date":"2026-05","cls":"H","tier":"T3","problem":"Erdős 单位距离猜想（1946，80 年）","points":2.4,"penalty":0.0,"note":"9 位数学家联署核验评述；Gowers 称可投 Annals；Sawin 细化 δ=0.014","source":"arex-research.com；airesearchcenter.org"},{"date":"2026-12-14","cls":"H","tier":"T2","problem":"Beal 猜想","points":1.5,"penalty":0.0,"note":"Lean 翻译完成，未获独立验证；Sutherland 提醒 Lean 检查 ≠ 论文宣称","source":"原调研报告；news.qq.com/rain/a/20261221A07UQY00"},{"date":"2026-12-12","cls":"H","tier":"T1","problem":"abc 猜想","points":0.75,"penalty":0.0,"note":"与 Vojta 同批；Sutherland 检查发现部分证明报错（称为不同推理路径，不改变定理含义）；未形式化部分自认「可能有问题」","source":"163.com/dy/article/LE6NNTSH0556I485.html"},{"date":"2026-12-12","cls":"H","tier":"T1","problem":"Vojta 猜想","points":0.75,"penalty":0.0,"note":"同上；Dupuy：「一年前问我会说还差 200 年」","source":"163.com/dy/article/LE6NNTSH0556I485.html"},{"date":"2026-12-12","cls":"H","tier":"T1","problem":"Schanuel 猜想","points":0.75,"penalty":0.0,"note":"同批 8 篇算术张量几何/超越数手稿；未见独立核验","source":"news.qq.com/rain/a/20261213A08J0I00"},{"date":"2026-08","cls":"H","tier":"T2","problem":"Astra 十项（非 sofic 群、Ehrhart 体积猜想等）","points":1.5,"penalty":0.0,"note":"10 项长期未解问题附 Lean 4 形式化，算力约 $2000；其中 Connes 刚性被驳（见下）","source":"openai.com/index/ten-advances-in-mathematics/"},{"date":"2026-08","cls":"H","tier":"T0","problem":"Connes 刚性猜想（Astra 十项之一，被驳）","points":0.0,"penalty":0.9,"note":"反例次日被 Nielsen 逐行核查 3.7 万行 Lean 后驳回：构造的群不满足 ICC 与性质(T)","source":"singularity.kiwi；顶端新闻"},{"date":"2026-10-07","cls":"H","tier":"T0","problem":"Hodge 猜想相关 3 篇（722 批次，撤回）","points":0.0,"penalty":0.9,"note":"10-06 发布 722 篇 / 372 族；10-07 撤回 3 篇（符号错误）、修订 14 篇、更新引用 13 篇，722→719；约 42% 主结果形式化","source":"人民网 2026-10/16；thepaper 34229550"}],"rank":1},{"id":"anthropic","name":"Anthropic","region":"国外","type":"闭源模型公司","process":"B+","verdict":"单点最深。雅可比反例、黎曼猜想、41 项数论命题、4D 庞加莱都是硬仗；但发布形态最激进（无文字论文、上千万行 Lean），社区消化与争议并存。","process_note":"B+：结果深度强、Lean 体量最大、Sutherland 核验通过；但黎曼声明无文字论文（25 万页不可读）、代码混淆遭 AGMAI 谴责、上市次日发布的时点争议未消。","score":11.95,"index":75,"m_count":1,"h_count":5,"refuted_count":0,"avg_v":0.59,"penalty":0.0,"evidence":[{"date":"2026-07","cls":"H","tier":"T3","problem":"雅可比猜想（1939，87 年，三维反例）","points":2.4,"penalty":0.0,"note":"三行公式反例；数学家当日复核、SymPy 验证、数日内 Lean 形式化；陶哲轩重构解释；平面情形仍开放","source":"CMS Notes 2026-09；DeepTech 深科技"},{"date":"2026-11-20","cls":"M","tier":"T2.5","problem":"黎曼猜想 / 广义黎曼猜想（千禧年）","points":3.25,"penalty":0.0,"note":"1700 万行 Lean、4 页声明无文字论文；Lean FRO + Mathlib 11-21 认证；Sutherland 独立编译通过；Glazer 核对题述；但 Nielsen 判「同义反复」、社区消化未完成、克雷 12-04 称需漫长理解过程","source":"parallel/网易；光明网 2026-11/24；news.qq.com/rain/a/20261213A0C8IQ00"},{"date":"2026-12-12","cls":"H","tier":"T3","problem":"41 项数论命题（含 abc、Vojta、扩展 RH）","points":2.4,"penalty":0.0,"note":"12-12 补 1457 万行 / 100327 模块；Sutherland 12-14 独立核验 41/41 全过（Claude Code + 多检查器）；命题保真与可读性待社区确认；代码混淆遭 AGMAI 谴责","source":"163.com/dy/article/LE6NNTSH0556I485.html；凤凰科技 12-15"},{"date":"2026-12-03","cls":"H","tier":"T1","problem":"希尔伯特空间不变子空间问题（宣称证伪）","points":0.75,"penalty":0.0,"note":"5 页论文、Claude 独立署名；尚无广泛独立复现报告","source":"原调研报告"},{"date":"2026-12-07","cls":"H","tier":"T3","problem":"四维光滑庞加莱猜想（独立证伪，11 月中旬完成）","points":2.4,"penalty":0.0,"note":"与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面","source":"thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387"},{"date":"2026-07","cls":"H","tier":"T1","problem":"六维球面存在复结构","points":0.75,"penalty":0.0,"note":"Alpöge + Claude 宣称；S2 待核验","source":"原调研报告"}],"rank":2},{"id":"tencent","name":"腾讯混元","region":"国内","type":"大厂自研模型","process":"B","verdict":"国内唯一在世纪级问题上留下「数学家核验」记录的公司：Hammer X 射线反例、丘成桐圆周作用猜想、五维 Petty 等距点猜想；路线是自建 HYM140 题库 + 全轨迹开源。","process_note":"B：开源权重 + 416 条轨迹 + HyProver，自披露 9.5% 幻觉率；但 HYM140 是自建题库、自跑评测（GPT-6 判分 + 专家复核），尚无第三方独立核验报道。","score":6.75,"index":42,"m_count":0,"h_count":3,"refuted_count":0,"avg_v":0.75,"penalty":0.0,"evidence":[{"date":"2026-12-04","cls":"H","tier":"T2.5","problem":"Hammer 点源 X 射线问题（1961，65 年，反例）","points":1.95,"penalty":0.0,"note":"Hy4 构造两个不同凸体给出否定答案；官方称 HyProver 推广到一般维数与阶弦函数；自建 HYM140 评测（专家复核）+ 全轨迹开源；未见第三方独立核验报道","source":"hunyuan.tencent.com/h5/research；163.com/dy/article/LDACBTCK0556I485.html"},{"date":"2026-12","cls":"H","tier":"T3","problem":"丘成桐圆周作用猜想","points":2.4,"penalty":0.0,"note":"Hyra 2.0 页：协同数学家已核验并整理好证明","source":"hunyuan.tencent.com/research/100127?langVersion=zh"},{"date":"2026-12","cls":"H","tier":"T3","problem":"五维 Petty 等距点猜想","points":2.4,"penalty":0.0,"note":"同上：协同数学家已核验并整理好证明","source":"hunyuan.tencent.com/research/100127?langVersion=zh"}],"rank":3},{"id":"shlab","name":"上海 AI Lab + 北大","region":"国内","type":"实验室 + 高校联合","process":"B+","verdict":"人机协同拿下 30 年的三维 Ghys 猜想；北大用 55 万行 Lean、5 天完成 4 条主定理形式化——国内最完整的「AI 推理 + 形式化验收」闭环。","process_note":"B+：arXiv 预印本 + GitHub 代码 + Lean 形式化 + 领域专家评价；但为「人机协同」而非全自主，且仅 1 道世纪级问题。","score":2.4,"index":15,"m_count":0,"h_count":1,"refuted_count":0,"avg_v":0.8,"penalty":0.0,"evidence":[{"date":"2026-10-15","cls":"H","tier":"T3","problem":"三维 Ghys 猜想（1995，30 余年）","points":2.4,"penalty":0.0,"note":"书生-S2 + 许地生/张洁松团队人机协7批推演；arXiv 预印本 + GitHub；北大董彬/刘若川团队 5 天产出 55 万行 Lean，4 条主定理形式化验证通过","source":"stdaily.com/web/gdxw/2026-10/15/content_596583.html"}],"rank":4}],"others":[{"name":"Google DeepMind","region":"国外","note":"未宣称任何千禧年/世纪级问题；研究级清扫 58 道全 Lean + Science 同行评审，见副榜第 1；流程最稳（自评不宣称 L3/L4）。"},{"name":"北大 AI4Math（高校团队）","region":"国内","note":"Anderson 猜想（R 级）约 1.9 万行 Lean 4 核验；另独立完成庞加莱猜想形式化。"},{"name":"字节 Seed","region":"国内","note":"三维粘性挂谷猜想 Lean 形式化（约 180 万行）—— F 级，不计分。"},{"name":"阿里 / Kimi / 智谱 / DeepSeek / Qwen","region":"国内","note":"本轮无 M/H 级可点名宣称；Kimi Erdős #263 被否认，阿里/智谱各 1 条待核实。"},{"name":"xAI","region":"国外","note":"2 条研究级旁证（Poisson 半群 S⁴ 失效、双素数渐近上界），未触及 M/H 级。"}],"r_board":[{"name":"Google DeepMind","region":"国外","count":58,"tier":"T4","note":"9 个 Erdős（含 2 道悬置 56 年）+ 44 个 OEIS + 4 个 Erdős（Aletheia）+ 1 个 Hilbert 函数对数凹性；全部 Lean 机检；Science 10-12 同行评审发表（AlphaProof Nexus）；官方明确不宣称 L3/L4 重大突破","source":"science.org/doi/10.1126/science.aej2213"},{"name":"腾讯混元","region":"国内","count":65,"tier":"T2.5","note":"HYM140 官方口径 65 道（Hy4 52 + HyProver 13）；自建题库 + GPT-6 判分 + 专家复核；开源权重、416 条轨迹、HyProver；自披露幻觉率 9.5%","source":"hunyuan.tencent.com/h5/research"},{"name":"OpenAI","region":"国外","count":372,"tier":"T2","note":"722 篇手稿 / 372 结果族；约 42% 主结果完成 Lean 形式化；撤回 3 篇、修订 14 篇；仓库截至 12-13 共 748 篇 / 379 族","source":"github.com/openai/math；人民网 2026-10/16"},{"name":"北大 AI4Math（高校团队）","region":"国内","count":1,"tier":"T3","note":"Anderson 猜想（交换代数），约 1.9 万行 Lean 4，效率≥10× 资深 Lean 专家；国内首例高校团队主导","source":"stdaily.com 2026-04/06"},{"name":"xAI","region":"国外","count":2,"tier":"T2","note":"Poisson 半群超压缩在 S⁴ 失效（T3）；双素数猜想渐近密度上界（T1）","source":"原调研报告"},{"name":"阿里","region":"国内","count":1,"tier":"T1","note":"BermudaScope：约 20 年猜想反例 —— 待核实","source":"原调研报告"},{"name":"Kimi 月之暗面","region":"国内","count":1,"tier":"T0","note":"Erdős #263 Lean 证明 —— 被人类否定","source":"原调研报告"},{"name":"智谱 GLM-5.4","region":"国内","count":1,"tier":"T1","note":"拆解黎曼证明、条件性 Vandiver 结果 —— 待核实（个人署名）","source":"原调研报告"},{"name":"字节 Seed","region":"国内","count":0,"tier":"F","note":"三维粘性挂谷猜想 Lean 形式化（约 180 万行，90% 由 Seed-Prover 生成）—— 属 F 级（已证定理形式化），不计分","source":"原调研报告"}],"events":[{"company":"openai","date":"2026-09-08","cls":"M","tier":"T0","problem":"纳维–斯托克斯存在性与光滑性（千禧年）","note":"宣布约 1 万智能体 88h 给出「外力条件下爆破」；10-06 被指自然语言稿与 Lean 稿至少两处不一致（引理 8.6 m+4 vs m+5）；克雷未认定","source":"OpenAI 官方说明；Bastounis/Circelli/Hansen arXiv 2610.08144","w":5,"v":0.0,"points":0.0,"penalty":1.5},{"company":"openai","date":"2026-09-29","cls":"M","tier":"T1","problem":"杨–米尔斯存在性（千禧年，仅存在性、不含质量间隙）","note":"纯 YM 存在性宣称；质量间隙仍开放；未见独立形式化","source":"原调研报告；WSJ wallstreetcn.com/articles/3788531","w":5,"v":0.25,"points":1.25,"penalty":0.0},{"company":"openai","date":"2026-12-12","cls":"M","tier":"T3","problem":"黎曼猜想 / 广义黎曼猜想（千禧年）","note":"扩展 RH 手稿 145 页（所有数域 Dedekind ζ 函数）；Rubinstein 12-12 独立机检 1083 文件约 20 万行、多检查器通过；Sutherland 检查全过；题述保真与文字证明待社区审阅","source":"news.qq.com/rain/a/20261213A0C8IQ00；news.qq.com/rain/a/20261213A08J0I00","w":5,"v":0.8,"points":4.0,"penalty":0.0},{"company":"openai","date":"2026-12-19","cls":"M","tier":"T3","problem":"BSD 猜想（千禧年，秩猜想）","note":"896 页（同批 4 篇共 2569 页、23600 个 Lean 文件）；Sutherland 12-20 独立检查 8/8、40/40 通过；克雷仍列未解，同行评审待完成","source":"news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm","w":5,"v":0.8,"points":4.0,"penalty":0.0},{"company":"openai","date":"2026-12-04","cls":"H","tier":"T3","problem":"四维光滑庞加莱猜想（证伪，构造怪四维球面）","note":"6 篇手稿、两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；Sutherland 独立核验单个怪球面；「无穷家族」未全面独立核验","source":"thepaper.cn/newsDetail_forward_34699708；thepaper.cn/newsDetail_forward_34681670","w":3,"v":0.8,"points":2.4,"penalty":0.0},{"company":"openai","date":"2026-05","cls":"H","tier":"T3","problem":"Erdős 单位距离猜想（1946，80 年）","note":"9 位数学家联署核验评述；Gowers 称可投 Annals；Sawin 细化 δ=0.014","source":"arex-research.com；airesearchcenter.org","w":3,"v":0.8,"points":2.4,"penalty":0.0},{"company":"openai","date":"2026-12-14","cls":"H","tier":"T2","problem":"Beal 猜想","note":"Lean 翻译完成，未获独立验证；Sutherland 提醒 Lean 检查 ≠ 论文宣称","source":"原调研报告；news.qq.com/rain/a/20261221A07UQY00","w":3,"v":0.5,"points":1.5,"penalty":0.0},{"company":"openai","date":"2026-12-12","cls":"H","tier":"T1","problem":"abc 猜想","note":"与 Vojta 同批；Sutherland 检查发现部分证明报错（称为不同推理路径，不改变定理含义）；未形式化部分自认「可能有问题」","source":"163.com/dy/article/LE6NNTSH0556I485.html","w":3,"v":0.25,"points":0.75,"penalty":0.0},{"company":"openai","date":"2026-12-12","cls":"H","tier":"T1","problem":"Vojta 猜想","note":"同上；Dupuy：「一年前问我会说还差 200 年」","source":"163.com/dy/article/LE6NNTSH0556I485.html","w":3,"v":0.25,"points":0.75,"penalty":0.0},{"company":"openai","date":"2026-12-12","cls":"H","tier":"T1","problem":"Schanuel 猜想","note":"同批 8 篇算术张量几何/超越数手稿；未见独立核验","source":"news.qq.com/rain/a/20261213A08J0I00","w":3,"v":0.25,"points":0.75,"penalty":0.0},{"company":"openai","date":"2026-08","cls":"H","tier":"T2","problem":"Astra 十项（非 sofic 群、Ehrhart 体积猜想等）","note":"10 项长期未解问题附 Lean 4 形式化，算力约 $2000；其中 Connes 刚性被驳（见下）","source":"openai.com/index/ten-advances-in-mathematics/","w":3,"v":0.5,"points":1.5,"penalty":0.0},{"company":"openai","date":"2026-08","cls":"H","tier":"T0","problem":"Connes 刚性猜想（Astra 十项之一，被驳）","note":"反例次日被 Nielsen 逐行核查 3.7 万行 Lean 后驳回：构造的群不满足 ICC 与性质(T)","source":"singularity.kiwi；顶端新闻","w":3,"v":0.0,"points":0.0,"penalty":0.9},{"company":"openai","date":"2026-10-07","cls":"H","tier":"T0","problem":"Hodge 猜想相关 3 篇（722 批次，撤回）","note":"10-06 发布 722 篇 / 372 族；10-07 撤回 3 篇（符号错误）、修订 14 篇、更新引用 13 篇，722→719；约 42% 主结果形式化","source":"人民网 2026-10/16；thepaper 34229550","w":3,"v":0.0,"points":0.0,"penalty":0.9},{"company":"anthropic","date":"2026-07","cls":"H","tier":"T3","problem":"雅可比猜想（1939，87 年，三维反例）","note":"三行公式反例；数学家当日复核、SymPy 验证、数日内 Lean 形式化；陶哲轩重构解释；平面情形仍开放","source":"CMS Notes 2026-09；DeepTech 深科技","w":3,"v":0.8,"points":2.4,"penalty":0.0},{"company":"anthropic","date":"2026-11-20","cls":"M","tier":"T2.5","problem":"黎曼猜想 / 广义黎曼猜想（千禧年）","note":"1700 万行 Lean、4 页声明无文字论文；Lean FRO + Mathlib 11-21 认证；Sutherland 独立编译通过；Glazer 核对题述；但 Nielsen 判「同义反复」、社区消化未完成、克雷 12-04 称需漫长理解过程","source":"parallel/网易；光明网 2026-11/24；news.qq.com/rain/a/20261213A0C8IQ00","w":5,"v":0.65,"points":3.25,"penalty":0.0},{"company":"anthropic","date":"2026-12-12","cls":"H","tier":"T3","problem":"41 项数论命题（含 abc、Vojta、扩展 RH）","note":"12-12 补 1457 万行 / 100327 模块；Sutherland 12-14 独立核验 41/41 全过（Claude Code + 多检查器）；命题保真与可读性待社区确认；代码混淆遭 AGMAI 谴责","source":"163.com/dy/article/LE6NNTSH0556I485.html；凤凰科技 12-15","w":3,"v":0.8,"points":2.4,"penalty":0.0},{"company":"anthropic","date":"2026-12-03","cls":"H","tier":"T1","problem":"希尔伯特空间不变子空间问题（宣称证伪）","note":"5 页论文、Claude 独立署名；尚无广泛独立复现报告","source":"原调研报告","w":3,"v":0.25,"points":0.75,"penalty":0.0},{"company":"anthropic","date":"2026-12-07","cls":"H","tier":"T3","problem":"四维光滑庞加莱猜想（独立证伪，11 月中旬完成）","note":"与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面","source":"thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387","w":3,"v":0.8,"points":2.4,"penalty":0.0},{"company":"anthropic","date":"2026-07","cls":"H","tier":"T1","problem":"六维球面存在复结构","note":"Alpöge + Claude 宣称；S2 待核验","source":"原调研报告","w":3,"v":0.25,"points":0.75,"penalty":0.0},{"company":"tencent","date":"2026-12-04","cls":"H","tier":"T2.5","problem":"Hammer 点源 X 射线问题（1961，65 年，反例）","note":"Hy4 构造两个不同凸体给出否定答案；官方称 HyProver 推广到一般维数与阶弦函数；自建 HYM140 评测（专家复核）+ 全轨迹开源；未见第三方独立核验报道","source":"hunyuan.tencent.com/h5/research；163.com/dy/article/LDACBTCK0556I485.html","w":3,"v":0.65,"points":1.95,"penalty":0.0},{"company":"tencent","date":"2026-12","cls":"H","tier":"T3","problem":"丘成桐圆周作用猜想","note":"Hyra 2.0 页：协同数学家已核验并整理好证明","source":"hunyuan.tencent.com/research/100127?langVersion=zh","w":3,"v":0.8,"points":2.4,"penalty":0.0},{"company":"tencent","date":"2026-12","cls":"H","tier":"T3","problem":"五维 Petty 等距点猜想","note":"同上：协同数学家已核验并整理好证明","source":"hunyuan.tencent.com/research/100127?langVersion=zh","w":3,"v":0.8,"points":2.4,"penalty":0.0},{"company":"shlab","date":"2026-10-15","cls":"H","tier":"T3","problem":"三维 Ghys 猜想（1995，30 余年）","note":"书生-S2 + 许地生/张洁松团队人机协7批推演；arXiv 预印本 + GitHub；北大董彬/刘若川团队 5 天产出 55 万行 Lean，4 条主定理形式化验证通过","source":"stdaily.com/web/gdxw/2026-10/15/content_596583.html","w":3,"v":0.8,"points":2.4,"penalty":0.0}]}</script>
+
+<script>
+(function(){
+  function byId(id){return document.getElementById(id);}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=String(text);return n;}
+  function tag(cls,text){return el('span','tag '+cls,text);}
+  var SC; try{SC=JSON.parse(byId('scorecardData').textContent);}catch(e){return;}
+  if(!SC) return;
+  function tierCls(t){return t==='T4'?'t4':t==='T3'?'t3':t==='T2.5'?'t25':t==='T2'?'t2':t==='T1'?'t1':'t0';}
+  function clsCls(c){return c==='M'?'mcls':c==='H'?'hcls':c==='R'?'rcls':'fcls';}
+  var CLC={M:'M 千禧年',H:'H 世纪级',R:'R 研究级',F:'F 不计分'};
+
+  function renderScoreTable(){
+    var body=byId('scoreBody'); if(!body) return;
+    body.textContent='';
+    SC.companies.forEach(function(c){
+      var tr=el('tr');
+      tr.appendChild(el('td',null,'#'+c.rank));
+      var nm=el('td'); nm.appendChild(el('strong',null,c.name)); nm.appendChild(el('span','v5-sub',c.type)); tr.appendChild(nm);
+      var rg=el('td'); rg.appendChild(tag(c.region==='国内'?'cn':'foreign',c.region)); tr.appendChild(rg);
+      tr.appendChild(el('td','v5-num',String(c.score)));
+      tr.appendChild(el('td','v5-num',String(c.index)));
+      tr.appendChild(el('td','v5-num',String(c.m_count)));
+      tr.appendChild(el('td','v5-num',String(c.h_count)));
+      var rf=el('td','v5-num');
+      if(c.refuted_count){rf.appendChild(el('span','v5-neg',String(c.refuted_count)));}else{rf.textContent='0';}
+      tr.appendChild(rf);
+      tr.appendChild(el('td','v5-num',String(c.avg_v)));
+      var pr=el('td'); pr.appendChild(tag('gray',c.process)); tr.appendChild(pr);
+      tr.appendChild(el('td','v6-verdict',c.verdict));
+      body.appendChild(tr);
+    });
+  }
+
+  function renderScoreCards(){
+    var box=byId('scoreCards'); if(!box) return;
+    box.textContent='';
+    SC.companies.forEach(function(c){
+      var card=el('div','sc-card');
+      var head=el('div','sc-head');
+      head.appendChild(el('span','sc-rank','#'+c.rank));
+      head.appendChild(el('span','sc-name',c.name));
+      head.appendChild(tag(c.region==='国内'?'cn':'foreign',c.region));
+      head.appendChild(tag('gray',c.type));
+      var sc=el('span','sc-score',String(c.score)); sc.appendChild(el('small',null,'指数 '+c.index)); head.appendChild(sc);
+      card.appendChild(head);
+      card.appendChild(el('div','sc-verdict',c.verdict));
+      card.appendChild(el('div','sc-meta','千禧年级 '+c.m_count+' · 世纪级 '+c.h_count+' · 被否定 '+c.refuted_count+' · 扣分 '+c.penalty+' · 平均验证 V '+c.avg_v+' · 流程可信度 '+c.process));
+      card.appendChild(el('div','sc-process',c.process_note));
+      var wrap=el('div'); wrap.style.overflowX='auto';
+      var tb=el('table','sc-ev');
+      var thead=el('thead'); var htr=el('tr');
+      ['日期','等级','验证','问题','得分','依据 / 来源'].forEach(function(t){htr.appendChild(el('th',null,t));});
+      thead.appendChild(htr); tb.appendChild(thead);
+      var tbody=el('tbody');
+      c.evidence.forEach(function(e){
+        var tr=el('tr');
+        tr.appendChild(el('td',null,e.date));
+        var tdC=el('td'); tdC.appendChild(tag(clsCls(e.cls),CLC[e.cls])); tr.appendChild(tdC);
+        var tdT=el('td'); tdT.appendChild(tag(tierCls(e.tier),e.tier)); tr.appendChild(tdT);
+        tr.appendChild(el('td','v6-ev-prob',e.problem));
+        var tdP=el('td','v6-ev-pts');
+        if(e.tier==='T0'){ tdP.appendChild(el('span','v5-neg','0'+(e.penalty?' · −'+e.penalty:''))); } else { tdP.textContent=String(e.points); }
+        tr.appendChild(tdP);
+        var tdN=el('td','v6-ev-note'); tdN.appendChild(document.createTextNode(e.note));
+        if(e.source){ tdN.appendChild(el('span','v5-sub','来源：'+e.source)); }
+        tr.appendChild(tdN);
+        tbody.appendChild(tr);
+      });
+      tb.appendChild(tbody); wrap.appendChild(tb); card.appendChild(wrap);
+      box.appendChild(card);
+    });
+  }
+
+  function renderRBoard(){
+    var body=byId('rBoardBody'); if(!body) return;
+    body.textContent='';
+    SC.r_board.forEach(function(r,i){
+      var tr=el('tr');
+      tr.appendChild(el('td',null,String(i+1)));
+      tr.appendChild(el('td',null,r.name));
+      var rg=el('td'); rg.appendChild(tag(r.region==='国内'?'cn':'foreign',r.region)); tr.appendChild(rg);
+      tr.appendChild(el('td','v5-num',String(r.count)));
+      var t=el('td'); t.appendChild(tag(tierCls(r.tier),r.tier)); tr.appendChild(t);
+      var td=el('td','v6-ev-note'); td.appendChild(document.createTextNode(r.note));
+      if(r.source) td.appendChild(el('span','v5-sub','来源：'+r.source));
+      tr.appendChild(td);
+      body.appendChild(tr);
+    });
+  }
+
+  function renderOthers(){
+    var box=byId('othersList'); if(!box) return;
+    box.textContent='';
+    (SC.others||[]).forEach(function(o){
+      var li=el('li');
+      li.appendChild(el('strong',null,o.name+'：'));
+      li.appendChild(document.createTextNode(o.note));
+      box.appendChild(li);
+    });
+    var cav=byId('scoreCaveat');
+    if(cav && SC.meta && SC.meta.rubric){ cav.textContent='口径与局限：'+SC.meta.rubric.caveat; }
+  }
+
+  renderScoreTable();
+  renderScoreCards();
+  renderRBoard();
+  renderOthers();
+})();
+</script>
+
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 # AI Math Breakthroughs 2026: Company Claims vs Human Refutations
 
-> **当前版本 v2.0.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
+> **当前版本 v2.1.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
 
 按"研究级未解问题"口径，统计 2026 年国外与国内 AI 大模型**宣称证明/否证**的顶级数学难题数量，以及**被人类明确否定**的数量。
 
@@ -12,7 +12,7 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 
 **AI 数学进展追踪台**：https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h
 
-7 个标签页：总览看板 / 全部记录 / 录入新进展 / 722 专题 / 顶级问题库（46 条）/ 未解问题分级（62 条）/ 消息来源（20 条）。前端源码见 [`ai-math-tracker/frontend/index_v5.html`](./ai-math-tracker/frontend/index_v5.html)。
+8 个标签页：总览看板 / 全部记录 / 录入新进展 / 722 专题 / 顶级问题库（53 条）/ 未解问题分级（62 条）/ 消息来源（20 条）/ **能力榜（AI 公司顶级数学能力计分卡）**。前端源码见 [`ai-math-tracker/frontend/index_v6.html`](./ai-math-tracker/frontend/index_v6.html)。
 
 ## 口径 Scope
 
@@ -30,8 +30,9 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 |---|---|
 | 可点名官方宣称 Named official claims | 约 59 项（OpenAI 28 / DeepMind 15 / Anthropic 7 / xAI 5 / 腾讯 4） |
 | 被明确否定 Refuted / withdrawn / downgraded | 约 10 起（铁证 8 + 争议 2），否定率 ~17% |
-| 千禧年七题 Millennium problems | 4 题有官方宣称，克雷研究所至 12-04 未认定任何一题解决 |
-| 顶级问题库 Top-level claims DB | 46 条事件（主口径 19 条，被否定/撤回 10 件），2024-01 ~ 2026-12 |
+| 千禧年七题 Millennium problems | 4 题有官方宣称，克雷研究所至 12-20 未认定任何一题解决 |
+| 顶级问题库 Top-level claims DB | 53 条事件（主口径 22 条，被否定/撤回 10 件），2024-01 ~ 2026-12 |
+| 能力榜 Scorecard（v2.1） | 主榜：OpenAI 100 / Anthropic 75 / 腾讯混元 42 / 上海 AI Lab+北大 15；研究级副榜 DeepMind 第 1（58 题，Science 同行评审） |
 | 未解问题分级 Unsolved problems | 62 条（L0 6 / L1 7 / L2 25 / L3 18 / L4 6） |
 | 消息来源 News sources | 20 条（数学/形式化 8 + 经济/金融 12），附页面与原文链接 |
 
@@ -43,10 +44,28 @@ Full report: [AI大模型2026数学突破调研_2026-12-20.md](./AI大模型2026
 
 | 文件 | 内容 | 条数 |
 |---|---|---:|
-| [`data/top-claims-46.json`](./data/top-claims-46.json) / [`.csv`](./data/top-claims-46.csv) | 顶级数学问题宣称事件库 | 46 |
+| [`data/top-claims-53.json`](./data/top-claims-53.json) / [`.csv`](./data/top-claims-53.csv) | 顶级数学问题宣称事件库（v2.1 增补 4D 光滑庞加莱×2、BSD、Rubinstein 核验、Sutherland 41 项核验、FLT 新证法、Clay 声明） | 53 |
+| [`data/scorecard-2026-12-21.json`](./data/scorecard-2026-12-21.json) / [`.csv`](./data/scorecard-2026-12-21.csv) | AI 公司顶级数学能力计分卡（主榜 4 家 + 23 条计分事件 + 研究级副榜 9 行 + 计分规则） | 23 事件 |
 | [`data/unsolved-problems-62.json`](./data/unsolved-problems-62.json) / [`.csv`](./data/unsolved-problems-62.csv) | 未解数学问题五级难度库（L0–L4） | 62 |
 | [`data/news-sources-20.json`](./data/news-sources-20.json) / [`.csv`](./data/news-sources-20.csv) | 消息来源（AIHOT 检索的数学/经济新闻，含页面与原文链接） | 20 |
 | [`data/source-codes.json`](./data/source-codes.json) | 未解问题库的来源代码表 | 22 |
+
+## 能力榜 Scorecard（v2.1 新增）
+
+用「公开未证明的顶级数学问题」当公共标尺，对 AI 公司做能力侧写。**单个结果得分 = 问题权重 W（千禧年 5 / 世纪级名题 3 / 研究级 1） × 验证系数 V（T4 同行评审 1.0 → T0 被否定 0）；被撤回/被驳回再扣 0.3W；R 级只进副榜不并入主榜。** 生成脚本 [`ai-math-tracker/build_scorecard.py`](./ai-math-tracker/build_scorecard.py)，完整规则与逐条证据见网站「能力榜」标签页。
+
+| 排名 | 公司 / 机构 | 主榜得分 | 指数 | 千禧年级 | 世纪级 | 被否定 | 平均验证 | 流程 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| #1 | OpenAI | 16.0 | 100 | 4 | 9 | 3 | 0.40 | C+ |
+| #2 | Anthropic | 11.95 | 75 | 1 | 5 | 0 | 0.59 | B+ |
+| #3 | 腾讯混元 | 6.75 | 42 | 0 | 3 | 0 | 0.75 | B |
+| #4 | 上海 AI Lab + 北大 | 2.4 | 15 | 0 | 1 | 0 | 0.80 | B+ |
+
+> 说明：这是编辑部依据公开报道做的侧写，不是权威排名。硬事实（日期/事件/验证状态）与判断（权重/分数）分开标注。
+
+## 公众号文章
+
+- [`公众号文章草稿_大大的小数据_2026-12-21.md`](./公众号文章草稿_大大的小数据_2026-12-21.md) — 面向公众号「大大的小数据」的发布草稿（标题备选、正文、硬事实时间线、计分方法、榜单与逐家点评、局限声明、编辑备注与来源清单）。
 
 Excel 工作簿：[`output/AI顶级数学宣称事件数据库_2026-12-21.xlsx`](./output/AI顶级数学宣称事件数据库_2026-12-21.xlsx)（6 个工作表）· [`output/未解数学问题分级库_2026-12-21.xlsx`](./output/未解数学问题分级库_2026-12-21.xlsx)（9 个工作表），含公式统计与图表。
 
@@ -64,9 +83,9 @@ A standalone showcase page for the largest single AI math claim event: OpenAI's 
 
 ## 版本管理 Versioning
 
-- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.0.0`
+- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.1.0`
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）
+- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）
 - 每个 tag 对应一个 GitHub Release；查看全部：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026/releases
 
 ## 数据说明 Disclaimer

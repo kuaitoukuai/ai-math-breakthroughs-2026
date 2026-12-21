@@ -16,8 +16,10 @@ def load_json(rel):
         return json.load(f)
 
 DATA = os.path.join(ROOT, "data")
-if os.path.isfile(os.path.join(DATA, "top-claims-46.json")):
-    claims = load_json("data/top-claims-46.json")
+import glob
+_cands = sorted(glob.glob(os.path.join(DATA, "top-claims-*.json")))
+if _cands:
+    claims = load_json(os.path.relpath(_cands[-1], ROOT).replace(os.sep, "/"))
     unsolved = load_json("data/unsolved-problems-62.json")
     news = load_json("data/news-sources-20.json")
     src_legend = load_json("data/source-codes.json")
@@ -74,7 +76,7 @@ else:
     econ_sec = md_txt.split("### 经济/金融类新闻")[1].split("### 噪声条目")[0]
     news = parse_news(math_sec, "数学") + parse_news(econ_sec, "经济")
 
-assert len(claims) == 46 and len(unsolved) == 62 and len(news) == 20 and len(src_legend) >= 20, (len(claims), len(unsolved), len(news), len(src_legend))
+assert len(claims) >= 46 and len(unsolved) == 62 and len(news) == 20 and len(src_legend) >= 20, (len(claims), len(unsolved), len(news), len(src_legend))
 print("claims=%d unsolved=%d news=%d legend=%d" % (len(claims), len(unsolved), len(news), len(src_legend)))
 
 # ---------- 2. 读 v4 前端 ----------

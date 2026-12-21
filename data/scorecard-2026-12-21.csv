@@ -1,0 +1,24 @@
+﻿company,date,class,tier,problem,points,penalty,note,source
+openai,2026-09-08,M,T0,纳维–斯托克斯存在性与光滑性（千禧年）,0.0,1.5,宣布约 1 万智能体 88h 给出「外力条件下爆破」；10-06 被指自然语言稿与 Lean 稿至少两处不一致（引理 8.6 m+4 vs m+5）；克雷未认定,OpenAI 官方说明；Bastounis/Circelli/Hansen arXiv 2610.08144
+openai,2026-09-29,M,T1,杨–米尔斯存在性（千禧年，仅存在性、不含质量间隙）,1.25,0.0,纯 YM 存在性宣称；质量间隙仍开放；未见独立形式化,原调研报告；WSJ wallstreetcn.com/articles/3788531
+openai,2026-12-12,M,T3,黎曼猜想 / 广义黎曼猜想（千禧年）,4.0,0.0,扩展 RH 手稿 145 页（所有数域 Dedekind ζ 函数）；Rubinstein 12-12 独立机检 1083 文件约 20 万行、多检查器通过；Sutherland 检查全过；题述保真与文字证明待社区审阅,news.qq.com/rain/a/20261213A0C8IQ00；news.qq.com/rain/a/20261213A08J0I00
+openai,2026-12-19,M,T3,BSD 猜想（千禧年，秩猜想）,4.0,0.0,896 页（同批 4 篇共 2569 页、23600 个 Lean 文件）；Sutherland 12-20 独立检查 8/8、40/40 通过；克雷仍列未解，同行评审待完成,news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm
+openai,2026-12-04,H,T3,四维光滑庞加莱猜想（证伪，构造怪四维球面）,2.4,0.0,6 篇手稿、两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；Sutherland 独立核验单个怪球面；「无穷家族」未全面独立核验,thepaper.cn/newsDetail_forward_34699708；thepaper.cn/newsDetail_forward_34681670
+openai,2026-05,H,T3,Erdős 单位距离猜想（1946，80 年）,2.4,0.0,9 位数学家联署核验评述；Gowers 称可投 Annals；Sawin 细化 δ=0.014,arex-research.com；airesearchcenter.org
+openai,2026-12-14,H,T2,Beal 猜想,1.5,0.0,Lean 翻译完成，未获独立验证；Sutherland 提醒 Lean 检查 ≠ 论文宣称,原调研报告；news.qq.com/rain/a/20261221A07UQY00
+openai,2026-12-12,H,T1,abc 猜想,0.75,0.0,与 Vojta 同批；Sutherland 检查发现部分证明报错（称为不同推理路径，不改变定理含义）；未形式化部分自认「可能有问题」,163.com/dy/article/LE6NNTSH0556I485.html
+openai,2026-12-12,H,T1,Vojta 猜想,0.75,0.0,同上；Dupuy：「一年前问我会说还差 200 年」,163.com/dy/article/LE6NNTSH0556I485.html
+openai,2026-12-12,H,T1,Schanuel 猜想,0.75,0.0,同批 8 篇算术张量几何/超越数手稿；未见独立核验,news.qq.com/rain/a/20261213A08J0I00
+openai,2026-08,H,T2,Astra 十项（非 sofic 群、Ehrhart 体积猜想等）,1.5,0.0,10 项长期未解问题附 Lean 4 形式化，算力约 $2000；其中 Connes 刚性被驳（见下）,openai.com/index/ten-advances-in-mathematics/
+openai,2026-08,H,T0,Connes 刚性猜想（Astra 十项之一，被驳）,0.0,0.9,反例次日被 Nielsen 逐行核查 3.7 万行 Lean 后驳回：构造的群不满足 ICC 与性质(T),singularity.kiwi；顶端新闻
+openai,2026-10-07,H,T0,Hodge 猜想相关 3 篇（722 批次，撤回）,0.0,0.9,10-06 发布 722 篇 / 372 族；10-07 撤回 3 篇（符号错误）、修订 14 篇、更新引用 13 篇，722→719；约 42% 主结果形式化,人民网 2026-10/16；thepaper 34229550
+anthropic,2026-07,H,T3,雅可比猜想（1939，87 年，三维反例）,2.4,0.0,三行公式反例；数学家当日复核、SymPy 验证、数日内 Lean 形式化；陶哲轩重构解释；平面情形仍开放,CMS Notes 2026-09；DeepTech 深科技
+anthropic,2026-11-20,M,T2.5,黎曼猜想 / 广义黎曼猜想（千禧年）,3.25,0.0,1700 万行 Lean、4 页声明无文字论文；Lean FRO + Mathlib 11-21 认证；Sutherland 独立编译通过；Glazer 核对题述；但 Nielsen 判「同义反复」、社区消化未完成、克雷 12-04 称需漫长理解过程,parallel/网易；光明网 2026-11/24；news.qq.com/rain/a/20261213A0C8IQ00
+anthropic,2026-12-12,H,T3,41 项数论命题（含 abc、Vojta、扩展 RH）,2.4,0.0,12-12 补 1457 万行 / 100327 模块；Sutherland 12-14 独立核验 41/41 全过（Claude Code + 多检查器）；命题保真与可读性待社区确认；代码混淆遭 AGMAI 谴责,163.com/dy/article/LE6NNTSH0556I485.html；凤凰科技 12-15
+anthropic,2026-12-03,H,T1,希尔伯特空间不变子空间问题（宣称证伪）,0.75,0.0,5 页论文、Claude 独立署名；尚无广泛独立复现报告,原调研报告
+anthropic,2026-12-07,H,T3,四维光滑庞加莱猜想（独立证伪，11 月中旬完成）,2.4,0.0,与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面,thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387
+anthropic,2026-07,H,T1,六维球面存在复结构,0.75,0.0,Alpöge + Claude 宣称；S2 待核验,原调研报告
+tencent,2026-12-04,H,T2.5,Hammer 点源 X 射线问题（1961，65 年，反例）,1.95,0.0,Hy4 构造两个不同凸体给出否定答案；官方称 HyProver 推广到一般维数与阶弦函数；自建 HYM140 评测（专家复核）+ 全轨迹开源；未见第三方独立核验报道,hunyuan.tencent.com/h5/research；163.com/dy/article/LDACBTCK0556I485.html
+tencent,2026-12,H,T3,丘成桐圆周作用猜想,2.4,0.0,Hyra 2.0 页：协同数学家已核验并整理好证明,hunyuan.tencent.com/research/100127?langVersion=zh
+tencent,2026-12,H,T3,五维 Petty 等距点猜想,2.4,0.0,同上：协同数学家已核验并整理好证明,hunyuan.tencent.com/research/100127?langVersion=zh
+shlab,2026-10-15,H,T3,三维 Ghys 猜想（1995，30 余年）,2.4,0.0,书生-S2 + 许地生/张洁松团队人机协7批推演；arXiv 预印本 + GitHub；北大董彬/刘若川团队 5 天产出 55 万行 Lean，4 条主定理形式化验证通过,stdaily.com/web/gdxw/2026-10/15/content_596583.html

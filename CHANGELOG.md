@@ -8,6 +8,21 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.1.0] — 2026-12-21
+
+### Added
+- **能力榜 · AI 公司顶级数学能力计分卡**：`data/scorecard-2026-12-21.json` / `.csv`、`ai-math-tracker/build_scorecard.py`。计分规则：单题得分 = 问题权重 W（千禧年 5 / 世纪级名题 3 / 研究级 1）× 验证系数 V（T4 同行评审 1.0 → T0 被否定 0），被撤回/被驳回扣 0.3W；R 级只进副榜不并入主榜。主榜 4 家（OpenAI 100 / Anthropic 75 / 腾讯混元 42 / 上海 AI Lab + 北大 15）+ 23 条计分事件 + 研究级副榜 9 行。
+- **顶级问题库扩容 46 → 53 条**：`data/top-claims-53.json` / `.csv`（`ai-math-tracker/update_claims.py`）。新增 4D 光滑庞加莱×2（OpenAI / Anthropic）、OpenAI BSD 秩猜想（896 页）、Rubinstein 核验扩展 RH、Sutherland 核验 Anthropic 41 项、OpenAI 费马大定理新证法、Clay 12-04 声明；更新 41 项（S1 已核验）、腾讯 HYM140（65 道官方口径）、丘成桐圆周作用猜想（S1 已核验）等 5 条状态。
+- **在线追踪台 v6**：新增第 8 个标签页「能力榜」（主榜表 + 计分方法 + 公司证据卡 + 研究级副榜 + 其余主体位置）；源码 `ai-math-tracker/frontend/index_v6.html`，构建脚本 `ai-math-tracker/build_v6.py`。
+- **公众号文章草稿**：`公众号文章草稿_大大的小数据_2026-12-21.md`（标题备选 / 正文 / 硬事实时间线 / 计分方法 / 榜单与点评 / 局限 / 编辑备注与来源清单）。
+
+### Changed
+- 网站副标题更新为「顶级问题库 53 条 / 未解问题分级 62 条 / 消息来源 20 条 / 能力榜 · 数据截止 2026-12-21」。
+- README 增加「能力榜 Scorecard」「公众号文章」章节，数据集表更新为 `top-claims-53` 并新增 `scorecard-2026-12-21`。
+
+### Removed
+- `data/top-claims-46.json` / `.csv`（被 `top-claims-53` 取代；历史版本见 tag `v2.0.0`）。
+
 ## [2.0.0] — 2026-12-21
 
 ### Added
