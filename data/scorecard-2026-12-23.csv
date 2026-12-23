@@ -11,12 +11,16 @@ openai,2026-12-12,H,T1,Vojta 猜想,0.75,0.0,同上；Dupuy：「一年前问我
 openai,2026-12-12,H,T1,Schanuel 猜想,0.75,0.0,同批 8 篇算术张量几何/超越数手稿；未见独立核验,news.qq.com/rain/a/20261213A08J0I00
 openai,2026-08,H,T2,Astra 十项（非 sofic 群、Ehrhart 体积猜想等）,1.5,0.0,10 项长期未解问题附 Lean 4 形式化，算力约 $2000；其中 Connes 刚性被驳（见下）,openai.com/index/ten-advances-in-mathematics/
 openai,2026-08,H,T0,Connes 刚性猜想（Astra 十项之一，被驳）,0.0,0.9,反例次日被 Nielsen 逐行核查 3.7 万行 Lean 后驳回：构造的群不满足 ICC 与性质(T),singularity.kiwi；顶端新闻
+openai,2026-10-07,M,T1,霍奇猜想（CM 阿贝尔簇特殊情形，部分）,1.25,0.0,10 月批次给出特殊情形部分结果；一般霍奇猜想仍开放；同批 3 篇霍奇相关手稿同日撤回（见下条）,DataCamp 2026-12；thepaper.cn/newsDetail_forward_34753822
+openai,2026-11-23,H,T1,瓦利安特猜想（VP ≠ VNP，1979）,0.75,0.0,11-06 取得、11-23 公布；11-24 另发 9 篇（2 篇扩展该证明）；无独立核验,news.qq.com/rain/a/20261221A02B7E00
 openai,2026-10-07,H,T0,Hodge 猜想相关 3 篇（722 批次，撤回）,0.0,0.9,10-06 发布 722 篇 / 372 族；10-07 撤回 3 篇（符号错误）、修订 14 篇、更新引用 13 篇，722→719；约 42% 主结果形式化,人民网 2026-10/16；thepaper 34229550
 anthropic,2026-07,H,T3,雅可比猜想（1939，87 年，三维反例）,2.4,0.0,三行公式反例；数学家当日复核、SymPy 验证、数日内 Lean 形式化；陶哲轩重构解释；平面情形仍开放,CMS Notes 2026-09；DeepTech 深科技
 anthropic,2026-11-20,M,T2.5,黎曼猜想 / 广义黎曼猜想（千禧年）,3.25,0.0,1700 万行 Lean、4 页声明无文字论文；Lean FRO + Mathlib 11-21 认证；Sutherland 独立编译通过；Glazer 核对题述；但 Nielsen 判「同义反复」、社区消化未完成、克雷 12-04 称需漫长理解过程,parallel/网易；光明网 2026-11/24；news.qq.com/rain/a/20261213A0C8IQ00
 anthropic,2026-12-12,H,T3,41 项数论命题（含 abc、Vojta、扩展 RH）,2.4,0.0,12-12 补 1457 万行 / 100327 模块；Sutherland 12-14 独立核验 41/41 全过（Claude Code + 多检查器）；命题保真与可读性待社区确认；代码混淆遭 AGMAI 谴责,163.com/dy/article/LE6NNTSH0556I485.html；凤凰科技 12-15
 anthropic,2026-12-03,H,T1,希尔伯特空间不变子空间问题（宣称证伪）,0.75,0.0,5 页论文、Claude 独立署名；尚无广泛独立复现报告,原调研报告
 anthropic,2026-12-07,H,T3,四维光滑庞加莱猜想（独立证伪，11 月中旬完成）,2.4,0.0,与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面,thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387
+anthropic,2026-11-20,M,T1,三维纳维–斯托克斯无外力爆破（否定式）,1.25,0.0,Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；号称号称补上 9 月 OpenAI 光滑外力漏洞；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建,量子位 2026-11-22；科学美国人 2026-11-20
+anthropic,2026-11-23,H,T1,瓦利安特猜想（VP ≠ VNP，1979）,0.75,0.0,Claude 署名论文；同日 OpenAI 亦公布；无独立核验,news.qq.com/rain/a/20261221A02B7E00
 anthropic,2026-07,H,T1,六维球面存在复结构,0.75,0.0,Alpöge + Claude 宣称；S2 待核验,原调研报告
 tencent,2026-12-04,H,T2.5,Hammer 点源 X 射线问题（1961，65 年，反例）,1.95,0.0,Hy4 构造两个不同凸体给出否定答案；官方称 HyProver 推广到一般维数与阶弦函数；自建 HYM140 评测（专家复核）+ 全轨迹开源；未见第三方独立核验报道,hunyuan.tencent.com/h5/research；163.com/dy/article/LDACBTCK0556I485.html
 tencent,2026-12,H,T3,丘成桐圆周作用猜想,2.4,0.0,Hyra 2.0 页：协同数学家已核验并整理好证明,hunyuan.tencent.com/research/100127?langVersion=zh

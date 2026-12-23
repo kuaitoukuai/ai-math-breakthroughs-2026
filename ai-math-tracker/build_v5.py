@@ -21,7 +21,8 @@ _cands = sorted(glob.glob(os.path.join(DATA, "top-claims-*.json")))
 if _cands:
     claims = load_json(os.path.relpath(_cands[-1], ROOT).replace(os.sep, "/"))
     unsolved = load_json("data/unsolved-problems-62.json")
-    news = load_json("data/news-sources-20.json")
+    _n = sorted(glob.glob(os.path.join(DATA, "news-sources-*.json")))[-1]
+    news = load_json(os.path.relpath(_n, ROOT).replace(os.sep, "/"))
     src_legend = load_json("data/source-codes.json")
 else:
     # 回退：从原始素材解析（需先运行 export_data.py 生成 data/）
@@ -76,7 +77,7 @@ else:
     econ_sec = md_txt.split("### 经济/金融类新闻")[1].split("### 噪声条目")[0]
     news = parse_news(math_sec, "数学") + parse_news(econ_sec, "经济")
 
-assert len(claims) >= 46 and len(unsolved) == 62 and len(news) == 20 and len(src_legend) >= 20, (len(claims), len(unsolved), len(news), len(src_legend))
+assert len(claims) >= 46 and len(unsolved) == 62 and len(news) >= 20 and len(src_legend) >= 20, (len(claims), len(unsolved), len(news), len(src_legend))
 print("claims=%d unsolved=%d news=%d legend=%d" % (len(claims), len(unsolved), len(news), len(src_legend)))
 
 # ---------- 2. 读 v4 前端 ----------

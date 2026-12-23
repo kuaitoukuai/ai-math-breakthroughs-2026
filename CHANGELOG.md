@@ -8,6 +8,21 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.2.0] — 2026-12-23
+
+### Added
+- **顶级问题库 53 → 67 条**（`data/top-claims-67.json` / `.csv`、`ai-math-tracker/update_claims_1223.py`）。新增 14 条：Anthropic 无外力纳维–斯托克斯（11-20）、双方瓦利安特猜想 VP≠VNP（11-23）、Anthropic ETH 证伪（10-27）、OpenAI 霍奇 CM 特殊情形（10-07）、人类 940 页 GRH 草稿（11-20）、AGMAI 声明（12-15）、Alpöge 重命名整理版 +62 定理（12-16）、424 人联署谴责（12-18）、《科学》年度头号突破（12-17）、Sutherland BSD 48 项终检（12-20）、数学家要求公开解释（12-23）、OpenAI & Anthropic 密码学联合声明争议（12-05）、Impagliazzo 等受托核查 ETH（10-26）；更新 6 条状态/说明（NS、ETH、RH、41 项、YM 获 Gross 委员会背书、BSD 48 项/294 万行）。
+- **能力榜计分卡更新**（`data/scorecard-2026-12-23.json` / `.csv`）：27 条计分事件。OpenAI 16.0 → **18.0**（加霍奇 CM 特殊情形 M/T1、Valiant H/T1；M 5 / H 10）；Anthropic 11.95 → **13.95**（加无外力 NS M/T1、Valiant H/T1；M 2 / H 6）；腾讯 6.75、上海 AI Lab+北大 2.4 不变；指数 OpenAI 100 / Anthropic 77 / 腾讯 38 / 上海+北大 13。Anthropic 流程评级 B+ → **B-**（424 人联署谴责、AGMAI 声明）；副榜新增 Anthropic ETH。
+- **未解问题分级库 L1 状态更新**（62 条不变）：L1-05 NS 加无外力版本、L1-07 BSD 改 48 项终检、L1-06 YM 加 Gross 委员会背书、L1-04 霍奇加 CM 特殊情形、L1-03 加 ETH/Valiant 进展。
+- **消息来源 20 → 25 条**（`data/news-sources-25.json` / `.csv`，数学 11 + 经济 14）：新增 BSD 预印本、密码学「战争」争议、Mistral Discovery、The Verge / IT之家 数学家要求公开解释。
+- **在线追踪台 v7**（`frontend/index_v7.html`，`build_v7.py`）：副标题更新为「顶级问题库 67 条 / 未解问题分级 62 条 / 消息来源 25 条 / 能力榜 · 数据截止 2026-12-23」。
+
+### Changed
+- `build_v5.py` / `build_v6.py` 改为 glob 取最新数据文件（避免旧脚本因数据文件改名失败）。
+
+### Removed
+- `data/top-claims-53.*`、`data/scorecard-2026-12-21.*`、`data/news-sources-20.*`（被新版本文件名取代；历史见 tag `v2.1.3`）。
+
 ## [2.1.3] — 2026-12-21
 
 ### Changed

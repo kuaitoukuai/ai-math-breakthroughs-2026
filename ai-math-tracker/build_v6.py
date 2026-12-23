@@ -18,9 +18,12 @@ def load(rel):
         return json.load(f)
 
 
-claims = load("data/top-claims-53.json")
-score = load("data/scorecard-2026-12-21.json")
-assert len(claims) == 53 and len(score["companies"]) == 4 and len(score["events"]) >= 20
+import glob as _glob
+_c = sorted(_glob.glob(os.path.join(ROOT, "data", "top-claims-*.json")))[-1]
+_s = sorted(_glob.glob(os.path.join(ROOT, "data", "scorecard-*.json")))[-1]
+claims = json.load(io.open(_c, encoding="utf-8"))
+score = json.load(io.open(_s, encoding="utf-8"))
+assert len(claims) >= 53 and len(score["companies"]) == 4 and len(score["events"]) >= 20
 
 html = io.open(os.path.join(BASE, "frontend", "index_v5.html"), encoding="utf-8").read()
 

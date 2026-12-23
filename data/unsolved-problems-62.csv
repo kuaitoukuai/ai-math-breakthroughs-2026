@@ -7,11 +7,11 @@ L0,L0-05,谓词逻辑判定问题,Entscheidungsproblem,逻辑,1936,Church / Turi
 L0,L0-06,Erdos问题中的ZFC独立问题,Erdos problems independent of ZFC,组合数学,—,Erdos,4题独立于ZFC、14题不能从ZFC单独证明或证伪,已证明独立,社区数据库按公理独立性标记；相关悬赏保留,独立于公理,原悬赏,无,ERDA
 L1,L1-01,黎曼猜想,Riemann Hypothesis,数论,1859,Bernhard Riemann,zeta函数全部非平凡零点实部为二分之一,宣称待验证,2026-11 Alpoge与Claude产1700万行Lean通过机器检查；12-12 OpenAI扩展RH；CMI列Active,可形式化验证未获共识,100万美元,深度介入,CMI
 L1,L1-02,庞加莱猜想,Poincare Conjecture,拓扑,1904,Poincare,单连通闭三维流形同胚于三维球面,已解决,2002-03 Perelman证明；2010获千禧年奖（拒绝）,已解决,100万美元(拒领),无,CMI
-L1,L1-03,P对NP问题,P versus NP,计算复杂性,1971,Cook / Levin,多项式时间可验证是否等于多项式时间可求解,开放,无严肃完整宣称；natural proofs等障碍定理排除多类技术路线,需全新数学思想,100万美元,局部介入(ETH、VP不等于VNP),CMI
-L1,L1-04,霍奇猜想,Hodge Conjecture,代数几何,1950,W.V.D. Hodge,特定上同调类是否由代数子簇的有理组合表示,开放,除子与低维特例已证；2026被中国科协列10大前沿；Nature列为AI未攻克,需全新数学思想,100万美元,特例宣称(被质疑),STD
-L1,L1-05,纳维-斯托克斯存在性与光滑性,Navier-Stokes Existence and Smoothness,偏微分方程,1934,Navier / Stokes,三维不可压缩流体光滑解是否对一切时间全局存在,宣称待验证,2026两个AI爆破宣称；自然语言稿与Lean稿不一致；CMI列Active,可形式化验证未获共识,100万美元,深度介入,OBS
-L1,L1-06,杨-米尔斯存在性与质量间隙,Yang-Mills Existence and Mass Gap,数学物理,2000,Jaffe / Witten,四维量子杨米尔斯理论存在且有质量间隙大于零,部分解决,2026-10 OpenAI证纯YM存在性(11-09 Gross委员会认可)；质量间隙仍开放,部分可形式化,100万美元,存在性部分,WSJ
-L1,L1-07,BSD猜想,Birch and Swinnerton-Dyer,数论/代数几何,1963,Birch / Swinnerton-Dyer,椭圆曲线有理点秩等于其L函数在s=1零点阶,宣称待验证,2026-12-20 OpenAI 896页宣称覆盖全部秩；未同行评审；CMI仍列未解,可形式化验证未获共识,100万美元,深度介入,WSJ
+L1,L1-03,P对NP问题,P versus NP,计算复杂性,1971,Cook / Levin,多项式时间可验证是否等于多项式时间可求解,开放,无完整宣称；natural proofs 等障碍排除多类路线；2026-10/11 ETH 被证伪、Valiant VP≠VNP 双方宣称，均未直接解决 P vs NP,需全新数学思想,100万美元,局部介入(ETH、VP不等于VNP),CMI
+L1,L1-04,霍奇猜想,Hodge Conjecture,代数几何,1950,W.V.D. Hodge,特定上同调类是否由代数子簇的有理组合表示,开放,除子与低维特例已证；2026-10 OpenAI 称证 CM 阿贝尔簇特殊情形（同批 3 篇 Hodge 相关手稿同日撤回）；一般情形仍开放,需全新数学思想,100万美元,特例宣称(被质疑),STD
+L1,L1-05,纳维-斯托克斯存在性与光滑性,Navier-Stokes Existence and Smoothness,偏微分方程,1934,Navier / Stokes,三维不可压缩流体光滑解是否对一切时间全局存在,宣称待验证,2026 多起爆破宣称：OpenAI 9-08（光滑外力，被指稿码不一致）；Alpöge/Buckmaster 11-20（无外力，数值证书未公开）；CMI 列 Active,可形式化验证未获共识,100万美元,深度介入,OBS
+L1,L1-06,杨-米尔斯存在性与质量间隙,Yang-Mills Existence and Mass Gap,数学物理,2000,Jaffe / Witten,四维量子杨米尔斯理论存在且有质量间隙大于零,部分解决,2026-10 OpenAI 证纯 YM 存在性（11-09 获 David Gross 主持独立委员会背书）；质量间隙仍开放,部分可形式化,100万美元,存在性部分,WSJ
+L1,L1-07,BSD猜想,Birch and Swinnerton-Dyer,数论/代数几何,1963,Birch / Swinnerton-Dyer,椭圆曲线有理点秩等于其L函数在s=1零点阶,宣称待验证,"2026-12-19 OpenAI 896 页宣称覆盖全部秩；Sutherland 12-20 终检 48 项全过（19,775 模块 / 约 294 万行，仅三条标准公理）；未同行评审，CMI 仍列未解",可形式化验证未获共识,100万美元,深度介入,WSJ
 L2,L2-01,哥德巴赫猜想,Goldbach's Conjecture,数论,1742,Goldbach,每个大于2的偶数都是两个素数之和,开放,陈景润证1+2；弱版2013 Helfgott证；强版验至4乘10的18次方,仅有限验证,无,无,CODEX
 L2,L2-02,孪生素数猜想,Twin Prime Conjecture,数论,1849,de Polignac,存在无穷多对差恰为2的素数,开放,张益唐7000万→Polymath246→2026 AI降至186；奇偶障碍未破,有界推进中,无,AI给出关键步骤,SCNT
 L2,L2-03,Collatz猜想(3x+1),Collatz Conjecture,数论/动力系统,1937,Collatz,任意正整数按偶除2奇乘3加1迭代终到1,开放,计算机验证到2的68至71次方；Tao 2019证明几乎所有轨道有界,仅有限验证,1.2亿日元,无,OBS

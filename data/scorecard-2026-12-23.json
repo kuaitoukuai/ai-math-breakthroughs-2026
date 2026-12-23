@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "AI 公司顶级数学能力计分卡",
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "description": "用「公开未证明的顶级数学问题」作为公共标尺，按问题权重 × 验证深度 − 撤回扣分，对国内外 AI 公司做一次能力侧写。",
   "rubric": {
    "weights": {
@@ -49,14 +49,14 @@
    "region": "国外",
    "type": "闭源模型公司",
    "process": "C+",
-   "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 4 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上。",
-   "process_note": "C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）。",
-   "score": 16.0,
+   "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 5 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上。12-23 数学家公开要求其派人讲解 BSD。",
+   "process_note": "C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）；12-23 数学家要求 OpenAI 派人公开讲解 BSD（The Verge / IT之家）。",
+   "score": 18.0,
    "index": 100,
-   "m_count": 4,
-   "h_count": 9,
+   "m_count": 5,
+   "h_count": 10,
    "refuted_count": 3,
-   "avg_v": 0.4,
+   "avg_v": 0.38,
    "penalty": 3.3,
    "evidence": [
     {
@@ -181,6 +181,26 @@
     },
     {
      "date": "2026-10-07",
+     "cls": "M",
+     "tier": "T1",
+     "problem": "霍奇猜想（CM 阿贝尔簇特殊情形，部分）",
+     "points": 1.25,
+     "penalty": 0.0,
+     "note": "10 月批次给出特殊情形部分结果；一般霍奇猜想仍开放；同批 3 篇霍奇相关手稿同日撤回（见下条）",
+     "source": "DataCamp 2026-12；thepaper.cn/newsDetail_forward_34753822"
+    },
+    {
+     "date": "2026-11-23",
+     "cls": "H",
+     "tier": "T1",
+     "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
+     "points": 0.75,
+     "penalty": 0.0,
+     "note": "11-06 取得、11-23 公布；11-24 另发 9 篇（2 篇扩展该证明）；无独立核验",
+     "source": "news.qq.com/rain/a/20261221A02B7E00"
+    },
+    {
+     "date": "2026-10-07",
      "cls": "H",
      "tier": "T0",
      "problem": "Hodge 猜想相关 3 篇（722 批次，撤回）",
@@ -197,15 +217,15 @@
    "name": "Anthropic",
    "region": "国外",
    "type": "闭源模型公司",
-   "process": "B+",
-   "verdict": "单点最深。雅可比反例、黎曼猜想、41 项数论命题、4D 庞加莱都是硬仗；但发布形态最激进（无文字论文、上千万行 Lean），社区消化与争议并存。",
-   "process_note": "B+：结果深度强、Lean 体量最大、Sutherland 核验通过；但黎曼声明无文字论文（25 万页不可读）、代码混淆遭 AGMAI 谴责、上市次日发布的时点争议未消。",
-   "score": 11.95,
-   "index": 75,
-   "m_count": 1,
-   "h_count": 5,
+   "process": "B-",
+   "verdict": "单点最深。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱都是硬仗；但发布形态最激进，争议升级为 424 人联署谴责。",
+   "process_note": "B-：结果深度强、Lean 体量最大、Sutherland 核验通过（12-16 重命名版另整理 62 条定理）；但代码混淆引发 424 人联署谴责（12-18）与 AGMAI 声明（12-15），发布方式争议升级；RH 无文字论文、上市次日发布时点争议未消。",
+   "score": 13.95,
+   "index": 77,
+   "m_count": 2,
+   "h_count": 6,
    "refuted_count": 0,
-   "avg_v": 0.59,
+   "avg_v": 0.51,
    "penalty": 0.0,
    "evidence": [
     {
@@ -259,6 +279,26 @@
      "source": "thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387"
     },
     {
+     "date": "2026-11-20",
+     "cls": "M",
+     "tier": "T1",
+     "problem": "三维纳维–斯托克斯无外力爆破（否定式）",
+     "points": 1.25,
+     "penalty": 0.0,
+     "note": "Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；号称号称补上 9 月 OpenAI 光滑外力漏洞；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建",
+     "source": "量子位 2026-11-22；科学美国人 2026-11-20"
+    },
+    {
+     "date": "2026-11-23",
+     "cls": "H",
+     "tier": "T1",
+     "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
+     "points": 0.75,
+     "penalty": 0.0,
+     "note": "Claude 署名论文；同日 OpenAI 亦公布；无独立核验",
+     "source": "news.qq.com/rain/a/20261221A02B7E00"
+    },
+    {
      "date": "2026-07",
      "cls": "H",
      "tier": "T1",
@@ -280,7 +320,7 @@
    "verdict": "国内唯一在世纪级问题上留下「数学家核验」记录的公司：Hammer X 射线反例、丘成桐圆周作用猜想、五维 Petty 等距点猜想；路线是自建 HYM140 题库 + 全轨迹开源。",
    "process_note": "B：开源权重 + 416 条轨迹 + HyProver，自披露 9.5% 幻觉率；但 HYM140 是自建题库、自跑评测（GPT-6 判分 + 专家复核），尚无第三方独立核验报道。",
    "score": 6.75,
-   "index": 42,
+   "index": 38,
    "m_count": 0,
    "h_count": 3,
    "refuted_count": 0,
@@ -329,7 +369,7 @@
    "verdict": "人机协同拿下 30 年的三维 Ghys 猜想；北大用 55 万行 Lean、5 天完成 4 条主定理形式化——国内最完整的「AI 推理 + 形式化验收」闭环。",
    "process_note": "B+：arXiv 预印本 + GitHub 代码 + Lean 形式化 + 领域专家评价；但为「人机协同」而非全自主，且仅 1 道世纪级问题。",
    "score": 2.4,
-   "index": 15,
+   "index": 13,
    "m_count": 0,
    "h_count": 1,
    "refuted_count": 0,
@@ -401,6 +441,14 @@
    "tier": "T2",
    "note": "722 篇手稿 / 372 结果族；约 42% 主结果完成 Lean 形式化；撤回 3 篇、修订 14 篇；仓库截至 12-13 共 748 篇 / 379 族",
    "source": "github.com/openai/math；人民网 2026-10/16"
+  },
+  {
+   "name": "Anthropic",
+   "region": "国外",
+   "count": 1,
+   "tier": "T1",
+   "note": "指数时间假设 ETH 证伪（10-27，A 2^o(n) 3-SAT；核心算法 10-16 由内部研究模型无人类输入找到）；与 OpenAI（10-26）同日不同报告、同结论",
+   "source": "news.qq.com/rain/a/20261221A02B7E00"
   },
   {
    "name": "北大 AI4Math（高校团队）",
@@ -611,6 +659,32 @@
   {
    "company": "openai",
    "date": "2026-10-07",
+   "cls": "M",
+   "tier": "T1",
+   "problem": "霍奇猜想（CM 阿贝尔簇特殊情形，部分）",
+   "note": "10 月批次给出特殊情形部分结果；一般霍奇猜想仍开放；同批 3 篇霍奇相关手稿同日撤回（见下条）",
+   "source": "DataCamp 2026-12；thepaper.cn/newsDetail_forward_34753822",
+   "w": 5,
+   "v": 0.25,
+   "points": 1.25,
+   "penalty": 0.0
+  },
+  {
+   "company": "openai",
+   "date": "2026-11-23",
+   "cls": "H",
+   "tier": "T1",
+   "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
+   "note": "11-06 取得、11-23 公布；11-24 另发 9 篇（2 篇扩展该证明）；无独立核验",
+   "source": "news.qq.com/rain/a/20261221A02B7E00",
+   "w": 3,
+   "v": 0.25,
+   "points": 0.75,
+   "penalty": 0.0
+  },
+  {
+   "company": "openai",
+   "date": "2026-10-07",
    "cls": "H",
    "tier": "T0",
    "problem": "Hodge 猜想相关 3 篇（722 批次，撤回）",
@@ -684,6 +758,32 @@
    "w": 3,
    "v": 0.8,
    "points": 2.4,
+   "penalty": 0.0
+  },
+  {
+   "company": "anthropic",
+   "date": "2026-11-20",
+   "cls": "M",
+   "tier": "T1",
+   "problem": "三维纳维–斯托克斯无外力爆破（否定式）",
+   "note": "Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；号称号称补上 9 月 OpenAI 光滑外力漏洞；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建",
+   "source": "量子位 2026-11-22；科学美国人 2026-11-20",
+   "w": 5,
+   "v": 0.25,
+   "points": 1.25,
+   "penalty": 0.0
+  },
+  {
+   "company": "anthropic",
+   "date": "2026-11-23",
+   "cls": "H",
+   "tier": "T1",
+   "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
+   "note": "Claude 署名论文；同日 OpenAI 亦公布；无独立核验",
+   "source": "news.qq.com/rain/a/20261221A02B7E00",
+   "w": 3,
+   "v": 0.25,
+   "points": 0.75,
    "penalty": 0.0
   },
   {

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 build_scorecard.py — 生成「AI 公司顶级数学能力计分卡」数据集。
-输出：data/scorecard-2026-12-21.json + .csv
+输出：data/scorecard-2026-12-23.json + .csv
 
 计分规则（透明可查）：
   问题权重 W：千禧年 M=5 · 世纪级名题 H=3 · 研究级开放 R=1 · 已证定理形式化/基准 F=0（不计分）
@@ -37,14 +37,14 @@ COMPANIES = [
     {
         "id": "openai", "name": "OpenAI", "region": "国外", "type": "闭源模型公司",
         "process": "C+",
-        "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 4 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上。",
-        "process_note": "C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）。",
+        "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 5 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上。12-23 数学家公开要求其派人讲解 BSD。",
+        "process_note": "C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）；12-23 数学家要求 OpenAI 派人公开讲解 BSD（The Verge / IT之家）。",
     },
     {
         "id": "anthropic", "name": "Anthropic", "region": "国外", "type": "闭源模型公司",
-        "process": "B+",
-        "verdict": "单点最深。雅可比反例、黎曼猜想、41 项数论命题、4D 庞加莱都是硬仗；但发布形态最激进（无文字论文、上千万行 Lean），社区消化与争议并存。",
-        "process_note": "B+：结果深度强、Lean 体量最大、Sutherland 核验通过；但黎曼声明无文字论文（25 万页不可读）、代码混淆遭 AGMAI 谴责、上市次日发布的时点争议未消。",
+        "process": "B-",
+        "verdict": "单点最深。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱都是硬仗；但发布形态最激进，争议升级为 424 人联署谴责。",
+        "process_note": "B-：结果深度强、Lean 体量最大、Sutherland 核验通过（12-16 重命名版另整理 62 条定理）；但代码混淆引发 424 人联署谴责（12-18）与 AGMAI 声明（12-15），发布方式争议升级；RH 无文字论文、上市次日发布时点争议未消。",
     },
     {
         "id": "tencent", "name": "腾讯混元", "region": "国内", "type": "大厂自研模型",
@@ -101,6 +101,12 @@ EVENTS = [
     {"company": "openai", "date": "2026-08", "cls": "H", "tier": "T0", "problem": "Connes 刚性猜想（Astra 十项之一，被驳）",
      "note": "反例次日被 Nielsen 逐行核查 3.7 万行 Lean 后驳回：构造的群不满足 ICC 与性质(T)",
      "source": "singularity.kiwi；顶端新闻"},
+    {"company": "openai", "date": "2026-10-07", "cls": "M", "tier": "T1", "problem": "霍奇猜想（CM 阿贝尔簇特殊情形，部分）",
+     "note": "10 月批次给出特殊情形部分结果；一般霍奇猜想仍开放；同批 3 篇霍奇相关手稿同日撤回（见下条）",
+     "source": "DataCamp 2026-12；thepaper.cn/newsDetail_forward_34753822"},
+    {"company": "openai", "date": "2026-11-23", "cls": "H", "tier": "T1", "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
+     "note": "11-06 取得、11-23 公布；11-24 另发 9 篇（2 篇扩展该证明）；无独立核验",
+     "source": "news.qq.com/rain/a/20261221A02B7E00"},
     {"company": "openai", "date": "2026-10-07", "cls": "H", "tier": "T0", "problem": "Hodge 猜想相关 3 篇（722 批次，撤回）",
      "note": "10-06 发布 722 篇 / 372 族；10-07 撤回 3 篇（符号错误）、修订 14 篇、更新引用 13 篇，722→719；约 42% 主结果形式化",
      "source": "人民网 2026-10/16；thepaper 34229550"},
@@ -120,6 +126,12 @@ EVENTS = [
     {"company": "anthropic", "date": "2026-12-07", "cls": "H", "tier": "T3", "problem": "四维光滑庞加莱猜想（独立证伪，11 月中旬完成）",
      "note": "与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面",
      "source": "thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387"},
+    {"company": "anthropic", "date": "2026-11-20", "cls": "M", "tier": "T1", "problem": "三维纳维–斯托克斯无外力爆破（否定式）",
+     "note": "Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；号称号称补上 9 月 OpenAI 光滑外力漏洞；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建",
+     "source": "量子位 2026-11-22；科学美国人 2026-11-20"},
+    {"company": "anthropic", "date": "2026-11-23", "cls": "H", "tier": "T1", "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
+     "note": "Claude 署名论文；同日 OpenAI 亦公布；无独立核验",
+     "source": "news.qq.com/rain/a/20261221A02B7E00"},
     {"company": "anthropic", "date": "2026-07", "cls": "H", "tier": "T1", "problem": "六维球面存在复结构",
      "note": "Alpöge + Claude 宣称；S2 待核验",
      "source": "原调研报告"},
@@ -152,6 +164,9 @@ R_BOARD = [
     {"name": "OpenAI", "region": "国外", "count": 372, "tier": "T2",
      "note": "722 篇手稿 / 372 结果族；约 42% 主结果完成 Lean 形式化；撤回 3 篇、修订 14 篇；仓库截至 12-13 共 748 篇 / 379 族",
      "source": "github.com/openai/math；人民网 2026-10/16"},
+    {"name": "Anthropic", "region": "国外", "count": 1, "tier": "T1",
+     "note": "指数时间假设 ETH 证伪（10-27，A 2^o(n) 3-SAT；核心算法 10-16 由内部研究模型无人类输入找到）；与 OpenAI（10-26）同日不同报告、同结论",
+     "source": "news.qq.com/rain/a/20261221A02B7E00"},
     {"name": "北大 AI4Math（高校团队）", "region": "国内", "count": 1, "tier": "T3",
      "note": "Anderson 猜想（交换代数），约 1.9 万行 Lean 4，效率≥10× 资深 Lean 专家；国内首例高校团队主导",
      "source": "stdaily.com 2026-04/06"},
@@ -229,7 +244,7 @@ def compute():
     doc = {
         "meta": {
             "title": "AI 公司顶级数学能力计分卡",
-            "date": "2026-12-21",
+            "date": "2026-12-23",
             "description": "用「公开未证明的顶级数学问题」作为公共标尺，按问题权重 × 验证深度 − 撤回扣分，对国内外 AI 公司做一次能力侧写。",
             "rubric": RUBRIC,
             "class_label": CLASS_LABEL,
@@ -244,12 +259,12 @@ def compute():
 
 if __name__ == "__main__":
     doc = compute()
-    p = os.path.join(DATA, "scorecard-2026-12-21.json")
+    p = os.path.join(DATA, "scorecard-2026-12-23.json")
     with io.open(p, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
     print("wrote", p)
     # CSV（事件表）
-    cp = os.path.join(DATA, "scorecard-2026-12-21.csv")
+    cp = os.path.join(DATA, "scorecard-2026-12-23.csv")
     cols = ["company", "date", "cls", "tier", "problem", "points", "penalty", "note", "source"]
     with io.open(cp, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)

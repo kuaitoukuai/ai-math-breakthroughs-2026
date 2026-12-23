@@ -198,5 +198,55 @@
   "source": "Alex Heath",
   "page": "https://aihot.news/items/zw5t7zmn697a5jvw8k98toqx3",
   "orig": "https://x.com/alexeheath/status/2133374305459372067"
+ },
+ {
+  "cat": "数学",
+  "date": "12-20",
+  "subject": "OpenAI",
+  "summary": "OpenAI 当地时间 12 月 19 日发布预印本论文，声称证明了 BSD 猜想中关于秩的猜想，且适用于有理数域上的所有椭圆曲线。该论文出自一个尚未公布名称的内部 AI 模型，同时公布了 Lean 文件和 Comparator 定理声明，但未披露独立验证或同行评审结果。克雷数学研究所仍将该问题列为未解决状态，即便通过机器验证也不满足百万美元奖金的获奖条件。",
+  "title": "OpenAI 发布预印本，声称证明 BSD 猜想中关于秩的猜想",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/ay4x5lp9nzk0zlzp44dseqlgu",
+  "orig": "https://www.ithome.com/1/044/681.htm"
+ },
+ {
+  "cat": "经济",
+  "date": "12-22",
+  "subject": "OpenAI / Anthropic / 密码学界",
+  "summary": "TechCrunch 梳理近期围绕 AI 与加密的争端：12 月 2 日美国国家安全局（NSA）发布警报称 AI 算法可解复杂数学问题，12 月 5 日 OpenAI 与 Anthropic 联合声明称前沿模型发现了椭圆曲线加密（被 Bitcoin 等广泛使用）的未知弱点，随后两家在 NSA 推动下于 12 月 8 日限制模型用于加密分析。此举引发密码学界反弹，近 300 名密码学家联名致信要求撤回限制，批评者认为相关限制将削弱公开的加密研究，并指出 NSA 借此获得国会额外 20 亿美元预算。",
+  "title": "AI 破解椭圆曲线加密引发新一场“密码战争”之争",
+  "source": "TechCrunch：AI",
+  "page": "https://aihot.news/items/thhmcaj50fdr2eezqfgmhlj99",
+  "orig": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+ },
+ {
+  "cat": "经济",
+  "date": "12-22",
+  "subject": "Mistral",
+  "summary": "Mistral AI 宣布成立 Mistral Discovery，一支约十人的研究团队，联合领域科学家与 AI 研究者攻关物理模拟与科学推理，并招募更多成员。",
+  "title": "Mistral 宣布成立 Mistral Discovery 科学发现研究团队",
+  "source": "Mistral AI：News",
+  "page": "https://aihot.news/items/tygh3vsjpzn856mpwxcwsvhqh",
+  "orig": "https://mistral.ai/news/mistral-discovery/"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "数学界 / OpenAI",
+  "summary": "数学家要求 OpenAI 和 Anthropic 按学术惯例展示、解释并公开其宣称解决的数学问题成果。伊利诺伊大学厄巴纳-香槟分校助理教授 Deniz Genlik 邀请 Sam Altman 到代数几何研讨会上讲解 BSD 猜想，并提出可承担其住宿和机票费用，Altman 拒绝，称自己“做不好这件事”。",
+  "title": "数学家要求 OpenAI 和 Anthropic 公开数学成果证据",
+  "source": "The Verge：AI",
+  "page": "https://aihot.news/items/ji393trjx2dtbupcozjzmay6m",
+  "orig": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "数学界 / OpenAI",
+  "summary": "伊利诺伊大学厄巴纳-香槟分校助理教授德尼兹·根利克在 X 上邀请奥尔特曼到代数几何研讨会讲解 OpenAI 的 BSD 猜想成果，并愿承担机票住宿，奥尔特曼以“可能讲不好”婉拒。根利克随后放宽条件，称派任何一位能讲解千禧年难题的人即可，但截至发稿未获进一步回应。Anthropic 方面，数学家莱文特·阿尔珀格宣称借助内部版 Claude 攻克黎曼猜想，公司同样少有公开解释。",
+  "title": "数学家喊话 OpenAI：既然攻克千禧年难题，就派人来讲讲",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/vrvhrv8f2rsxlgu66b5iz8ubx",
+  "orig": "https://www.ithome.com/1/046/013.htm"
  }
 ]
