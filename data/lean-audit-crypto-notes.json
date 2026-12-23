@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "title": "Anthropic crypto-notes Lean 核验",
+  "date": "2026-12-23",
+  "method": "GitHub API 逐文件下载 .lean 源码，正则扫描 sorry / admit / axiom（跳过注释行）；共享库 000017/lean 同法扫描",
+  "lean_toolchain": "leanprover/lean4:v4.34.1 + Mathlib",
+  "scanned": {
+   "note_files": 648,
+   "note_lines": 82030,
+   "shared_files": 1561,
+   "shared_lines": 194929,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0
+  },
+  "not_done": [
+   "未在本机 lake build / 内核编译",
+   "仓库无 CI、无已提交检查结果（claims.txt/claims.lock 未在树中）",
+   "未逐条核对 project.json 定理名与源码（Statements 以 def : Prop 给出）"
+  ],
+  "news_claim": "新闻只说「附 Lean 文件 / 意图机检」（36kr：附上了 Lean 证明；aiweekly：intended to be machine-checked, none peer reviewed），无一家说「Lean 验证通过 / 独立编译通过」"
+ },
+ "notes": [
+  {
+   "id": "000139-p-needs-superlinear-circuits",
+   "title": "柯尔莫哥洛夫猜想反例：P 需要 n(log n)^c 门",
+   "files": 184,
+   "lines": 23755,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "仅 propext / Classical.choice / Quot.sound",
+   "headline": "SuperlinearBound / NoLinearCircuits（11 条定理）",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000139-p-needs-superlinear-circuits/lean/README.md"
+  },
+  {
+   "id": "000140-aaronson-ambainis-proof",
+   "title": "Aaronson–Ambainis 猜想（2009）",
+   "files": 62,
+   "lines": 6518,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "仅 3 标准公理",
+   "headline": "AaronsonAmbainisConjecture / SimulationTheorem",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000140-aaronson-ambainis-proof/lean/README.md"
+  },
+  {
+   "id": "000142-four-sphere-recognition-undecidable",
+   "title": "四维球面识别不可判定（拓扑 + 光滑）",
+   "files": 123,
+   "lines": 17763,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "仅 3 标准公理",
+   "headline": "Unrecognizable（13 条定理）",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000142-four-sphere-recognition-undecidable/lean/README.md"
+  },
+  {
+   "id": "000193-non-sofic-hyperbolic-group",
+   "title": "非 sofic 双曲群（Gromov 问题）",
+   "files": 69,
+   "lines": 8318,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "assumes nothing",
+   "headline": "MainTheorem / IsCounterexample",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000193-non-sofic-hyperbolic-group/lean/README.md"
+  },
+  {
+   "id": "000213-additive-basis-conjecture-proof",
+   "title": "加法基猜想（1992）",
+   "files": 23,
+   "lines": 2485,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "Nothing is assumed",
+   "headline": "UnionOfBases / additive_basis_conjecture（21 条定理）",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000213-additive-basis-conjecture-proof/lean/README.md"
+  },
+  {
+   "id": "000214-list-1-2-3-conjecture",
+   "title": "List 1-2-3 猜想",
+   "files": 35,
+   "lines": 3427,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "仅 3 标准公理",
+   "headline": "List 1-2-3 Conjecture / CriterionOver / SplittingOver",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000214-list-1-2-3-conjecture/lean/README.md"
+  },
+  {
+   "id": "000217-hypercube-slicing-lower-bound",
+   "title": "超立方体切割下界（1971）",
+   "files": 21,
+   "lines": 1684,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "Nothing is assumed",
+   "headline": "Slicing theorem（Theorem 1.1）",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000217-hypercube-slicing-lower-bound/lean/README.md"
+  },
+  {
+   "id": "000220-quantum-entropy-new-inequality",
+   "title": "量子熵不等式（Pippenger 2003）",
+   "files": 29,
+   "lines": 3986,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "无",
+   "readme_claim": "Nothing is assumed",
+   "headline": "ZY + 10^5 Δ ≥ 0",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000220-quantum-entropy-new-inequality/lean/README.md"
+  },
+  {
+   "id": "000178-graph-isomorphism-n-log-n",
+   "title": "图同构 n^O(log n)（副榜）",
+   "files": 102,
+   "lines": 14094,
+   "sorry": 0,
+   "admit": 0,
+   "custom_axiom": 0,
+   "assumptions": "3 条 CFSG 推论（Schreier / Cameron）",
+   "readme_claim": "assumes three consequences of CFSG",
+   "headline": "turing_machine_for_graphs",
+   "source": "https://github.com/anthropics/crypto-notes/blob/main/notes/000178-graph-isomorphism-n-log-n/lean/README.md"
+  }
+ ]
+}

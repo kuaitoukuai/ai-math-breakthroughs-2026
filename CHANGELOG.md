@@ -8,6 +8,18 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.4.0] — 2026-12-23
+
+### Added
+- **Lean 核验**（`data/lean-audit-crypto-notes.json`、`Anthropic_crypto-notes_Lean核验_2026-12-23.md`、`ai-math-tracker/lean_audit_1223.py`）：crypto-notes 9 篇数学笔记共 648 个 `.lean` / 82,030 行 + 共享库 1,561 个 / 194,929 行，源码扫描 **0 sorry / 0 admit / 0 自定义 axiom**；全部 Lean 4.34.1 + Mathlib；8 篇 README 称仅 3 条标准公理、不作假设；#178 图同构以 3 条 CFSG 推论为前提。
+- **计分卡新增 T2.6 档**「Lean 完整证明（0 sorry / 仅标准公理；源码级核验）」V = 0.70（`build_scorecard.py`）：crypto-notes 4 项 H 级 T2 → T2.6（各 2.1 分）；Anthropic 19.95 → **22.35**（指数 100），OpenAI 18.0（指数 81），腾讯 6.75（30），上海 AI Lab+北大 2.4（11）；副榜 Anthropic tier → T2.6。
+- **问题库 #68–#76** 口径补入 Lean 工程规模 / 0 sorry / 公理声明。
+- **网站 v9**（`frontend/index_v9.html`、`build_v9.py`）：规则表新增 T2.6 行；`tierCls` 支持 T2.6；能力榜标记「v2.4 · Lean 核验」。
+
+### 说明
+- 新闻只称「附 Lean 文件 / 意图机检」，无一家说「Lean 验证通过」；仓库无 CI、无已存检查结果；本次为源码级扫描，**未在本机编译**。
+- #178 条件于 3 条 CFSG 推论，仍列副榜。
+
 ## [2.3.1] — 2026-12-23
 
 ### Added

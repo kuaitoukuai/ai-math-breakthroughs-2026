@@ -19,12 +19,13 @@ ROOT = os.path.dirname(BASE)
 DATA = os.path.join(ROOT, "data")
 
 W = {"M": 5, "H": 3, "R": 1, "F": 0}
-V = {"T0": 0.0, "T1": 0.25, "T2": 0.5, "T2.5": 0.65, "T3": 0.8, "T4": 1.0}
+V = {"T0": 0.0, "T1": 0.25, "T2": 0.5, "T2.5": 0.65, "T2.6": 0.7, "T3": 0.8, "T4": 1.0}
 TIER_LABEL = {
     "T0": "被否定 / 撤回",
     "T1": "仅官方宣称",
     "T2": "形式化 / 开源可复检",
     "T2.5": "形式化 + 独立编译/初检（有争议）",
+    "T2.6": "Lean 完整证明（0 sorry / 仅标准公理；源码级核验）",
     "T3": "独立专家核验",
     "T4": "同行评审 / 广泛认可",
 }
@@ -43,7 +44,7 @@ COMPANIES = [
     {
         "id": "anthropic", "name": "Anthropic", "region": "国外", "type": "闭源模型公司",
         "process": "B-",
-        "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。领先 OpenAI 仅 1.95 分——crypto-notes 4 项 H 级按 T2 各计 1.5 分；若独立复检失败，回落 13.95 退居次席。",
+        "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。领先 OpenAI 4.35 分——crypto-notes 4 项 H 级按 T2.6（Lean 完整证明，源码级核验：0 sorry / 仅 3 标准公理）各计 2.1 分；若 Lean 复检失败，回落 13.95 退居次席。",
         "process_note": "B-：结果深度强、Lean 体量最大、Sutherland 核验通过（12-16 重命名版另整理 62 条定理）；但代码混淆引发 424 人联署谴责（12-18）与 AGMAI 声明（12-15）；12-22 crypto-notes 222 篇笔记深夜静默上传 GitHub（MIT/CC0、不收 PR/Issue），无官方博客与同行评审，至少 6 项与独立研究路线重合；RH 无文字论文、上市次日发布时点争议未消。",
     },
     {
@@ -132,17 +133,17 @@ EVENTS = [
     {"company": "anthropic", "date": "2026-11-23", "cls": "H", "tier": "T1", "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
      "note": "Claude 署名论文；同日 OpenAI 亦公布；无独立核验",
      "source": "news.qq.com/rain/a/20261221A02B7E00"},
-    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2", "problem": "柯尔莫哥洛夫猜想反例（P 需要 n(log n)^c 规模电路；crypto-notes #139）",
-     "note": "附 Lean 证明；任意深度、任意二元门、量子电路均成立；与 OpenAI 矩阵乘法指数工作独立；未独立复检",
+    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2.6", "problem": "柯尔莫哥洛夫猜想反例（P 需要 n(log n)^c 规模电路；crypto-notes #139）",
+     "note": "Lean 4.34.1 工程 184 文件 / 23,755 行，源码扫描 0 sorry / 0 自定义公理，README 称仅 3 标准公理；任意深度、任意二元门、量子电路均成立；与 OpenAI 矩阵乘法指数工作独立；未独立编译",
      "source": "github.com/anthropics/crypto-notes/blob/main/notes/000139-p-needs-superlinear-circuits/README.md"},
-    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2", "problem": "四维球面识别不可判定（crypto-notes #142）",
-     "note": "拓扑与光滑两版本均不可判定，Lean 证明全部定理；MacManus–Vankov 另路得拓扑版本同结论；未独立复检",
+    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2.6", "problem": "四维球面识别不可判定（crypto-notes #142）",
+     "note": "Lean 4.34.1 工程 123 文件 / 17,763 行，0 sorry；README 称除 3 标准公理外不作假设；拓扑与光滑两版本均不可判定；MacManus–Vankov 另路得拓扑版本同结论；未独立编译",
      "source": "github.com/anthropics/crypto-notes/blob/main/notes/000142-four-sphere-recognition-undecidable/README.md"},
-    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2", "problem": "加法基猜想（1992，Jaeger–Linial–Payan–Tarsi；crypto-notes #213）",
-     "note": "3 页证明 + Lean：任意 2(p−1) 个基；素数幂 q 同样成立；p=3 由 Yu 近期解决",
+    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2.6", "problem": "加法基猜想（1992，Jaeger–Linial–Payan–Tarsi；crypto-notes #213）",
+     "note": "Lean 4.34.1 工程 23 文件 / 2,485 行，0 sorry；README 称 Nothing is assumed；任意 2(p−1) 个基；素数幂 q 同样成立；p=3 由 Yu 近期解决",
      "source": "github.com/anthropics/crypto-notes/blob/main/notes/000213-additive-basis-conjecture-proof/README.md"},
-    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2", "problem": "非 sofic 双曲群（Gromov 问题；crypto-notes #193）",
-     "note": "显式反例：既非剩余有限亦非 sofic；Lean 验证；沿用 OpenAI 2026 及 Sandhu–Thom、Douglas–Mghirbi 构造但类型不同、独立得到",
+    {"company": "anthropic", "date": "2026-12-22", "cls": "H", "tier": "T2.6", "problem": "非 sofic 双曲群（Gromov 问题；crypto-notes #193）",
+     "note": "Lean 4.34.1 工程 69 文件 / 8,318 行，0 sorry；README 称 assumes nothing；显式反例：既非剩余有限亦非 sofic；沿用 OpenAI 2026 及 Sandhu–Thom、Douglas–Mghirbi 构造但类型不同、独立得到",
      "source": "github.com/anthropics/crypto-notes/blob/main/notes/000193-non-sofic-hyperbolic-group/README.md"},
     {"company": "anthropic", "date": "2026-07", "cls": "H", "tier": "T1", "problem": "六维球面存在复结构",
      "note": "Alpöge + Claude 宣称；S2 待核验",
@@ -176,7 +177,7 @@ R_BOARD = [
     {"name": "OpenAI", "region": "国外", "count": 372, "tier": "T2",
      "note": "722 篇手稿 / 372 结果族；约 42% 主结果完成 Lean 形式化；撤回 3 篇、修订 14 篇；仓库截至 12-13 共 748 篇 / 379 族",
      "source": "github.com/openai/math；人民网 2026-10/16"},
-    {"name": "Anthropic", "region": "国外", "count": 6, "tier": "T2",
+    {"name": "Anthropic", "region": "国外", "count": 6, "tier": "T2.6",
      "note": "ETH 证伪（10-27，A 2^o(n) 3-SAT）+ crypto-notes 222 篇笔记中的 5 项 R 级点名结果（AA 猜想 #140、超立方体切割 #217、List 1-2-3 #214、量子熵不等式 #220、图同构 n^O(log n) #178）；另 4 项 H 级已入主榜；222 篇笔记不逐条计入",
      "source": "github.com/anthropics/crypto-notes；news.qq.com/rain/a/20261221A02B7E00"},
     {"name": "北大 AI4Math（高校团队）", "region": "国内", "count": 1, "tier": "T3",

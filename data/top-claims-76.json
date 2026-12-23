@@ -1082,7 +1082,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "12-22 单次 Initial release（作者署名 Claude，MIT / CC0 双许可，不收 PR / Issue）；编号 000001–000222；含 Lean 目录；至少 6 项与独立研究路线重合（#140 与 PSI 11-06、#139 与 OpenAI 矩阵乘法工作、#142 MacManus–Vankov、#178 Hajiaghayi–JafariRaviz、#217 Wang–Zhang、#220 Berta–Fanizza–Fraser）；222 篇笔记 ≠ 222 篇同行评审论文；市场反应：BTC +7%、ZEC +22%~30%",
+  "口径与证据说明": "12-22 单次 Initial release（作者署名 Claude，MIT / CC0 双许可，不收 PR / Issue）；编号 000001–000222；含 Lean 目录；至少 6 项与独立研究路线重合（#140 与 PSI 11-06、#139 与 OpenAI 矩阵乘法工作、#142 MacManus–Vankov、#178 Hajiaghayi–JafariRaviz、#217 Wang–Zhang、#220 Berta–Fanizza–Fraser）；222 篇笔记 ≠ 222 篇同行评审论文；市场反应：BTC +7%、ZEC +22%~30%；Lean：8 项点名成果各带独立 Lean 4.34.1 工程（合计 546 文件 / 67,936 行；源码扫描 0 sorry / 0 自定义公理；共享库 1,561 文件 / 194,929 行 0 sorry）；#178 图同构以 3 条 CFSG 推论为前提；均未独立编译",
   "来源": "github.com/anthropics/crypto-notes；36kr.com/p/4124026159157257；aiweekly.co；bitcoinmagazine.com",
   "是否计入主口径": "否（批量层）",
   "数据类型": "批量层"
@@ -1098,7 +1098,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "附 Lean 证明；任意深度、任意二元门成立，量子电路同样成立；与 OpenAI 矩阵乘法指数工作独立；学界尚未独立复检",
+  "口径与证据说明": "附 Lean 证明；任意深度、任意二元门成立，量子电路同样成立；与 OpenAI 矩阵乘法指数工作独立；学界尚未独立复检；Lean 4.34.1 工程 184 文件 / 23,755 行，源码扫描 0 sorry / 0 自定义公理，README 称仅 propext/Classical.choice/Quot.sound（未独立编译）",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000139-p-needs-superlinear-circuits/README.md",
   "是否计入主口径": "是",
   "数据类型": "主口径"
@@ -1114,7 +1114,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "Lean 证明全部定理；拓扑版本 MacManus–Vankov 另路得出同结论；维数 ≥5 为 Novikov 经典结果",
+  "口径与证据说明": "Lean 证明全部定理；拓扑版本 MacManus–Vankov 另路得出同结论；维数 ≥5 为 Novikov 经典结果；Lean 4.34.1 工程 123 文件 / 17,763 行，源码扫描 0 sorry，README 称除 3 标准公理外不作假设",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000142-four-sphere-recognition-undecidable/README.md",
   "是否计入主口径": "是",
   "数据类型": "主口径"
@@ -1130,7 +1130,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "3 页证明 + Lean；素数幂 q 同样成立；p=3 由 Yu 近期解决；Alon–Linial–Meshulam 上界 O(p log n)",
+  "口径与证据说明": "3 页证明 + Lean；素数幂 q 同样成立；p=3 由 Yu 近期解决；Alon–Linial–Meshulam 上界 O(p log n)；Lean 4.34.1 工程 23 文件 / 2,485 行，源码扫描 0 sorry，README 称 Nothing is assumed",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000213-additive-basis-conjecture-proof/README.md",
   "是否计入主口径": "是",
   "数据类型": "主口径"
@@ -1146,7 +1146,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "Lean 验证群为双曲且非剩余有限、非 sofic；沿用 OpenAI 2026 非 sofic 群存在性及 Sandhu–Thom、Douglas–Mghirbi 构造但类型不同、独立得到",
+  "口径与证据说明": "Lean 验证群为双曲且非剩余有限、非 sofic；沿用 OpenAI 2026 非 sofic 群存在性及 Sandhu–Thom、Douglas–Mghirbi 构造但类型不同、独立得到；Lean 4.34.1 工程 69 文件 / 8,318 行，源码扫描 0 sorry，README 称 assumes nothing",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000193-non-sofic-hyperbolic-group/README.md",
   "是否计入主口径": "是",
   "数据类型": "主口径"
@@ -1162,7 +1162,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "约 4 页证明 + Lean；上界由 O(T^6) 改进到 O(T^5)；PSI 11-06 曾宣布另一路证明并通过 Lean",
+  "口径与证据说明": "约 4 页证明 + Lean；上界由 O(T^6) 改进到 O(T^5)；PSI 11-06 曾宣布另一路证明并通过 Lean；Lean 4.34.1 工程 62 文件 / 6,518 行，源码扫描 0 sorry，README 称 nothing beyond 3 standard axioms",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000140-aaronson-ambainis-proof/README.md",
   "是否计入主口径": "是（放宽口径）",
   "数据类型": "主口径"
@@ -1178,7 +1178,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "Lean；Wang–Zhang 同期证得 n/log n 界；此前下界约 n^0.68，最好构造约 4n/5",
+  "口径与证据说明": "Lean；Wang–Zhang 同期证得 n/log n 界；此前下界约 n^0.68，最好构造约 4n/5；Lean 4.34.1 工程 21 文件 / 1,684 行，源码扫描 0 sorry，README 称 Nothing is assumed",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000217-hypercube-slicing-lower-bound/README.md",
   "是否计入主口径": "是（放宽口径）",
   "数据类型": "主口径"
@@ -1194,7 +1194,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "Lean；归约到非零积和式矩阵定理；1-2-3 猜想本身已是 Keusch 定理、五元列表为 Zhu 结果",
+  "口径与证据说明": "Lean；归约到非零积和式矩阵定理；1-2-3 猜想本身已是 Keusch 定理、五元列表为 Zhu 结果；Lean 4.34.1 工程 35 文件 / 3,427 行，源码扫描 0 sorry，README 称 assumes nothing beyond 3 standard axioms",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000214-list-1-2-3-conjecture/README.md",
   "是否计入主口径": "是（放宽口径）",
   "数据类型": "主口径"
@@ -1210,7 +1210,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "Lean；Berta–Fanizza–Fraser 已宣布 5 系统更强结果（独立）；Linden–Winter 曾对受限态给出",
+  "口径与证据说明": "Lean；Berta–Fanizza–Fraser 已宣布 5 系统更强结果（独立）；Linden–Winter 曾对受限态给出；Lean 4.34.1 工程 29 文件 / 3,986 行，源码扫描 0 sorry，README 称 Nothing is assumed",
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000220-quantum-entropy-new-inequality/README.md",
   "是否计入主口径": "是（放宽口径）",
   "数据类型": "主口径"
