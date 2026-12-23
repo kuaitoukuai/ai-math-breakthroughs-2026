@@ -2,7 +2,7 @@
 
 # AI Math Breakthroughs 2026: Company Claims vs Human Refutations
 
-> **当前版本 v2.4.1**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
+> **当前版本 v2.5.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
 
 按"研究级未解问题"口径，统计 2026 年国外与国内 AI 大模型**宣称证明/否证**的顶级数学难题数量，以及**被人类明确否定**的数量。
 
@@ -32,7 +32,7 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 | 被明确否定 Refuted / withdrawn / downgraded | 约 10 起（铁证 8 + 争议 2），否定率 ~17% |
 | 千禧年七题 Millennium problems | 4 题有官方宣称，克雷研究所至 12-20 未认定任何一题解决 |
 | 顶级问题库 Top-level claims DB | 76 条事件（主口径 35 条，被否定/撤回 10 件），2024-01 ~ 2026-12 |
-| 能力榜 Scorecard（v2.4，Lean 核验） | 主榜：Anthropic 22.35（100）/ OpenAI 18.0（81）/ 腾讯混元 6.75（30）/ 上海 AI Lab+北大 2.4（11）；研究级副榜 DeepMind 第 1（58 题，Science 同行评审） |
+| 能力榜 Scorecard（v2.5，Lean 完成规则） | 主榜：Anthropic 24.6（100）/ OpenAI 19.2（78）/ 腾讯混元 6.75（27）/ 上海 AI Lab+北大 2.4（10）；研究级副榜 DeepMind 第 1（58 题，Science 同行评审） |
 | 未解问题分级 Unsolved problems | 62 条（L0 6 / L1 7 / L2 25 / L3 18 / L4 6） |
 | 消息来源 News sources | 25 条（数学/形式化 11 + 经济/金融 14），附页面与原文链接 |
 
@@ -57,10 +57,10 @@ Full report: [AI大模型2026数学突破调研_2026-12-20.md](./AI大模型2026
 
 | 排名 | 公司 / 机构 | 主榜得分 | 指数 | 千禧年级 | 世纪级 | 被否定 | 平均验证 | 流程 |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| #1 | Anthropic | 22.35 | 100 | 2 | 10 | 0 | 0.57 | B- |
-| #2 | OpenAI | 18.0 | 81 | 5 | 10 | 3 | 0.38 | C+ |
-| #3 | 腾讯混元 | 6.75 | 30 | 0 | 3 | 0 | 0.75 | B |
-| #4 | 上海 AI Lab + 北大 | 2.4 | 11 | 0 | 1 | 0 | 0.80 | B+ |
+| #1 | Anthropic | 24.6 | 100 | 2 | 10 | 0 | 0.61 | B- |
+| #2 | OpenAI | 19.2 | 78 | 5 | 10 | 3 | 0.41 | C+ |
+| #3 | 腾讯混元 | 6.75 | 27 | 0 | 3 | 0 | 0.75 | B |
+| #4 | 上海 AI Lab + 北大 | 2.4 | 10 | 0 | 1 | 0 | 0.80 | B+ |
 
 > 说明：这是编辑部依据公开报道做的侧写，不是权威排名。硬事实（日期/事件/验证状态）与判断（权重/分数）分开标注。
 
@@ -86,9 +86,9 @@ A standalone showcase page for the largest single AI math claim event: OpenAI's 
 
 ## 版本管理 Versioning
 
-- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.4.1`
+- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.5.0`
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）
+- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）→ `v2.4.1`（文档）→ `v2.5.0`（Lean 完成规则：Beal / Astra / NS 升 T2.6，Anthropic 24.6 / OpenAI 19.2 / 网站 v10）
 - 每个 tag 对应一个 GitHub Release；查看全部：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026/releases
 
 ## 数据说明 Disclaimer

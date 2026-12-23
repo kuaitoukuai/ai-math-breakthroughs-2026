@@ -5,11 +5,11 @@ openai,2026-12-12,M,T3,黎曼猜想 / 广义黎曼猜想（千禧年）,4.0,0.0,
 openai,2026-12-19,M,T3,BSD 猜想（千禧年，秩猜想）,4.0,0.0,896 页（同批 4 篇共 2569 页、23600 个 Lean 文件）；Sutherland 12-20 独立检查 8/8、40/40 通过；克雷仍列未解，同行评审待完成,news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm
 openai,2026-12-04,H,T3,四维光滑庞加莱猜想（证伪，构造怪四维球面）,2.4,0.0,6 篇手稿、两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；Sutherland 独立核验单个怪球面；「无穷家族」未全面独立核验,thepaper.cn/newsDetail_forward_34699708；thepaper.cn/newsDetail_forward_34681670
 openai,2026-05,H,T3,Erdős 单位距离猜想（1946，80 年）,2.4,0.0,9 位数学家联署核验评述；Gowers 称可投 Annals；Sawin 细化 δ=0.014,arex-research.com；airesearchcenter.org
-openai,2026-12-14,H,T2,Beal 猜想,1.5,0.0,Lean 翻译完成，未获独立验证；Sutherland 提醒 Lean 检查 ≠ 论文宣称,原调研报告；news.qq.com/rain/a/20261221A07UQY00
+openai,2026-12-14,H,T2.6,Beal 猜想,2.1,0.0,Lean 翻译完成；按 Lean 完成规则（提及 Lean + 有 Lean 文件 + 无 Lean 运行失败报道）判 Lean 完成；Sutherland 提醒 Lean 检查 ≠ 论文宣称,原调研报告；news.qq.com/rain/a/20261221A07UQY00
 openai,2026-12-12,H,T1,abc 猜想,0.75,0.0,与 Vojta 同批；Sutherland 检查发现部分证明报错（称为不同推理路径，不改变定理含义）；未形式化部分自认「可能有问题」,163.com/dy/article/LE6NNTSH0556I485.html
 openai,2026-12-12,H,T1,Vojta 猜想,0.75,0.0,同上；Dupuy：「一年前问我会说还差 200 年」,163.com/dy/article/LE6NNTSH0556I485.html
 openai,2026-12-12,H,T1,Schanuel 猜想,0.75,0.0,同批 8 篇算术张量几何/超越数手稿；未见独立核验,news.qq.com/rain/a/20261213A08J0I00
-openai,2026-08,H,T2,Astra 十项（非 sofic 群、Ehrhart 体积猜想等）,1.5,0.0,10 项长期未解问题附 Lean 4 形式化，算力约 $2000；其中 Connes 刚性被驳（见下）,openai.com/index/ten-advances-in-mathematics/
+openai,2026-08,H,T2.6,Astra 十项（非 sofic 群、Ehrhart 体积猜想等）,2.1,0.0,10 项长期未解问题附 Lean 4 形式化，算力约 $2000；按 Lean 完成规则判 Lean 完成；其中 Connes 刚性被驳（见下，单独扣分）,openai.com/index/ten-advances-in-mathematics/
 openai,2026-08,H,T0,Connes 刚性猜想（Astra 十项之一，被驳）,0.0,0.9,反例次日被 Nielsen 逐行核查 3.7 万行 Lean 后驳回：构造的群不满足 ICC 与性质(T),singularity.kiwi；顶端新闻
 openai,2026-10-07,M,T1,霍奇猜想（CM 阿贝尔簇特殊情形，部分）,1.25,0.0,10 月批次给出特殊情形部分结果；一般霍奇猜想仍开放；同批 3 篇霍奇相关手稿同日撤回（见下条）,DataCamp 2026-12；thepaper.cn/newsDetail_forward_34753822
 openai,2026-11-23,H,T1,瓦利安特猜想（VP ≠ VNP，1979）,0.75,0.0,11-06 取得、11-23 公布；11-24 另发 9 篇（2 篇扩展该证明）；无独立核验,news.qq.com/rain/a/20261221A02B7E00
@@ -19,7 +19,7 @@ anthropic,2026-11-20,M,T2.5,黎曼猜想 / 广义黎曼猜想（千禧年）,3.2
 anthropic,2026-12-12,H,T3,41 项数论命题（含 abc、Vojta、扩展 RH）,2.4,0.0,12-12 补 1457 万行 / 100327 模块；Sutherland 12-14 独立核验 41/41 全过（Claude Code + 多检查器）；命题保真与可读性待社区确认；代码混淆遭 AGMAI 谴责,163.com/dy/article/LE6NNTSH0556I485.html；凤凰科技 12-15
 anthropic,2026-12-03,H,T1,希尔伯特空间不变子空间问题（宣称证伪）,0.75,0.0,5 页论文、Claude 独立署名；尚无广泛独立复现报告,原调研报告
 anthropic,2026-12-07,H,T3,四维光滑庞加莱猜想（独立证伪，11 月中旬完成）,2.4,0.0,与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面,thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387
-anthropic,2026-11-20,M,T1,三维纳维–斯托克斯无外力爆破（否定式）,1.25,0.0,Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；号称号称补上 9 月 OpenAI 光滑外力漏洞；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建,量子位 2026-11-22；科学美国人 2026-11-20
+anthropic,2026-11-20,M,T2.6,三维纳维–斯托克斯无外力爆破（否定式）,3.5,0.0,Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；按 Lean 完成规则判 Lean 完成；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建（无 Lean 运行失败报道）,量子位 2026-11-22；科学美国人 2026-11-20
 anthropic,2026-11-23,H,T1,瓦利安特猜想（VP ≠ VNP，1979）,0.75,0.0,Claude 署名论文；同日 OpenAI 亦公布；无独立核验,news.qq.com/rain/a/20261221A02B7E00
 anthropic,2026-12-22,H,T2.6,柯尔莫哥洛夫猜想反例（P 需要 n(log n)^c 规模电路；crypto-notes #139）,2.1,0.0,"Lean 4.34.1 工程 184 文件 / 23,755 行，源码扫描 0 sorry / 0 自定义公理，README 称仅 3 标准公理；任意深度、任意二元门、量子电路均成立；与 OpenAI 矩阵乘法指数工作独立；未独立编译",github.com/anthropics/crypto-notes/blob/main/notes/000139-p-needs-superlinear-circuits/README.md
 anthropic,2026-12-22,H,T2.6,四维球面识别不可判定（crypto-notes #142）,2.1,0.0,"Lean 4.34.1 工程 123 文件 / 17,763 行，0 sorry；README 称除 3 标准公理外不作假设；拓扑与光滑两版本均不可判定；MacManus–Vankov 另路得拓扑版本同结论；未独立编译",github.com/anthropics/crypto-notes/blob/main/notes/000142-four-sphere-recognition-undecidable/README.md

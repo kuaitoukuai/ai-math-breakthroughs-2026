@@ -8,6 +8,18 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.5.0] — 2026-12-23
+
+### Changed
+- **Lean 完成判定规则**（大罗定）：提及 Lean + 有 Lean 文件 + 无其他新闻明确报道 Lean 运行错误/失败 → 判「Lean 完成」（T2.6 = 0.70）。规则写入计分卡 `RUBRIC.caveat`。
+- 按规则新增 3 条：OpenAI **Beal 猜想**（H，T2 → T2.6，+0.6）、OpenAI **Astra 十项**（H，T2 → T2.6，+0.6；Connes 被驳单独 T0 扣分）、Anthropic **无外力三维 N–S**（M，T1 → T2.6，+2.25）。
+- Anthropic **24.6（100）** / OpenAI **19.2（78）** / 腾讯混元 6.75（27）/ 上海 AI Lab+北大 2.4（10）；领先 5.4 分。
+- 问题库 #13 / #33 / #56 / #68 口径加注「按 Lean 判定规则判 Lean 完成」。
+- **网站 v10**（`frontend/index_v10.html`、`build_v10.py`）：能力榜标「v2.5 · Lean 完成规则」。
+
+### 未纳入
+- Anthropic 黎曼猜想维持 T2.5：Nielsen 公开称其 Lean 证明为同义反复（有争议，不属「无失败报道」）。
+
 ## [2.4.1] — 2026-12-23
 
 ### Changed

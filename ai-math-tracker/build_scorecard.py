@@ -38,13 +38,13 @@ COMPANIES = [
     {
         "id": "openai", "name": "OpenAI", "region": "国外", "type": "闭源模型公司",
         "process": "C+",
-        "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 5 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上。12-23 数学家公开要求其派人讲解 BSD。",
+        "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 5 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上；Beal、Astra 十项按 Lean 完成规则计入 T2.6。12-23 数学家公开要求其派人讲解 BSD。",
         "process_note": "C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）；12-23 数学家要求 OpenAI 派人公开讲解 BSD（The Verge / IT之家）。",
     },
     {
         "id": "anthropic", "name": "Anthropic", "region": "国外", "type": "闭源模型公司",
         "process": "B-",
-        "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。领先 OpenAI 4.35 分——crypto-notes 4 项 H 级按 T2.6（Lean 完整证明，源码级核验：0 sorry / 仅 3 标准公理）各计 2.1 分；若 Lean 复检失败，回落 13.95 退居次席。",
+        "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。领先 OpenAI 5.4 分——Anthropic 24.6 / OpenAI 19.2；crypto-notes 4 项 H 级 + 无外力 NS 均按 T2.6（Lean 完成）计；若 Lean 复检失败，回落至 13.95 退居次席。",
         "process_note": "B-：结果深度强、Lean 体量最大、Sutherland 核验通过（12-16 重命名版另整理 62 条定理）；但代码混淆引发 424 人联署谴责（12-18）与 AGMAI 声明（12-15）；12-22 crypto-notes 222 篇笔记深夜静默上传 GitHub（MIT/CC0、不收 PR/Issue），无官方博客与同行评审，至少 6 项与独立研究路线重合；RH 无文字论文、上市次日发布时点争议未消。",
     },
     {
@@ -84,8 +84,8 @@ EVENTS = [
     {"company": "openai", "date": "2026-05", "cls": "H", "tier": "T3", "problem": "Erdős 单位距离猜想（1946，80 年）",
      "note": "9 位数学家联署核验评述；Gowers 称可投 Annals；Sawin 细化 δ=0.014",
      "source": "arex-research.com；airesearchcenter.org"},
-    {"company": "openai", "date": "2026-12-14", "cls": "H", "tier": "T2", "problem": "Beal 猜想",
-     "note": "Lean 翻译完成，未获独立验证；Sutherland 提醒 Lean 检查 ≠ 论文宣称",
+    {"company": "openai", "date": "2026-12-14", "cls": "H", "tier": "T2.6", "problem": "Beal 猜想",
+     "note": "Lean 翻译完成；按 Lean 完成规则（提及 Lean + 有 Lean 文件 + 无 Lean 运行失败报道）判 Lean 完成；Sutherland 提醒 Lean 检查 ≠ 论文宣称",
      "source": "原调研报告；news.qq.com/rain/a/20261221A07UQY00"},
     {"company": "openai", "date": "2026-12-12", "cls": "H", "tier": "T1", "problem": "abc 猜想",
      "note": "与 Vojta 同批；Sutherland 检查发现部分证明报错（称为不同推理路径，不改变定理含义）；未形式化部分自认「可能有问题」",
@@ -96,8 +96,8 @@ EVENTS = [
     {"company": "openai", "date": "2026-12-12", "cls": "H", "tier": "T1", "problem": "Schanuel 猜想",
      "note": "同批 8 篇算术张量几何/超越数手稿；未见独立核验",
      "source": "news.qq.com/rain/a/20261213A08J0I00"},
-    {"company": "openai", "date": "2026-08", "cls": "H", "tier": "T2", "problem": "Astra 十项（非 sofic 群、Ehrhart 体积猜想等）",
-     "note": "10 项长期未解问题附 Lean 4 形式化，算力约 $2000；其中 Connes 刚性被驳（见下）",
+    {"company": "openai", "date": "2026-08", "cls": "H", "tier": "T2.6", "problem": "Astra 十项（非 sofic 群、Ehrhart 体积猜想等）",
+     "note": "10 项长期未解问题附 Lean 4 形式化，算力约 $2000；按 Lean 完成规则判 Lean 完成；其中 Connes 刚性被驳（见下，单独扣分）",
      "source": "openai.com/index/ten-advances-in-mathematics/"},
     {"company": "openai", "date": "2026-08", "cls": "H", "tier": "T0", "problem": "Connes 刚性猜想（Astra 十项之一，被驳）",
      "note": "反例次日被 Nielsen 逐行核查 3.7 万行 Lean 后驳回：构造的群不满足 ICC 与性质(T)",
@@ -127,8 +127,8 @@ EVENTS = [
     {"company": "anthropic", "date": "2026-12-07", "cls": "H", "tier": "T3", "problem": "四维光滑庞加莱猜想（独立证伪，11 月中旬完成）",
      "note": "与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面",
      "source": "thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387"},
-    {"company": "anthropic", "date": "2026-11-20", "cls": "M", "tier": "T1", "problem": "三维纳维–斯托克斯无外力爆破（否定式）",
-     "note": "Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；号称号称补上 9 月 OpenAI 光滑外力漏洞；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建",
+    {"company": "anthropic", "date": "2026-11-20", "cls": "M", "tier": "T2.6", "problem": "三维纳维–斯托克斯无外力爆破（否定式）",
+     "note": "Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；按 Lean 完成规则判 Lean 完成；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建（无 Lean 运行失败报道）",
      "source": "量子位 2026-11-22；科学美国人 2026-11-20"},
     {"company": "anthropic", "date": "2026-11-23", "cls": "H", "tier": "T1", "problem": "瓦利安特猜想（VP ≠ VNP，1979）",
      "note": "Claude 署名论文；同日 OpenAI 亦公布；无独立核验",
@@ -206,7 +206,7 @@ RUBRIC = {
     "tiers": V,
     "tier_label": TIER_LABEL,
     "formula": "主榜得分 = Σ(问题权重W × 验证系数V) − 扣分（每起被撤回/驳回的 M/H 级宣称 −0.3W）；综合指数 = 主榜得分 ÷ 榜首得分 × 100。R 级不并入主榜，另列副榜。",
-    "caveat": "这是编辑部依据公开报道做的侧写，不是权威排名：样本小（2026 年 9–12 月集中爆发）、结果多数仍在验证途中、权重含主观判断。「宣称」≠「成立」；「Lean 通过」≠「人类理解」；「独立核验」≠「同行评审」。",
+    "caveat": "这是编辑部依据公开报道做的侧写，不是权威排名：样本小（2026 年 9–12 月集中爆发）、结果多数仍在验证途中、权重含主观判断。「宣称」≠「成立」；「Lean 通过」≠「人类理解」；「独立核验」≠「同行评审」。Lean 完成判定规则：提及 Lean + 有 Lean 文件 + 无公开报道 Lean 运行错误/失败 → 判「Lean 完成」（T2.6 = 0.70）；有公开争议的（如 Anthropic 黎曼）维持 T2.5。",
 }
 
 # ---------------------------------------------------------------------------
