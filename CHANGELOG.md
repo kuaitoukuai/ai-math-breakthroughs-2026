@@ -8,6 +8,11 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.3.1] — 2026-12-23
+
+### Added
+- 调研笔记 [`Anthropic_crypto-notes_222篇_调研_2026-12-23.md`](./Anthropic_crypto-notes_222篇_调研_2026-12-23.md)：事件核实、8 条点名成果原文要点、222 篇目录分区、来源网址、已知限制、交接启动包。
+
 ## [2.3.0] — 2026-12-23（二次更新）
 
 ### Added
