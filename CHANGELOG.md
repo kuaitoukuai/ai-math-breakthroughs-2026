@@ -8,6 +8,30 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.3.0] — 2026-12-23（二次更新）
+
+### Added
+- **Anthropic crypto-notes 入库**（12-22 发布，`anthropics/crypto-notes`，222 篇 Claude 署名研究笔记，MIT/CC0，不收 PR/Issue）：顶级问题库 67 → **76 条**（`data/top-claims-76.json` / `.csv`，`ai-math-tracker/update_1223_cryptonotes.py`）。新增 1 条批量行（#68）+ 8 条可点名数学成果：
+  - #69 柯尔莫哥洛夫猜想反例（P 需要 n(log n)^c 门，附 Lean）
+  - #70 四维球面识别不可判定（拓扑与光滑两版本）
+  - #71 加法基猜想（1992，2(p−1) 个基，3 页 + Lean）
+  - #72 非 sofic 双曲群（Gromov 问题显式反例）
+  - #73 Aaronson–Ambainis 猜想（2009，O(T^5)）
+  - #74 超立方体切割下界（1971，≥ c·n/log n）
+  - #75 List 1-2-3 猜想（三元实数列表）
+  - #76 量子熵不等式（Pippenger 2003，28 系统）
+  - 主口径 27 → **35**；被否定/撤回仍 10 件；国外/国内 66 / 10
+- **能力榜重算**（`data/scorecard-2026-12-23.json` / `.csv`，31 条计分事件）：Anthropic 新增 4 项 H 级 × T2（柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群，各 1.5 分），得分 13.95 → **19.95**，反超 OpenAI（18.0）登顶；指数 Anthropic 100 / OpenAI 90 / 腾讯 34 / 上海+北大 12。R 副榜 Anthropic 1 → **6**（ETH + AA、超立方体切割、List 1-2-3、量子熵、图同构）。Anthropic 评语加入敏感性说明：领先仅 1.95 分，4 项均按 T2 计，若复检失败回落 13.95 退居次席。
+- **未解问题库 L1-03（P vs NP）**最佳进展补注 crypto-notes #139。
+- **在线追踪台 v8**（`ai-math-tracker/frontend/index_v8.html`，`build_v8.py`）：副标题「顶级问题库 76 条 / 未解问题分级 62 条 / 消息来源 25 条 / 能力榜 · 数据截止 2026-12-23」；能力榜标记「v2.3 更新」。
+
+### Changed
+- `README.md` 主榜表、数据集表、版本号同步至 2.3.0。
+
+### 说明
+- crypto-notes 为「粗略笔记」，全部结果未经同行评审或独立复检；至少 6 项与独立研究路线重合（#140 与 PSI 11-06、#139 与 OpenAI 矩阵乘法工作、#142 与 MacManus–Vankov、#178 与 Hajiaghayi–JafariRaviz、#217 与 Wang–Zhang、#220 与 Berta–Fanizza–Fraser）。
+- 本批未加入 `news-sources`：AIHOT 近 7 天未收录该条（已用多组关键词检索），来源以 GitHub 仓库原文 + 36kr / aiweekly / Bitcoin Magazine 为准。
+
 ## [2.2.0] — 2026-12-23
 
 ### Added

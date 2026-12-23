@@ -21,6 +21,10 @@ anthropic,2026-12-03,H,T1,希尔伯特空间不变子空间问题（宣称证伪
 anthropic,2026-12-07,H,T3,四维光滑庞加莱猜想（独立证伪，11 月中旬完成）,2.4,0.0,与 OpenAI 同期独立得到；12-07 经 Manolescu 等公开 Lean 代码、纲要与文字证明；Sutherland 独立核验单个怪球面,thepaper.cn/newsDetail_forward_34699708；hub.baai.ac.cn/view/60387
 anthropic,2026-11-20,M,T1,三维纳维–斯托克斯无外力爆破（否定式）,1.25,0.0,Alpöge + Buckmaster，79 页 + Lean（普通与周期空间）；号称号称补上 9 月 OpenAI 光滑外力漏洞；陶哲轩：策略清楚、需规范文本；数值证书未公开、Lean 包未重建,量子位 2026-11-22；科学美国人 2026-11-20
 anthropic,2026-11-23,H,T1,瓦利安特猜想（VP ≠ VNP，1979）,0.75,0.0,Claude 署名论文；同日 OpenAI 亦公布；无独立核验,news.qq.com/rain/a/20261221A02B7E00
+anthropic,2026-12-22,H,T2,柯尔莫哥洛夫猜想反例（P 需要 n(log n)^c 规模电路；crypto-notes #139）,1.5,0.0,附 Lean 证明；任意深度、任意二元门、量子电路均成立；与 OpenAI 矩阵乘法指数工作独立；未独立复检,github.com/anthropics/crypto-notes/blob/main/notes/000139-p-needs-superlinear-circuits/README.md
+anthropic,2026-12-22,H,T2,四维球面识别不可判定（crypto-notes #142）,1.5,0.0,拓扑与光滑两版本均不可判定，Lean 证明全部定理；MacManus–Vankov 另路得拓扑版本同结论；未独立复检,github.com/anthropics/crypto-notes/blob/main/notes/000142-four-sphere-recognition-undecidable/README.md
+anthropic,2026-12-22,H,T2,加法基猜想（1992，Jaeger–Linial–Payan–Tarsi；crypto-notes #213）,1.5,0.0,3 页证明 + Lean：任意 2(p−1) 个基；素数幂 q 同样成立；p=3 由 Yu 近期解决,github.com/anthropics/crypto-notes/blob/main/notes/000213-additive-basis-conjecture-proof/README.md
+anthropic,2026-12-22,H,T2,非 sofic 双曲群（Gromov 问题；crypto-notes #193）,1.5,0.0,显式反例：既非剩余有限亦非 sofic；Lean 验证；沿用 OpenAI 2026 及 Sandhu–Thom、Douglas–Mghirbi 构造但类型不同、独立得到,github.com/anthropics/crypto-notes/blob/main/notes/000193-non-sofic-hyperbolic-group/README.md
 anthropic,2026-07,H,T1,六维球面存在复结构,0.75,0.0,Alpöge + Claude 宣称；S2 待核验,原调研报告
 tencent,2026-12-04,H,T2.5,Hammer 点源 X 射线问题（1961，65 年，反例）,1.95,0.0,Hy4 构造两个不同凸体给出否定答案；官方称 HyProver 推广到一般维数与阶弦函数；自建 HYM140 评测（专家复核）+ 全轨迹开源；未见第三方独立核验报道,hunyuan.tencent.com/h5/research；163.com/dy/article/LDACBTCK0556I485.html
 tencent,2026-12,H,T3,丘成桐圆周作用猜想,2.4,0.0,Hyra 2.0 页：协同数学家已核验并整理好证明,hunyuan.tencent.com/research/100127?langVersion=zh

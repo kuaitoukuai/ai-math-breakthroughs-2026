@@ -4,6 +4,8 @@
 # 内部素材 / 构建中间目录（不进仓库）
 .sheet-materials/
 .aihot-search/
+.aihot-search-*/
+.crypto-notes/
 .*.ref/
 
 # 本地测试产物（含真实数据表记录，不入库）
