@@ -8,6 +8,18 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.6.0] — 2026-12-23（晚间巡检）
+
+### Added
+- **顶级问题库 76 → 78 条**（`data/top-claims-78.json` / `.csv`、`ai-math-tracker/update_1223_evening.py`）：新增 2 条社区背景
+  - #77 加密社区首个第三方 Lean 初查：#000011 比特币笔记 76 个 Lean 模块全部通过、暂无主定理被证伪；支付通道「活性」未证，Zcash 笔记仍挂 8 条待解猜想
+  - #78 Vitalik 12-23 07:55 对 #000018 的工程质疑（常数 C > 2^2^2^2^42000、仅 XiO 弱混淆）+ Peikert「太疯狂了」/ Tessaro「wow」+ de Valence 溯源（仓库创建 7 秒后加入 `hdevalence-ant`）+ 市场回吐
+- **#49 BSD 口径补注**：Sutherland 40/40 checks exit 0（五项挑战，合并 19,775 模块 / 2,937,788 行；仅弱 BSD 秩等式、一般情形首项系数留白；署名 Andrew Sutherland (MIT), with Claude Code；0 篇期刊评审、克雷未认定）
+- **网站 v11**（`frontend/index_v11.html`、`build_v11.py`）：副标题与问题库计数更新为 78 条
+
+### 说明
+- 12-23 14:00 后无新增顶级数学宣称、独立核验或撤回；主榜分数不变（Anthropic 24.6 / OpenAI 19.2）。
+
 ## [2.5.0] — 2026-12-23
 
 ### Changed

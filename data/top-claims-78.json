@@ -778,8 +778,8 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": 0,
-  "口径与证据说明": "Sutherland 12-20 独立检查 8/8、40/40 通过（Claude Code + 隔离机器 + 多检查器）；命题保真与文字证明待社区审阅；克雷仍列未解；同批另宣称所有阿贝尔簇 Sha 有限（606 页）；Sutherland 终版：48 项检查全过（6 组命题），19,775 模块 / 约 294 万行 Lean（BSD 单独 14,694 模块 / 约 209 万行），仅三条标准公理；另提取 Tate 猜想特例与椭圆曲线 RH 形式化；同批另含 Tate–Shafarevich 有限性、函数域完整 BSD 公式",
-  "来源": "news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm；finance.sina.com.cn/stock/t/2026-12-20/doc-inkeumtr8183882.shtml",
+  "口径与证据说明": "Sutherland 12-20 独立检查 8/8、40/40 通过（Claude Code + 隔离机器 + 多检查器）；命题保真与文字证明待社区审阅；克雷仍列未解；同批另宣称所有阿贝尔簇 Sha 有限（606 页）；Sutherland 终版：48 项检查全过（6 组命题），19,775 模块 / 约 294 万行 Lean（BSD 单独 14,694 模块 / 约 209 万行），仅三条标准公理；另提取 Tate 猜想特例与椭圆曲线 RH 形式化；同批另含 Tate–Shafarevich 有限性、函数域完整 BSD 公式；12-23 口径澄清（虎嗅/爱中谭）：Sutherland 核验页为 40/40 checks exit 0（五项挑战），合并 19,775 模块 / 2,937,788 行、BSD 单项 14,694 模块 / 2,088,968 行，Lean v4.34.1、仅三条标准公理；覆盖「弱 BSD」秩等式（一般情形首项系数留白），署名 Andrew Sutherland (MIT), with Claude Code；截至 12-23 克雷未认定、0 篇进期刊评审、作者栏空缺",
+  "来源": "news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm；finance.sina.com.cn/stock/t/2026-12-20/doc-inkeumtr8183882.shtml；huxiu.com/article/4916121.html",
   "是否计入主口径": "是",
   "数据类型": "主口径"
  },
@@ -1214,5 +1214,37 @@
   "来源": "github.com/anthropics/crypto-notes/blob/main/notes/000220-quantum-entropy-new-inequality/README.md",
   "是否计入主口径": "是（放宽口径）",
   "数据类型": "主口径"
+ },
+ {
+  "序号": 77,
+  "月份": "2026-12",
+  "国内外": "国外",
+  "主体/机构": "加密社区（GitHub 独立审计项目）",
+  "公开未证明问题": "crypto-notes 首个第三方 Lean 初查：比特币笔记 76 个 Lean 模块全部通过",
+  "宣称数量(题)": 0,
+  "状态": "社区事件",
+  "否定撤回数(件)": 0,
+  "否定方": "",
+  "宣称到否定间隔(天)": "",
+  "口径与证据说明": "仓库上线数小时内社区建起独立审计项目；初步核查 #000011 比特币笔记 76 个 Lean 验证模块全部通过、暂无主定理被证伪；但支付通道「活性」尚未证明，Zcash 笔记仍挂 8 条待解猜想；属初步核查，非系统性同行评审",
+  "来源": "theblockbeats.info/news/64437",
+  "是否计入主口径": "否（社区事件）",
+  "数据类型": "社区背景"
+ },
+ {
+  "序号": 78,
+  "月份": "2026-12",
+  "国内外": "国外",
+  "主体/机构": "密码学界 / 加密社区（Vitalik Buterin、Chris Peikert、Stefano Tessaro）",
+  "公开未证明问题": "crypto-notes 专家反应与溯源：#000018 银河级常数质疑、Peikert/Tessaro 惊叹、de Valence 溯源",
+  "宣称数量(题)": 0,
+  "状态": "社区事件",
+  "否定撤回数(件)": 0,
+  "否定方": "",
+  "宣称到否定间隔(天)": "",
+  "口径与证据说明": "Vitalik 12-23 07:55 质疑 #000018 常数 C > 2^2^2^2^42000（galactic、不可实用），且仅构造 XiO 弱混淆、转 iO 需 bootstrapping（工程质疑，非数学证伪）；Chris Peikert 称「太疯狂了」、Stefano Tessaro 回 wow；GitHub 日志显示仓库创建 7 秒后首批加入 hdevalence-ant（Zcash Foundation 前首席密码研究员 Henry de Valence），主分支由 Nicholas Carlini 创建，作者归属未证实；ZEC 自 850 峰值跌 16.6%、BTC 7 小时跌 5%",
+  "来源": "120btc.com/star/760365065.html；m.10jqka.com.cn/20261223/c683184454.shtml；marketbrief.now/crypto/zcash-drops-166percent-after-850-peak-as-github-logs-link-former-zcash-r-25831d1a",
+  "是否计入主口径": "否（社区事件）",
+  "数据类型": "社区背景"
  }
 ]
