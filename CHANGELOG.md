@@ -8,6 +8,11 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.4.1] — 2026-12-23
+
+### Changed
+- 调研笔记 `Anthropic_crypto-notes_222篇_调研_2026-12-23.md` 增加 Lean 核验交叉引用。
+
 ## [2.4.0] — 2026-12-23
 
 ### Added

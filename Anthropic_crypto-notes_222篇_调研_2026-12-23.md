@@ -3,6 +3,9 @@
 > **日期**：2026-12-23　**版本**：v1.0　**作者**：大大的小数据 / WorkBuddy
 > **一句话**：Anthropic 于 2026-12-22 在 GitHub 静默发布 `anthropics/crypto-notes`——222 篇由 Claude 署名（"By Claude"）的研究笔记，主体是密码学，夹带一批理论计算机科学与数学的「宣称证明」，附 Lean 目录，但**未经同行评审、未经独立复检**，且至少 6 项与独立研究路线重合。
 
+
+> **Lean 核验补充**：见 `Anthropic_crypto-notes_Lean核验_2026-12-23.md`（9 篇 Lean 工程源码扫描 0 sorry / 0 自定义公理；新增 T2.6 档后 Anthropic 22.35 / OpenAI 18.0）。
+
 ---
 
 ## 第一层 · 摘要层
