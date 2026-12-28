@@ -2,7 +2,7 @@
 
 # AI Math Breakthroughs 2026: Company Claims vs Human Refutations
 
-> **当前版本 v2.6.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
+> **当前版本 v2.7.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
 
 按"研究级未解问题"口径，统计 2026 年国外与国内 AI 大模型**宣称证明/否证**的顶级数学难题数量，以及**被人类明确否定**的数量。
 
@@ -12,7 +12,7 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 
 **AI 数学进展追踪台**：https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h
 
-8 个标签页：总览看板 / 全部记录 / 录入新进展 / 722 专题 / 顶级问题库（78 条）/ 未解问题分级（62 条）/ 消息来源（25 条）/ **能力榜（AI 公司顶级数学能力计分卡）**。前端源码见 [`ai-math-tracker/frontend/index_v11.html`](./ai-math-tracker/frontend/index_v11.html)。
+8 个标签页：总览看板 / 全部记录 / 录入新进展 / 722 专题 / 顶级问题库（84 条）/ 未解问题分级（62 条）/ 消息来源（32 条）/ **能力榜（AI 公司顶级数学能力计分卡）**。前端源码见 [`ai-math-tracker/frontend/index_v12.html`](./ai-math-tracker/frontend/index_v12.html)。
 
 ## 口径 Scope
 
@@ -31,10 +31,10 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 | 可点名官方宣称 Named official claims | 约 59 项（OpenAI 28 / DeepMind 15 / Anthropic 7 / xAI 5 / 腾讯 4） |
 | 被明确否定 Refuted / withdrawn / downgraded | 约 10 起（铁证 8 + 争议 2），否定率 ~17% |
 | 千禧年七题 Millennium problems | 4 题有官方宣称，克雷研究所至 12-20 未认定任何一题解决 |
-| 顶级问题库 Top-level claims DB | 78 条事件（主口径 35 条，被否定/撤回 10 件），2024-01 ~ 2026-12 |
-| 能力榜 Scorecard（v2.5，Lean 完成规则） | 主榜：Anthropic 24.6（100）/ OpenAI 19.2（78）/ 腾讯混元 6.75（27）/ 上海 AI Lab+北大 2.4（10）；研究级副榜 DeepMind 第 1（58 题，Science 同行评审） |
+| 顶级问题库 Top-level claims DB | 84 条事件（主口径 36 条，被否定/撤回 10 件），2024-01 ~ 2026-12 |
+| 能力榜 Scorecard（v2.7，强 BSD 更新） | 主榜：Anthropic 24.6（100）/ OpenAI 22.7（92）/ 腾讯混元 6.75（27）/ 上海 AI Lab+北大 2.4（10）；研究级副榜 DeepMind 第 1（58 题，Science 同行评审） |
 | 未解问题分级 Unsolved problems | 62 条（L0 6 / L1 7 / L2 25 / L3 18 / L4 6） |
-| 消息来源 News sources | 25 条（数学/形式化 11 + 经济/金融 14），附页面与原文链接 |
+| 消息来源 News sources | 32 条（数学/形式化 18 + 经济/金融 14），附页面与原文链接 |
 
 详细内容见 [`AI大模型2026数学突破调研_2026-12-20.md`](./AI大模型2026数学突破调研_2026-12-20.md)。
 
@@ -44,11 +44,11 @@ Full report: [AI大模型2026数学突破调研_2026-12-20.md](./AI大模型2026
 
 | 文件 | 内容 | 条数 |
 |---|---|---:|
-| [`data/top-claims-78.json`](./data/top-claims-78.json) / [`.csv`](./data/top-claims-78.csv) | 顶级数学问题宣称事件库（12-23 晚间增补 2 条社区背景：独立审计初查 76 模块、Vitalik 工程质疑与 de Valence 溯源；#49 BSD 口径补注） | 78 |
+| [`data/top-claims-84.json`](./data/top-claims-84.json) / [`.csv`](./data/top-claims-84.csv) | 顶级数学问题宣称事件库（12-28 周度增补 6 条：OpenAI 强 BSD、黄金图书馆、数学拒答限制、DeepMind 密码防护、刘建亚条件性哥德巴赫、张量框架质疑；#62 联署升至 547 人） | 84 |
 | [`data/scorecard-2026-12-23.json`](./data/scorecard-2026-12-23.json) / [`.csv`](./data/scorecard-2026-12-23.csv) | AI 公司顶级数学能力计分卡（主榜 4 家 + 31 条计分事件 + 研究级副榜 10 行 + 计分规则；新增 T2.6 Lean 完整证明档） | 31 事件 |
 | [`data/lean-audit-crypto-notes.json`](./data/lean-audit-crypto-notes.json) | Anthropic crypto-notes Lean 核验（9 篇：文件/行数/0 sorry/公理声明/假设；共享库扫描） | 9 篇 |
 | [`data/unsolved-problems-62.json`](./data/unsolved-problems-62.json) / [`.csv`](./data/unsolved-problems-62.csv) | 未解数学问题五级难度库（L0–L4） | 62 |
-| [`data/news-sources-25.json`](./data/news-sources-25.json) / [`.csv`](./data/news-sources-25.csv) | 消息来源（AIHOT 检索的数学/经济新闻，含页面与原文链接；12-23 增补 5 条） | 25 |
+| [`data/news-sources-32.json`](./data/news-sources-32.json) / [`.csv`](./data/news-sources-32.csv) | 消息来源（AIHOT 检索的数学/经济新闻，含页面与原文链接；12-28 增补 7 条） | 32 |
 | [`data/source-codes.json`](./data/source-codes.json) | 未解问题库的来源代码表 | 22 |
 
 ## 能力榜 Scorecard（v2.1 新增，v2.4 Lean 核验）
@@ -58,7 +58,7 @@ Full report: [AI大模型2026数学突破调研_2026-12-20.md](./AI大模型2026
 | 排名 | 公司 / 机构 | 主榜得分 | 指数 | 千禧年级 | 世纪级 | 被否定 | 平均验证 | 流程 |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | #1 | Anthropic | 24.6 | 100 | 2 | 10 | 0 | 0.61 | B- |
-| #2 | OpenAI | 19.2 | 78 | 5 | 10 | 3 | 0.41 | C+ |
+| #2 | OpenAI | 22.7 | 92 | 6 | 10 | 3 | 0.42 | C+ |
 | #3 | 腾讯混元 | 6.75 | 27 | 0 | 3 | 0 | 0.75 | B |
 | #4 | 上海 AI Lab + 北大 | 2.4 | 10 | 0 | 1 | 0 | 0.80 | B+ |
 
@@ -76,7 +76,7 @@ Excel 工作簿：[`output/AI顶级数学宣称事件数据库_2026-12-21.xlsx`]
 
 ## 消息来源 Sources
 
-新闻来自 **AIHOT**（数字生命卡兹克开源的 AI 资讯引擎，https://github.com/KKKKhazix/AIHOT ），MCP 端点 `https://aihot.news/api/mcp`，2026-12-21 与 12-23 两轮检索；原始清单见 [`AIHOT数学经济新闻搜索清单_2026-12-21.md`](./AIHOT数学经济新闻搜索清单_2026-12-21.md)。每条新闻在网站「消息来源」页与 `data/news-sources-25.*` 中均保留 AIHOT 页面与原文两个链接。
+新闻来自 **AIHOT**（数字生命卡兹克开源的 AI 资讯引擎，https://github.com/KKKKhazix/AIHOT ），MCP 端点 `https://aihot.news/api/mcp`，2026-12-21、12-23 与 12-28 三轮检索；原始清单见 [`AIHOT数学经济新闻搜索清单_2026-12-21.md`](./AIHOT数学经济新闻搜索清单_2026-12-21.md)。每条新闻在网站「消息来源」页与 `data/news-sources-32.*` 中均保留 AIHOT 页面与原文两个链接。
 
 ## 特别专题 Special Report
 
@@ -86,9 +86,9 @@ A standalone showcase page for the largest single AI math claim event: OpenAI's 
 
 ## 版本管理 Versioning
 
-- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.6.0`
+- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.7.0`
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）→ `v2.4.1`（文档）→ `v2.5.0`（Lean 完成规则：Beal / Astra / NS 升 T2.6，Anthropic 24.6 / OpenAI 19.2 / 网站 v10）→ `v2.6.0`（12-23 晚间巡检：问题库 78 条 / 网站 v11）
+- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）→ `v2.4.1`（文档）→ `v2.5.0`（Lean 完成规则：Beal / Astra / NS 升 T2.6，Anthropic 24.6 / OpenAI 19.2 / 网站 v10）→ `v2.6.0`（12-23 晚间巡检：问题库 78 条 / 网站 v11）→ `v2.7.0`（12-28 周度更新：强 BSD / 黄金图书馆 / 问题库 84 条 / 消息 32 条 / 网站 v12）
 - 每个 tag 对应一个 GitHub Release；查看全部：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026/releases
 
 ## 数据说明 Disclaimer

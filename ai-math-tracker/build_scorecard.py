@@ -38,13 +38,13 @@ COMPANIES = [
     {
         "id": "openai", "name": "OpenAI", "region": "国外", "type": "闭源模型公司",
         "process": "C+",
-        "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 5 题被触及，3 起撤回/被驳；靠 Lean 形式化与独立机检，把部分结果留在了桌上；Beal、Astra 十项按 Lean 完成规则计入 T2.6。12-23 数学家公开要求其派人讲解 BSD。",
+        "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 6 题被触及，3 起撤回/被驳；12-25 再推强 BSD（Family 387）把差距收窄至 1.9 分；靠 Lean 形式化与独立机检，把部分结果留在了桌上；Beal、Astra 十项、强 BSD 按 Lean 完成规则计入 T2.6。",
         "process_note": "C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）；12-23 数学家要求 OpenAI 派人公开讲解 BSD（The Verge / IT之家）。",
     },
     {
         "id": "anthropic", "name": "Anthropic", "region": "国外", "type": "闭源模型公司",
         "process": "B-",
-        "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。领先 OpenAI 5.4 分——Anthropic 24.6 / OpenAI 19.2；crypto-notes 4 项 H 级 + 无外力 NS 均按 T2.6（Lean 完成）计；若 Lean 复检失败，回落至 13.95 退居次席。",
+        "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。领先 OpenAI 1.9 分——Anthropic 24.6 / OpenAI 22.7（12-25 强 BSD 按 T2.6 计 3.5 分）；crypto-notes 4 项 H 级 + 无外力 NS 均按 T2.6（Lean 完成）计；若 Lean 复检失败，回落至 13.95 退居次席。",
         "process_note": "B-：结果深度强、Lean 体量最大、Sutherland 核验通过（12-16 重命名版另整理 62 条定理）；但代码混淆引发 424 人联署谴责（12-18）与 AGMAI 声明（12-15）；12-22 crypto-notes 222 篇笔记深夜静默上传 GitHub（MIT/CC0、不收 PR/Issue），无官方博客与同行评审，至少 6 项与独立研究路线重合；RH 无文字论文、上市次日发布时点争议未消。",
     },
     {
@@ -78,6 +78,9 @@ EVENTS = [
     {"company": "openai", "date": "2026-12-19", "cls": "M", "tier": "T3", "problem": "BSD 猜想（千禧年，秩猜想）",
      "note": "896 页（同批 4 篇共 2569 页、23600 个 Lean 文件）；Sutherland 12-20 独立检查 8/8、40/40 通过；克雷仍列未解，同行评审待完成",
      "source": "news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm"},
+    {"company": "openai", "date": "2026-12-25", "cls": "M", "tier": "T2.6", "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
+     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；自媒体称 Rubinstein 0 报错 / Sutherland 70/88 待独立核实",
+     "source": "github.com/openai/math/commit/5fb5af0；agipulse.org/e/1292；ithome.com/1/048/260.htm"},
     {"company": "openai", "date": "2026-12-04", "cls": "H", "tier": "T3", "problem": "四维光滑庞加莱猜想（证伪，构造怪四维球面）",
      "note": "6 篇手稿、两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；Sutherland 独立核验单个怪球面；「无穷家族」未全面独立核验",
      "source": "thepaper.cn/newsDetail_forward_34699708；thepaper.cn/newsDetail_forward_34681670"},

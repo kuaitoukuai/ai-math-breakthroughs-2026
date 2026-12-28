@@ -248,5 +248,75 @@
   "source": "IT之家·人工智能",
   "page": "https://aihot.news/items/vrvhrv8f2rsxlgu66b5iz8ubx",
   "orig": "https://www.ithome.com/1/046/013.htm"
+ },
+ {
+  "cat": "数学",
+  "date": "12-27",
+  "subject": "OpenAI",
+  "summary": "OpenAI 于 12 月 25 日在官方 GitHub 数学仓库上传多篇预印本，宣称证明了强 BSD 猜想以及数域上阿贝尔簇版本的 BSD 猜想，附 Lean 形式化证明文件。",
+  "title": "OpenAI 在 GitHub 推送预印本宣称证明强 BSD 猜想，距弱形式证明仅 6 天",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/lmcb6x48m8lrai4qgt41srvh8",
+  "orig": "https://www.ithome.com/1/048/260.htm"
+ },
+ {
+  "cat": "数学",
+  "date": "12-27",
+  "subject": "Greg Brockman / OpenAI",
+  "summary": "Greg Brockman 转引 @danintheory 的消息，称 math 仓库于 2026 年 12 月 25 日更新，内容包括完整 BSD 猜想的证明及相关理论发展。",
+  "title": "Greg Brockman 转引 OpenAI math 仓库更新：给出完整 BSD 猜想的证明",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/f8vjtnt0nj67d65oi8j1wfk7q",
+  "orig": "https://x.com/gdb/status/2137109245749575957"
+ },
+ {
+  "cat": "数学",
+  "date": "12-26",
+  "subject": "Terence Tao",
+  "summary": "陶哲轩在 The Daily Show 表示，AI 可能破解至少部分密码学难题，因其本质上是复杂数学谜题、与黎曼猜想属相似类型；目前尚未发生重大安全事件，但应警惕。",
+  "title": "陶哲轩：AI 或能破解部分加密",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/hsccstc59aexne8e3hmfe9ri3",
+  "orig": "https://x.com/rohanpaul_ai/status/2136604476689846710"
+ },
+ {
+  "cat": "数学",
+  "date": "12-26",
+  "subject": "Scott Aaronson / OpenAI",
+  "summary": "Aaronson 称 OpenAI 因前一次发布遭负面反应后搁置了大量重大开放问题解决方案；现已任命专家委员会（含 Gowers、Witten）决定发布哪些成果。",
+  "title": "Scott Aaronson 谈 OpenAI 的发布策略",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/u7lt3475pc78q9r6zuz2lxkb5",
+  "orig": "https://x.com/rohanpaul_ai/status/2136594176993280445"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "Anthropic",
+  "summary": "Anthropic 对密码学、数论、复杂性理论、量子算法等方向实施保守限制；多位数学家反映 Opus 5.6 拒答大量与密码学无关数学问题，MathArena 初步测试一半问题被直接拒答。",
+  "title": "Anthropic 为 Claude Opus 5.6 和 Sonnet 5.6 加装密码学安全限制，数学家称模型几乎无法用于研究",
+  "source": "The Verge：AI",
+  "page": "https://aihot.news/items/u2lefll2dgh84ailrkp38js84",
+  "orig": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "Anthropic × David Jordan",
+  "summary": "将量子拓扑领域形式化为 Lean 黄金库，含 421 个 pinnacles、24,957 个定义和约 7,700 万行 Lean 代码，覆盖配边假设与几何 Langlands 等结果。",
+  "title": "Anthropic 与数学家合作构建量子拓扑 Lean 黄金库",
+  "source": "Anthropic：Research",
+  "page": "https://aihot.news/items/vl2cow4g7184x0m6alrnjd0o5",
+  "orig": "https://www.anthropic.com/research/tools-for-a-golden-library"
+ },
+ {
+  "cat": "数学",
+  "date": "12-22",
+  "subject": "Demis Hassabis",
+  "summary": "Hassabis 认为当前 AI 缺跨领域一致性与真正发明能力；指出「提出黎曼猜想比解决它难得多」，而这正是当前系统缺失的部分。",
+  "title": "Hassabis：AI 距 AGI 还差两件事",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/sspnt887t51pleh4898p6aluc",
+  "orig": "https://x.com/rohanpaul_ai/status/2135244126283313622"
  }
 ]

@@ -8,6 +8,23 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.7.0] — 2026-12-28（周度新闻更新）
+
+### Added
+- **顶级问题库 78 → 84 条**（`data/top-claims-84.json` / `.csv`、`ai-math-tracker/update_1228.py`）：
+  - #79 **OpenAI 强 BSD 猜想（Family 387，8 篇 / 2478 页，12-25 commit / 12-27 公布）**：补上首项系数并推广到任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6；主论文仍注明仅 s=1 附近局部定义、全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；自媒体称 Rubinstein 0 报错 / Sutherland 70/88 待独立核实
+  - #80 **Anthropic × David Jordan「黄金图书馆」量子拓扑 Lean 库**（12-23 官方博客）：421 pinnacles / 24,957 定义 / 约 7700 万行；抽查 6 个外部 AI 库 13,605 条目约 1% critical/major 错误（0.2%–1.6%）；11 库对抗性审计标记 3,916 疑似（未经人工确认）——「Lean 完成 ≠ 高置信」的关键边界证据
+  - #81 Anthropic Claude Opus 5.6 / Sonnet 5.6 的数学与密码学保守限制（MathArena 初步测试半数被拒答）
+  - #82 Google DeepMind Gemini 密码分析防护 + 陶哲轩论 AI 破解加密 + Aaronson 披露 OpenAI 专家委员会（Gowers、Witten）
+  - #83 人类对照：刘建亚、李嘉旻《哥德巴赫猜想的假设性证明》（12-10 Hexagon，GRH + 谱假设下）
+  - #84 数学界对「张量欧几里得几何」通用框架与 Lean 一致性的质疑（尚无利用漏洞证据）
+- **消息来源 25 → 32 条**（`data/news-sources-32.json` / `.csv`，数学 18 + 经济 14）：AIHOT 近 7 天新增 7 条
+- **能力榜重算**：OpenAI 加 M/T2.6 强 BSD（+3.5）→ **22.7（92）**；Anthropic 24.6（100）仍第一，领先收窄至 1.9 分；32 条计分事件
+- **网站 v12**（`frontend/index_v12.html`、`build_v12.py`）：副标题「84 / 62 / 32 / 能力榜 · 数据截止 2026-12-28」
+
+### Changed
+- #49 BSD 口径补强 BSD 与克雷 12-23 说明；#62 联署 424 → 547 人（Leanslop 公开信，补 Hadamard 矩阵约 400 万美元算力等细节）。
+
 ## [2.6.0] — 2026-12-23（晚间巡检）
 
 ### Added
