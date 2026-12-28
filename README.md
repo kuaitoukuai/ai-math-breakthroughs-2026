@@ -2,7 +2,7 @@
 
 # AI Math Breakthroughs 2026: Company Claims vs Human Refutations
 
-> **当前版本 v2.7.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
+> **当前版本 v2.8.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
 
 按"研究级未解问题"口径，统计 2026 年国外与国内 AI 大模型**宣称证明/否证**的顶级数学难题数量，以及**被人类明确否定**的数量。
 
@@ -16,9 +16,9 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 
 ## 口径 Scope
 
-**计入 Included**：千禧年七题、有专名的著名猜想、Erdős / OEIS 开放问题、Smale / Hilbert 清单。
+**计入 Included**：千禧年七题、希尔伯特级世纪悬案、数学界公认的中心开放猜想、有专名且长期悬置的著名开放问题（含高悬赏 Erdős 题）。
 
-**剔除 Excluded**：IMO / AIME / CMO 等竞赛题（有标准答案）、已证定理的形式化（命题已知为真）。
+**剔除 Excluded**：IMO / AIME / CMO 等竞赛题（有标准答案）、FrontierMath 类基准题、已证定理的形式化（命题已知为真）、常规 Erdős 清扫、OEIS 猜想、拉姆齐数下界改进。完整口径与 Lean 完成判定规则见 [`项目交接与后续AI协作手册_2026-12-28.md`](./项目交接与后续AI协作手册_2026-12-28.md)。
 
 **统计单元 Unit**：公司官方博客 / GitHub / 公告页；员工个人发布单独标注。
 
@@ -84,11 +84,15 @@ Excel 工作簿：[`output/AI顶级数学宣称事件数据库_2026-12-21.xlsx`]
 
 A standalone showcase page for the largest single AI math claim event: OpenAI's 722 manuscripts / 372 problem families (2026-10-06), with timeline, named-problem list, evidence ladder and sources.
 
+## 项目交接 Handoff
+
+- [`项目交接与后续AI协作手册_2026-12-28.md`](./项目交接与后续AI协作手册_2026-12-28.md) — 人机双层结构：本地路径、三层架构、完整口径、计分公式、Lean 完成规则、更新 SOP、关键 ID 存放位置、13 条踩坑纠错、实测输出、来源网址、可直接粘贴给其他 AI 的交接启动包与 10 条禁止事项。
+
 ## 版本管理 Versioning
 
-- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.7.0`
+- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.8.0`
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）→ `v2.4.1`（文档）→ `v2.5.0`（Lean 完成规则：Beal / Astra / NS 升 T2.6，Anthropic 24.6 / OpenAI 19.2 / 网站 v10）→ `v2.6.0`（12-23 晚间巡检：问题库 78 条 / 网站 v11）→ `v2.7.0`（12-28 周度更新：强 BSD / 黄金图书馆 / 问题库 84 条 / 消息 32 条 / 网站 v12）
+- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）→ `v2.4.1`（文档）→ `v2.5.0`（Lean 完成规则：Beal / Astra / NS 升 T2.6，Anthropic 24.6 / OpenAI 19.2 / 网站 v10）→ `v2.6.0`（12-23 晚间巡检：问题库 78 条 / 网站 v11）→ `v2.7.0`（12-28 周度更新：强 BSD / 黄金图书馆 / 问题库 84 条 / 消息 32 条 / 网站 v12）→ `v2.7.1`（Lean 核验报告补黄金图书馆边界证据）→ `v2.8.0`（项目交接与后续 AI 协作手册）
 - 每个 tag 对应一个 GitHub Release；查看全部：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026/releases
 
 ## 数据说明 Disclaimer
