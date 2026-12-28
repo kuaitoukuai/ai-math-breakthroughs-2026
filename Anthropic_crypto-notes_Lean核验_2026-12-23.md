@@ -134,3 +134,13 @@ shared  files=1561 lines=194929 sorry=0 admit=1(子串) axiom=0
 > 复现：`python ai-math-tracker/lean_audit_1223.py` → `python ai-math-tracker/build_scorecard.py` → `python ai-math-tracker/build_v9.py` → `v9_test.py` → 托管 prepare/finalize（`db:math_claims` 替换为真实 ID）→ publish。
 > 若要真编译：装 `leanprover/lean4:v4.34.1`（elan），在 `notes/000139-p-needs-superlinear-circuits/lean` 下 `lake build`，再跑 `python3 ../../../tools/lean/check.py audit basis lock replay`（README 给的命令）。
 > 禁止：不要把「源码扫描 0 sorry」写成「已编译通过」；不要把 #178 说成无条件；不要在没有独立编译前给 T3 以上。
+
+## 补充（2026-12-28）：「Lean 完成」的边界证据 —— 黄金图书馆 1% 错误率
+
+Anthropic 12-23 官方博客《Tools for a Golden Library》（David Jordan 客座，https://www.anthropic.com/research/tools-for-a-golden-library ）给出一组关键的反向数据：
+- 量子拓扑黄金库：421 pinnacles（385 里程碑定理 + 36 猜想陈述）、1,819 支撑定理、58 猜想、24,957 定义、356,248 Lean 文件、约 7,700 万行 Lean。
+- 12-10 抽查六个外部 AI 生成库（OpenAI 10-06、AxiomMath Stacks Project、DeepMind formal-papers、Math, Inc. sphere packing、Tau Ceti、Prove2Me）共 13,605 个定理与定义，**约 1% 存在 critical 或 major 错误**（各库平均 0.2%–1.6%）。
+- 对抗性审计覆盖 11 个库（含 FLT、RH、Hironaka 的 Lean 证明），共标记 **3,916 个疑似 critical/major 错误**（2,037 critical + 1,879 major），**尚未经人工确认**。
+- 官方定义：critical = 使认证完全无意义；major = 定理与其形式化可证不同。主要风险在**定义**而非证明步骤：模型可能「悄悄强化假设或弱化结论」，极端情形是 **vacuity（空洞性）**——假设矛盾导致定理技术为真却无用。
+
+**对判定规则的影响**：「提及 Lean + 有 Lean 文件 + 无公开失败报道 → Lean 完成」只保证**形式推导与题述未发现报错**，不等于「命题保真」或「高置信到可当定理」。黄金图书馆的 1% 抽样错误率与 3,916 个疑似标记，应作为该规则已知局限一并保留。
