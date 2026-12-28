@@ -8,6 +8,18 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.8.1] — 2026-12-28（强 BSD 一手独立核验补证）
+
+### Changed
+- **#79 / #49 强 BSD 核验口径由自媒体转述升级为一手证据**（`ai-math-tracker/update_1228_pm.py` → `data/top-claims-84.json` / `.csv`）：补入 Michael Rubinstein（滑铁卢大学）独立核验页与实时状态页——检查 commit `0364b3e0`（PR #11，12-27 07:10:01 UTC 合并），Lean v4.34.1 + Mathlib `d13f23b7`；11 项 Comparator 挑战依赖 18,108 模块 / 3,580,522 行 / 138 MB；静态扫描 0 `axiom` / 0 `native_decide` / 0 `implemented_by` / 0 `unsafe` / 0 `admit` tactic，`sorry` 仅 11 个挑战文件各 1 处；**18,108/18,108 模块编译 0 错误**，11 条定理 `#print axioms` 仅三条标准公理（0 非标准公理、0 `sorryAx`）；`nanoda` / `conron` / `conleche` 接受 11 GB proof export；截至 12-28 02:28 UTC 后检 80.2%（`leanchecker` replay 18,083/18,108、Comparator 2/11、内核 3/6、0 内核拒绝，预计 12–24+ 小时完成）。AI 辅助命题保真初审未发现空洞命题/退化见证/归一化错误，但指出 #9 MonodromyIndependence 窄于 `387.md` 简述、#11 KatoMainConjecture 需专家人工复核；定义是否匹配预期数学对象仍是独立人类任务。自媒体「Sutherland 70/88」仍无一手页面佐证，不采纳为事实。
+- **#61 补入 Sutherland 一手核验细节**：`math.mit.edu/~drew/alpoge-anon-claude/further/`——源码 README 另列 62 条未宣布定理，除 2 条条件版外 60 条重写为 Mathlib 独立命题、各跑 8 项独立验证共 **480 项机器检查全过**；还原 28 万余条编码标识符、命名 2,193 个核心声明；41 条主命题中仅 2 条与 DeepMind Formal Conjectures 对上号；`nanoda` 4 线程栈溢出改单线程通过。
+- **计分卡证据同步**（`ai-math-tracker/build_scorecard.py` → `data/scorecard-2026-12-23.json` / `.csv`）：#79 强 BSD 事件说明更新为一手核验口径。按大罗 Lean 完成规则**维持 T2.6（0.70），不擅自升 T3**；是否据此升档留待大罗确认。
+- **网站 v13**（`ai-math-tracker/build_v13.py` → `frontend/index_v13.html`）：副标题「…数据截止 2026-12-28（Rubinstein 独立核验）」，能力榜标「v2.8.1 · 强 BSD 独立核验」；托管站 finalize 21 → publish 22。本地实测 8 标签、84 条 / 32 条消息、榜单 24.6 vs 22.7、零脚本错误。
+- 交接手册同步补入一手核验状态与「待大罗确认是否升 T3」待拍板项；README 修正「31 条计分事件」→「32 条」与数据截止日期 12-23 → 12-28。
+
+### 说明
+- 无数据行数与分数变更（问题库 84 / 未解 62 / 消息 32；主榜 Anthropic 24.6（100）/ OpenAI 22.7（92）/ 腾讯混元 6.75（27）/ 上海 AI Lab + 北大 2.4（10））。
+
 ## [2.8.0] — 2026-12-28
 
 ### Added

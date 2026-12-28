@@ -778,7 +778,7 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": 0,
-  "口径与证据说明": "Sutherland 12-20 独立检查 8/8、40/40 通过（Claude Code + 隔离机器 + 多检查器）；命题保真与文字证明待社区审阅；克雷仍列未解；同批另宣称所有阿贝尔簇 Sha 有限（606 页）；Sutherland 终版：48 项检查全过（6 组命题），19,775 模块 / 约 294 万行 Lean（BSD 单独 14,694 模块 / 约 209 万行），仅三条标准公理；另提取 Tate 猜想特例与椭圆曲线 RH 形式化；同批另含 Tate–Shafarevich 有限性、函数域完整 BSD 公式；12-23 口径澄清（虎嗅/爱中谭）：Sutherland 核验页为 40/40 checks exit 0（五项挑战），合并 19,775 模块 / 2,937,788 行、BSD 单项 14,694 模块 / 2,088,968 行，Lean v4.34.1、仅三条标准公理；覆盖「弱 BSD」秩等式（一般情形首项系数留白），署名 Andrew Sutherland (MIT), with Claude Code；截至 12-23 克雷未认定、0 篇进期刊评审、作者栏空缺；12-25/27 OpenAI 再推 Family 387（8 篇 / 2478 页）声称数域上阿贝尔簇完整 BSD（含首项系数）；新增 StrongBSD.lean 等挑战文件，按 Lean 规则判 Lean 完成；主论文注明仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；Rubinstein「0 报错」/ Sutherland「70/88」仅自媒体表述待独立核实；克雷 12-23 说明称 12-19 解答有重要意义但走向严格人类理解仍艰难，获奖需合格出版后满两年",
+  "口径与证据说明": "Sutherland 12-20 独立检查 8/8、40/40 通过（Claude Code + 隔离机器 + 多检查器）；命题保真与文字证明待社区审阅；克雷仍列未解；同批另宣称所有阿贝尔簇 Sha 有限（606 页）；Sutherland 终版：48 项检查全过（6 组命题），19,775 模块 / 约 294 万行 Lean（BSD 单独 14,694 模块 / 约 209 万行），仅三条标准公理；另提取 Tate 猜想特例与椭圆曲线 RH 形式化；同批另含 Tate–Shafarevich 有限性、函数域完整 BSD 公式；12-23 口径澄清（虎嗅/爱中谭）：Sutherland 核验页为 40/40 checks exit 0（五项挑战），合并 19,775 模块 / 2,937,788 行、BSD 单项 14,694 模块 / 2,088,968 行，Lean v4.34.1、仅三条标准公理；覆盖「弱 BSD」秩等式（一般情形首项系数留白），署名 Andrew Sutherland (MIT), with Claude Code；截至 12-23 克雷未认定、0 篇进期刊评审、作者栏空缺；12-25/27 OpenAI 再推 Family 387（8 篇 / 2478 页）声称数域上阿贝尔簇完整 BSD（含首项系数）；新增 StrongBSD.lean 等挑战文件，按 Lean 规则判 Lean 完成；主论文注明仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；Rubinstein 12-28 一手独立核验（18,108 模块 0 报错编译、仅三条标准公理）详见 #79；自媒体「Sutherland 70/88」仍无一手佐证，不采纳；克雷 12-23 说明称 12-19 解答有重要意义但走向严格人类理解仍艰难，获奖需合格出版后满两年",
   "来源": "news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm；finance.sina.com.cn/stock/t/2026-12-20/doc-inkeumtr8183882.shtml；huxiu.com/article/4916121.html；github.com/openai/math/blob/main/history.md；agipulse.org/e/1292",
   "是否计入主口径": "是",
   "数据类型": "主口径"
@@ -970,8 +970,8 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": 0,
-  "口径与证据说明": "代码曾被系统性替换为无意义名称（如 w072955.w765667），重命名整理后公开",
-  "来源": "thepaper.cn/newsDetail_forward_34751209",
+  "口径与证据说明": "代码曾被系统性替换为无意义名称（如 w072955.w765667），重命名整理后公开；12-16 Sutherland 一手核验页（with Claude Code）：除 41 条公布命题外，源码 README 另列 62 条未宣布定理，其中 2 条 Artin L 函数条件版未单独核验，其余 60 条按 Mathlib 独立命题重写后各跑 8 项独立验证、480 项机器检查全过，仅用三条标准公理；用 Claude Code 还原 28 万余条编码标识符、命名 2193 个核心声明；41 条主命题仅 2 条（有理数 abc 不等式、扩展黎曼猜想）与外部 Formal Conjectures 题库对上号；独立核 nanoda 4 线程在 3 条定理栈溢出、改单线程后通过；含广中平祐奇点消解（已知定理，10/56 证明文件用作工具）与费马大定理推广情形；Sutherland 明确「命题是否就是数学家心里那个猜想是另一个问题」；12-27 新智元/智源社区据此讨论「AI 证明产能超过人类阅读速度」",
+  "来源": "thepaper.cn/newsDetail_forward_34751209；math.mit.edu/~drew/alpoge-anon-claude/further/；math.mit.edu/~drew/alpoge-anon-claude/；hub.baai.ac.cn/view/61145",
   "是否计入主口径": "否（社区事件）",
   "数据类型": "社区背景"
  },
@@ -1258,8 +1258,8 @@
   "否定撤回数(件)": 0,
   "否定方": "",
   "宣称到否定间隔(天)": "",
-  "口径与证据说明": "距 12-19 弱 BSD 仅 6 天；补上首项非零系数公式并推广到任意数域阿贝尔簇；新增 StrongBSD.lean / NumberFieldBSD.lean / FCStrongBSD.lean 等 Lean 挑战文件，仓库累计 382 族 / 764 篇，约 42% 主结果形式化；按 Lean 完成规则（提及 Lean + 有 Lean 文件 + 无公开报道 Lean 运行失败）判 Lean 完成；主论文注明仅 s=1 附近局部定义、全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；自媒体称 Rubinstein 0 报错编译、Sutherland 70/88 检查通过，暂无主流权威媒体独立核实",
-  "来源": "github.com/openai/math/blob/main/history.md；github.com/openai/math/commit/5fb5af0；agipulse.org/e/1292；ithome.com/1/048/260.htm；aihot.news/items/lmcb6x48m8lrai4qgt41srvh8",
+  "口径与证据说明": "距 12-19 弱 BSD 仅 6 天；补上首项非零系数公式并推广到任意数域阿贝尔簇；新增 StrongBSD.lean / NumberFieldBSD.lean / FCStrongBSD.lean 等 Lean 挑战文件，仓库累计 382 族 / 764 篇，约 42% 主结果形式化；按 Lean 完成规则（提及 Lean + 有 Lean 文件 + 无公开报道 Lean 运行失败）判 Lean 完成；主论文注明仅 s=1 附近局部定义、全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；12-28 已由 Michael Rubinstein（UWaterloo）一手核验页证实独立编译：检查 commit 0364b3e0（PR #11，12-27 07:10:01 UTC 合并），Lean v4.34.1 + Mathlib d13f23b7；11 个 Comparator 挑战依赖 18,108 模块 / 3,580,522 行 / 138 MB（仅 Mathlib + Lean）；静态扫描 0 axiom / 0 native_decide / 0 implemented_by / 0 unsafe / 0 admit tactic，sorry 仅 11 个挑战文件各 1 处；18,108/18,108 模块编译 0 错误；11 条定理 #print axioms 仅三条标准公理（0 非标准公理、0 sorryAx）；独立核 nanoda / conron / conleche 接受 11 GB proof export；截至 12-28 02:28 UTC 后检进度 80.2%（leanchecker replay 18,083/18,108、Comparator 2/11、内核检查 3/6、0 内核拒绝，预计 12–24+ 小时完成全部重活）；Gemini + 2 个 Claude 会话辅助命题保真初审未发现空洞命题/退化见证/归一化错误，但 #9 MonodromyIndependence 窄于 387.md 简述、#11 KatoMainConjecture 需专家人工复核；Rubinstein 明确「定义是否匹配预期数学对象仍是独立的人类任务」。自媒体流传的「Sutherland 70/88」仍无一手页面佐证，不采纳为事实；本库按大罗 Lean 完成规则维持 T2.6（0.70），是否据此升 T3 留待大罗确认，不擅自改口径",
+  "来源": "github.com/openai/math/blob/main/history.md；github.com/openai/math/commit/5fb5af0；agipulse.org/e/1292；ithome.com/1/048/260.htm；aihot.news/items/lmcb6x48m8lrai4qgt41srvh8；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；github.com/mrubinst/openai-bsd-lean-check",
   "是否计入主口径": "是",
   "数据类型": "主口径"
  },

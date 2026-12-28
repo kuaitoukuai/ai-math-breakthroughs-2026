@@ -247,8 +247,8 @@
      "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
      "points": 3.5,
      "penalty": 0.0,
-     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；自媒体称 Rubinstein 0 报错 / Sutherland 70/88 待独立核实",
-     "source": "github.com/openai/math/commit/5fb5af0；agipulse.org/e/1292；ithome.com/1/048/260.htm"
+     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6（是否升 T3 待大罗确认）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；12-28 Michael Rubinstein 一手独立核验：commit 0364b3e0、18,108/18,108 模块 0 报错编译、11 定理仅三条标准公理、3 个独立内核接受 11 GB export，后检 80.2%（Comparator 2/11、replay 18,083/18,108、0 内核拒绝），命题定义保真仍是独立人类任务；自媒体「Sutherland 70/88」无一手佐证不采纳",
+     "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm"
     },
     {
      "date": "2026-12-04",
@@ -610,8 +610,8 @@
    "cls": "M",
    "tier": "T2.6",
    "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
-   "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；自媒体称 Rubinstein 0 报错 / Sutherland 70/88 待独立核实",
-   "source": "github.com/openai/math/commit/5fb5af0；agipulse.org/e/1292；ithome.com/1/048/260.htm",
+   "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6（是否升 T3 待大罗确认）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；12-28 Michael Rubinstein 一手独立核验：commit 0364b3e0、18,108/18,108 模块 0 报错编译、11 定理仅三条标准公理、3 个独立内核接受 11 GB export，后检 80.2%（Comparator 2/11、replay 18,083/18,108、0 内核拒绝），命题定义保真仍是独立人类任务；自媒体「Sutherland 70/88」无一手佐证不采纳",
+   "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm",
    "w": 5,
    "v": 0.7,
    "points": 3.5,
