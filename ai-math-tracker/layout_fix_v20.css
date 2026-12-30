@@ -1,0 +1,139 @@
+/* v2.13.2 布局修复：彻底取消表格吸顶遮挡与卡片裁切，默认自适应全览换行，附序号列 */
+html body .panel:not(#special) th,
+html body .card th,
+html body th {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
+}
+html body .panel .card {
+  overflow: visible !important;
+}
+html body .table-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* 默认：自适应全览（不横向溢出、不裁切，全部文字换行完整可见） */
+table.fit-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+table.fit-table th,
+table.fit-table td,
+#claimsTable td,
+#unsolvedTable td,
+#scoreTable td,
+.fit-table .v5-q,
+.fit-table .v5-note,
+.fit-table .v5-src,
+.fit-table .v6-verdict,
+.fit-table .v6-ev-note,
+.fit-table .v6-ev-prob,
+.fit-table .v6-ev-src {
+  min-width: 0 !important;
+  max-width: none !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  vertical-align: top !important;
+  line-height: 1.55 !important;
+  height: auto !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+table.fit-table td,
+table.fit-table th {
+  padding: 9px 6px !important;
+}
+table.fit-table th {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+.fit-table td.seq-cell,
+.fit-table th.seq-th {
+  text-align: center;
+  font-weight: 700;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.fit-table .tag {
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.35;
+  text-align: center;
+}
+.fit-table .v5-sub {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* 用户手动切换到「宽表横滚」模式（仍不吸顶、不遮挡） */
+table.wide-mode {
+  table-layout: auto !important;
+  width: max-content !important;
+  min-width: 100% !important;
+}
+table.wide-mode td,
+table.wide-mode th {
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+table.wide-mode td.wide-wrap,
+table.wide-mode td.v5-note,
+table.wide-mode td.v5-q,
+table.wide-mode td.v6-verdict,
+table.wide-mode td.v6-ev-note {
+  white-space: normal !important;
+  min-width: 200px !important;
+  max-width: 380px !important;
+}
+.mode-switch-wrap {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--card);
+}
+.mode-switch-wrap .ms-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 11px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+}
+.mode-switch-wrap .ms-btn.active {
+  background: var(--blue);
+  color: #fff;
+}
+.news-seq-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* 图表容器不被裁切 */
+.panel .chartbox, .panel .chart-h, .panel .chart-h-sm {
+  overflow: visible !important;
+}
+
+/* 超窄屏（手机）下表格最小宽度兜底，避免 10 列挤进 320px；此时容器允许横向滚动 */
+@media (max-width: 760px) {
+  table.fit-table { min-width: 780px !important; }
+  html body .table-scroll { overflow-x: auto !important; }
+}
