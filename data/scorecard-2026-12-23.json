@@ -2,7 +2,8 @@
  "meta": {
   "title": "AI 公司顶级数学能力计分卡",
   "date": "2026-12-23",
-  "description": "用「公开未证明的顶级数学问题」作为公共标尺，按问题权重 × 验证深度 − 撤回扣分，对国内外 AI 公司做一次能力侧写。",
+  "updated": "2026-12-30",
+  "description": "用「公开未证明的顶级数学问题」作为公共标尺，按问题权重 × 验证深度 − 撤回扣分，对国内外 AI 公司及匿名主体做一次能力侧写。",
   "rubric": {
    "weights": {
     "M": 5,
@@ -35,7 +36,7 @@
     "T4": "同行评审 / 广泛认可"
    },
    "formula": "主榜得分 = Σ(问题权重W × 验证系数V) − 扣分（每起被撤回/驳回的 M/H 级宣称 −0.3W）；综合指数 = 主榜得分 ÷ 榜首得分 × 100。R 级不并入主榜，另列副榜。",
-   "caveat": "这是编辑部依据公开报道做的侧写，不是权威排名：样本小（2026 年 9–12 月集中爆发）、结果多数仍在验证途中、权重含主观判断。「宣称」≠「成立」；「Lean 通过」≠「人类理解」；「独立核验」≠「同行评审」。Lean 完成判定规则：提及 Lean + 有 Lean 文件 + 无公开报道 Lean 运行错误/失败 → 判「Lean 完成」（T2.6 = 0.70）；有公开争议的（如 Anthropic 黎曼）维持 T2.5。"
+   "caveat": "这是编辑部依据公开报道做的侧写，不是权威排名：样本小（2026 年 9–12 月集中爆发）、结果多数仍在验证途中、权重含主观判断。「宣称」≠「成立」；「Lean 通过」≠「人类理解」；「独立核验」≠「同行评审」。Lean 完成判定规则：提及 Lean + 有 Lean 文件 + 无公开报道 Lean 运行错误/失败 → 判「Lean 完成」（T2.6 = 0.70）；有公开争议的（如 Anthropic 黎曼）维持 T2.5。12-30 大罗拍板：OpenAI 强 BSD 经 Rubinstein 一手独立核验全部完成后升 T3（0.80）；主体未认领的匿名 constantterm/gln 以「不明确（匿名主体）」单列主榜，确认公司归属后再并入该公司（个人/人类对照不计入公司榜）。"
   },
   "class_label": {
    "M": "千禧年难题",
@@ -51,7 +52,7 @@
    "region": "国外",
    "type": "闭源模型公司",
    "process": "B-",
-   "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。领先 OpenAI 1.9 分——Anthropic 24.6 / OpenAI 22.7（12-25 强 BSD 按 T2.6 计 3.5 分）；crypto-notes 4 项 H 级 + 无外力 NS 均按 T2.6（Lean 完成）计；若 Lean 复检失败，回落至 13.95 退居次席。",
+   "verdict": "单点最深，12-22 crypto-notes 一批后总分登顶。雅可比反例、黎曼猜想、41 项数论命题、无外力 NS、瓦利安特、4D 庞加莱，再加柯尔莫哥洛夫反例、4 维球面不可判定、加法基猜想、非 sofic 双曲群；但发布形态始终最激进：静默上传、不收 PR/Issue、无同行评审。12-30 强 BSD 升 T3 后领先 OpenAI 1.4 分——Anthropic 24.6 / OpenAI 23.2；crypto-notes 4 项 H 级 + 无外力 NS 均按 T2.6（Lean 完成）计；若 Lean 复检失败，回落至 13.95 退居次席。",
    "process_note": "B-：结果深度强、Lean 体量最大、Sutherland 核验通过（12-16 重命名版另整理 62 条定理）；但代码混淆引发 424 人联署谴责（12-18）与 AGMAI 声明（12-15）；12-22 crypto-notes 222 篇笔记深夜静默上传 GitHub（MIT/CC0、不收 PR/Issue），无官方博客与同行评审，至少 6 项与独立研究路线重合；RH 无文字论文、上市次日发布时点争议未消。",
    "score": 24.6,
    "index": 100,
@@ -190,14 +191,14 @@
    "region": "国外",
    "type": "闭源模型公司",
    "process": "C+",
-   "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 6 题被触及，3 起撤回/被驳；12-25 再推强 BSD（Family 387）把差距收窄至 1.9 分；靠 Lean 形式化与独立机检，把部分结果留在了桌上；Beal、Astra 十项、强 BSD 按 Lean 完成规则计入 T2.6。",
+   "verdict": "面最广、爆发力最强，也是翻车最多的。千禧年 6 题被触及，3 起撤回/被驳；12-25 强 BSD（Family 387）经 Rubinstein 12-30 一手独立核验全部完成，经大罗拍板由 T2.6 升 T3（0.80），OpenAI 23.2，距 Anthropic 24.6 仅 1.4 分；Beal、Astra 十项仍按 Lean 完成规则计 T2.6。",
    "process_note": "C+：产出最高但撤回/降级最多（722 篇撤回 3 篇、NS 稿码不一致、Connes 刚性被驳、GPT-5 Erdős 十题降级）；批量发 GitHub 绕过同行评审引发学界反弹（AHM 呼吁抵制）；12-23 数学家要求 OpenAI 派人公开讲解 BSD（The Verge / IT之家）。",
-   "score": 22.7,
-   "index": 92,
+   "score": 23.2,
+   "index": 94,
    "m_count": 6,
    "h_count": 10,
    "refuted_count": 3,
-   "avg_v": 0.42,
+   "avg_v": 0.43,
    "penalty": 3.3,
    "evidence": [
     {
@@ -243,11 +244,11 @@
     {
      "date": "2026-12-25",
      "cls": "M",
-     "tier": "T2.6",
+     "tier": "T3",
      "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
-     "points": 3.5,
+     "points": 4.0,
      "penalty": 0.0,
-     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6（是否升 T3 待大罗确认）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成：发布版 11/11 --compare、replay 18,085/18,108（0 拒绝），隔离 2-patch 验证树 100%（18,108/18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid）；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
+     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
      "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm"
     },
     {
@@ -440,6 +441,35 @@
     }
    ],
    "rank": 4
+  },
+  {
+   "id": "unspecified",
+   "name": "不明确（匿名主体）",
+   "region": "不明（疑似国外）",
+   "type": "不明确（匿名主体）",
+   "process": "待定",
+   "verdict": "12-29 匿名仓库 constantterm/gln 一次性放出数域 GL_n 朗兰兹互反、大黎曼假设、Ramanujan–Selberg、Fontaine–Mazur 等 29 项主定理（129,496 Lean 文件 / 18,164,373 行），按「1 项 H 级主事件、不逐条刷分」计 T2.6 = 2.1 分；主体未认领，疑似 Alpöge/Anthropic 但无证据，单列「不明确」类型，若日后确认公司归属再并入该公司主榜。",
+   "process_note": "待定：Sutherland 独立核验 8 项检查 5 通过、1 comparator 运行中、2 con-ron 因 export 过大无结论、0 拒绝；挑战文件命题是否贴合名称所示尚未经人类审计，发布形态为匿名静默上传。",
+   "score": 2.1,
+   "index": 9,
+   "m_count": 0,
+   "h_count": 1,
+   "refuted_count": 0,
+   "avg_v": 0.7,
+   "penalty": 0.0,
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "cls": "H",
+     "tier": "T2.6",
+     "problem": "数域上 GL_n 朗兰兹互反与函子性（含大黎曼假设、Ramanujan–Selberg、Fontaine–Mazur 等 29 项主定理；按 1 项 H 级主事件计，不逐条刷分）",
+     "points": 2.1,
+     "penalty": 0.0,
+     "note": "匿名 constantterm/gln（commit 2e2c0bfd，129,496 Lean 文件 / 18,164,373 行 / 99.7 GB export，3,858 挑战定理）；Sutherland 12-29 15:31 UTC 独立核验：8 项检查 5 通过、1 comparator 运行、2 con-ron 因 export 过大无结论（已接受前 69% 声明，非拒绝）、0 拒绝；按大罗 Lean 完成规则计 T2.6；挑战文件命题是否贴合名称所示尚未经人类审计；疑似 Alpöge/Anthropic 但未认领，单列「不明确（匿名主体）」，确认归属后再并入该公司",
+     "source": "github.com/constantterm/gln；math.mit.edu/~drew/gln/；www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+    }
+   ],
+   "rank": 5
   }
  ],
  "others": [
@@ -469,9 +499,9 @@
    "note": "2 条研究级旁证（Poisson 半群 S⁴ 失效、双素数渐近上界），未触及 M/H 级。"
   },
   {
-   "name": "匿名 constantterm / 北大刘济豪（12-30 朗兰兹批次）",
-   "region": "国外 / 国内",
-   "note": "匿名 constantterm/gln 声称数域 GL_n 朗兰兹互反 + 大黎曼等 29 项（129,496 Lean 文件 / 18,164,373 行，Sutherland 8 项检查 5 通过、0 拒绝、1 运行、2 无结论），署名疑似 Alpöge/Anthropic 但未认领；北大刘济豪 liuxiv:2612.0205 函数域全局朗兰兹互反与函子性（396 页 v2，AI 初稿 + Danus_v6.3/Claude Code，机器验证 ✓、人类核验 ✗）。二者均属顶级开放问题，但主体匿名或为个人/人类对照，按「公司/机构公开宣称」统计单元不计入公司主榜，详见顶级问题库 #85 / #86。"
+   "name": "北大刘济豪（12-30 函数域朗兰兹）",
+   "region": "国内",
+   "note": "liuxiv:2612.0205 函数域全局朗兰兹互反与函子性（396 页 v2，AI 初稿 + Danus_v6.3/Claude Code，底座 GPT 6.3-Astra / Opus 5.6；机器验证 ✓、人类核验 ✗）。属个人/人类对照，非公司官方宣称，不计入公司主榜，详见顶级问题库 #86。匿名 constantterm/gln 已单列「不明确（匿名主体）」进入主榜（#85）。"
   }
  ],
  "r_board": [
@@ -613,13 +643,13 @@
    "company": "openai",
    "date": "2026-12-25",
    "cls": "M",
-   "tier": "T2.6",
+   "tier": "T3",
    "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
-   "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6（是否升 T3 待大罗确认）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成：发布版 11/11 --compare、replay 18,085/18,108（0 拒绝），隔离 2-patch 验证树 100%（18,108/18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid）；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
+   "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
    "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm",
    "w": 5,
-   "v": 0.7,
-   "points": 3.5,
+   "v": 0.8,
+   "points": 4.0,
    "penalty": 0.0
   },
   {
@@ -971,6 +1001,19 @@
    "w": 3,
    "v": 0.8,
    "points": 2.4,
+   "penalty": 0.0
+  },
+  {
+   "company": "unspecified",
+   "date": "2026-12-29",
+   "cls": "H",
+   "tier": "T2.6",
+   "problem": "数域上 GL_n 朗兰兹互反与函子性（含大黎曼假设、Ramanujan–Selberg、Fontaine–Mazur 等 29 项主定理；按 1 项 H 级主事件计，不逐条刷分）",
+   "note": "匿名 constantterm/gln（commit 2e2c0bfd，129,496 Lean 文件 / 18,164,373 行 / 99.7 GB export，3,858 挑战定理）；Sutherland 12-29 15:31 UTC 独立核验：8 项检查 5 通过、1 comparator 运行、2 con-ron 因 export 过大无结论（已接受前 69% 声明，非拒绝）、0 拒绝；按大罗 Lean 完成规则计 T2.6；挑战文件命题是否贴合名称所示尚未经人类审计；疑似 Alpöge/Anthropic 但未认领，单列「不明确（匿名主体）」，确认归属后再并入该公司",
+   "source": "github.com/constantterm/gln；math.mit.edu/~drew/gln/；www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
+   "w": 3,
+   "v": 0.7,
+   "points": 2.1,
    "penalty": 0.0
   }
  ]
