@@ -8,6 +8,22 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.9.0] — 2026-12-30（朗兰兹批次巡检）
+
+### Added
+- **顶级问题库 84 → 86 条**（`data/top-claims-86.json` / `.csv`、`ai-math-tracker/update_1230.py`；主口径 36 → 37，被否定仍 10，国外 74 / 国内 12）：
+  - #85 **匿名 constantterm/gln 数域 GL_n 朗兰兹互反 + 大黎曼假设、Ramanujan–Selberg、Fontaine–Mazur 等 29 项主定理**（129,496 Lean 文件 / 18,164,373 行 / 99.7 GB export，3,858 挑战定理）。MIT Sutherland 12-29 15:31 UTC 独立核验：8 项检查 5 通过、1 项 comparator 运行、2 项 con-ron 因 export 过大无结论（已接受前 69% 声明，非拒绝）、**0 拒绝**；明确「所检为作者挑战文件中的命题，是否贴合名称所示是另一个问题」。仓库注释疑似指向 Alpöge/Anthropic，双方均未认领，**按「公司/机构公开宣称」统计单元不计入任何公司能力榜分数**。
+  - #86 **北大刘济豪函数域全局朗兰兹函子性与拟分裂约化群互反**（`liuxiv:2612.0205` v1 12-28 2596 页 → v2 12-29 396 页；Danus_v6.3 + Claude Code，底座 GPT 6.3-Astra / Opus 5.6；机器验证 ✓、人类核验 ✗）。作「人类数学家引导 + 公开商业模型」的国内对照，非公司官方宣称，不计入公司榜。
+- **计分卡「其余主体位置」新增说明行**（`ai-math-tracker/build_scorecard.py`）：记录上述两批次不入公司榜的口径依据。
+
+### Changed
+- **#79 / #49 强 BSD 核验升级为「全部完成」**：Michael Rubinstein 12-30 04:00 UTC 更新——发布版 11/11 `--compare`、replay 18,085/18,108（0 拒绝）；隔离 2-patch 验证树 **100%**（18,108/18,108 replay、11/11 Comparator、6/6 合并内核含 `lean4lean` v4.34、10/10 paranoid）。**主榜分数不变，是否由 T2.6 升 T3 仍待大罗拍板**。
+- **网站 v14**（`ai-math-tracker/build_v14.py` → `frontend/index_v14.html`）：副标题「86 / 62 / 32 / 能力榜 · 数据截止 2026-12-30（朗兰兹批次）」，能力榜标「v2.9.0 · 朗兰兹批次」；托管站 finalize 23 → publish 24。本地实测 8 标签、86 条 / 32 条消息、榜单 24.6 vs 22.7、零脚本错误。
+- 交接手册更新 WorkBuddy HTML 脚本目录为 `versions/5.14.2`（5.13.2 已被升级替换）。
+
+### 说明
+- AIHOT 近 7 天 14 关键词无新增数学报道（本轮 2 条新事件来自 WebSearch/WebFetch 一手核验页）；消息来源保持 32 条。主榜不变：Anthropic 24.6（100）/ OpenAI 22.7（92）/ 腾讯混元 6.75（27）/ 上海 AI Lab + 北大 2.4（10）。
+
 ## [2.8.1] — 2026-12-28（强 BSD 一手独立核验补证）
 
 ### Changed

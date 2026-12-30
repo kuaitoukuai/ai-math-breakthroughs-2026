@@ -79,7 +79,7 @@ EVENTS = [
      "note": "896 页（同批 4 篇共 2569 页、23600 个 Lean 文件）；Sutherland 12-20 独立检查 8/8、40/40 通过；克雷仍列未解，同行评审待完成",
      "source": "news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm"},
     {"company": "openai", "date": "2026-12-25", "cls": "M", "tier": "T2.6", "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
-     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6（是否升 T3 待大罗确认）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；12-28 Michael Rubinstein 一手独立核验：commit 0364b3e0、18,108/18,108 模块 0 报错编译、11 定理仅三条标准公理、3 个独立内核接受 11 GB export，后检 80.2%（Comparator 2/11、replay 18,083/18,108、0 内核拒绝），命题定义保真仍是独立人类任务；自媒体「Sutherland 70/88」无一手佐证不采纳",
+     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件，按 Lean 完成规则判 T2.6（是否升 T3 待大罗确认）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成：发布版 11/11 --compare、replay 18,085/18,108（0 拒绝），隔离 2-patch 验证树 100%（18,108/18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid）；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
      "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm"},
     {"company": "openai", "date": "2026-12-04", "cls": "H", "tier": "T3", "problem": "四维光滑庞加莱猜想（证伪，构造怪四维球面）",
      "note": "6 篇手稿、两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；Sutherland 独立核验单个怪球面；「无穷家族」未全面独立核验",
@@ -255,6 +255,7 @@ def compute():
         {"name": "字节 Seed", "region": "国内", "note": "三维粘性挂谷猜想 Lean 形式化（约 180 万行）—— F 级，不计分。"},
         {"name": "阿里 / Kimi / 智谱 / DeepSeek / Qwen", "region": "国内", "note": "本轮无 M/H 级可点名宣称；Kimi Erdős #263 被否认，阿里/智谱各 1 条待核实。"},
         {"name": "xAI", "region": "国外", "note": "2 条研究级旁证（Poisson 半群 S⁴ 失效、双素数渐近上界），未触及 M/H 级。"},
+        {"name": "匿名 constantterm / 北大刘济豪（12-30 朗兰兹批次）", "region": "国外 / 国内", "note": "匿名 constantterm/gln 声称数域 GL_n 朗兰兹互反 + 大黎曼等 29 项（129,496 Lean 文件 / 18,164,373 行，Sutherland 8 项检查 5 通过、0 拒绝、1 运行、2 无结论），署名疑似 Alpöge/Anthropic 但未认领；北大刘济豪 liuxiv:2612.0205 函数域全局朗兰兹互反与函子性（396 页 v2，AI 初稿 + Danus_v6.3/Claude Code，机器验证 ✓、人类核验 ✗）。二者均属顶级开放问题，但主体匿名或为个人/人类对照，按「公司/机构公开宣称」统计单元不计入公司主榜，详见顶级问题库 #85 / #86。"},
     ]
 
     doc = {
