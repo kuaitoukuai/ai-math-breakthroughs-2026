@@ -163,3 +163,27 @@ tr.row-best:hover td{background:rgba(37,99,235,.11)}
 .ln-col-why{min-width:230px;max-width:320px;font-size:12px;color:var(--muted)}
 .ln-src{min-width:130px;max-width:200px;font-size:11.5px;word-break:break-all}
 @media(max-width:640px){.ln-grid{grid-template-columns:1fr}}
+
+
+/* ===== 第 12 标签页：解题数预测 ===== */
+.fc-headline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.fc-horizon-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px}
+.fc-horizon-card:nth-child(2){border-top-color:#10b981}
+.fc-horizon-card:nth-child(3){border-top-color:#f59e0b}
+.fc-horizon-card:nth-child(4){border-top-color:#8b5cf6}
+.fc-horizon-card .l{font-size:12.5px;color:var(--muted);font-weight:700}
+.fc-horizon-card .big{font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.6px;line-height:1.2;margin:4px 0}
+.fc-horizon-card .pi{font-size:12.5px;font-weight:700;color:#d97706}
+.fc-horizon-card .sub2{font-size:12px;color:var(--muted)}
+.fc-horizon-card .top2{font-size:11px;color:var(--muted);margin-top:3px}
+.fc-share-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);margin-top:8px}
+.fc-co-chips{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px}
+.fc-co-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.fc-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.fc-num-strong{font-size:15px;font-weight:800}
+.fc-tot-cell{font-weight:700;color:var(--blue);background:rgba(59,130,246,.05)}
+tr.fc-total-row td{background:rgba(37,99,235,.09)!important;font-weight:600;border-top:2px solid rgba(37,99,235,.35);border-bottom:2px solid rgba(37,99,235,.2)}
+tr.fc-excl-row td{opacity:.55}
+.fc-param-td{font-size:11.5px;color:var(--muted);min-width:200px;max-width:300px}
+.fc-warn-box{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:4px solid #d97706;border-radius:10px;padding:12px 15px;font-size:12.5px;line-height:1.65;margin-bottom:14px}
+.fc-banner-link{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff!important;font-weight:700;font-size:12.5px;text-decoration:none!important;margin-top:8px}
