@@ -1,0 +1,432 @@
+[
+ {
+  "cat": "数学",
+  "date": "12-30",
+  "subject": "Michael Rubinstein（UWaterloo）",
+  "summary": "截至 12-30 04:00 UTC：发布版 11/11 挑战/解导出对通过 con-ron 与 con-leche --compare、replay 18,085/18,108（0 拒绝）；隔离 2-patch 验证树 18,108/18,108 replay、11/11 Comparator、6/6 合并内核全部通过。命题定义保真仍需人类专家审计。（一手核验页直接收录进消息来源）",
+  "title": "Rubinstein 强 BSD 独立核验全部完成：2-patch 验证树 100% 通过（主库已据此升 T3）",
+  "source": "Michael Rubinstein 核验页",
+  "page": "https://mrubinst.github.io/openai-bsd-lean-check/",
+  "orig": "https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/"
+ },
+ {
+  "cat": "数学",
+  "date": "12-30",
+  "subject": "匿名 constantterm / 数学界",
+  "summary": "匿名 GitHub 仓库 constantterm/gln（129,496 个 Lean 文件 / 18,164,373 行）含 29 条主定理；Sutherland 核验 8 项检查 5 过、0 拒绝。线索疑似 Alpöge/Anthropic 但双方未认领（已入主库 #85、能力榜「不明确（匿名主体）」）。",
+  "title": "量子位/36kr：匿名开发者放出约 1800 万行 Lean 声称攻克数域 GL_n 朗兰兹互反等 29 项",
+  "source": "量子位（36kr 转载）",
+  "page": "https://eu.36kr.com/zh/p/4133998805018114",
+  "orig": "https://github.com/constantterm/gln"
+ },
+ {
+  "cat": "数学",
+  "date": "12-29",
+  "subject": "Gary Marcus / Scott Aaronson",
+  "summary": "Gary Marcus 发文质疑 Scott Aaronson 对近期 AI 数学证明突破的乐观表态（AIHOT 12-29 22:02 收录，上轮按「数学」仅取前 5 条精选导致漏收）。",
+  "title": "Gary Marcus 质疑 Scott Aaronson 对 AI 数学证明的狂热",
+  "source": "Gary Marcus：The Road to AI We Can Trust",
+  "page": "https://aihot.news/items/nlv8kbfzlsgcnco6pcyhc380w",
+  "orig": "https://garymarcus.substack.com/p/is-scott-aaronson-a-raging-doofus"
+ },
+ {
+  "cat": "数学",
+  "date": "12-29",
+  "subject": "Michael Rubinstein 核验页（仓库开源）",
+  "summary": "核验所用 comparator、lean4export、多内核运行脚本与分阶段日志在 GitHub 公开（仓库地址；核验摘要页见 12-30 条目）。",
+  "title": "Rubinstein 强 BSD 核验脚本与日志仓库：openai-bsd-lean-check（公开可复现）",
+  "source": "GitHub mrubinst/openai-bsd-lean-check",
+  "page": "https://github.com/mrubinst/openai-bsd-lean-check",
+  "orig": "https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/"
+ },
+ {
+  "cat": "数学",
+  "date": "12-29",
+  "subject": "《科学美国人》",
+  "summary": "报道匿名研究者借助 AI 在 GitHub 上传约 1800 万行代码、声称证明朗兰兹纲领中前所未有的大片领域（GL_n 互反）；引述智利数学家 Hector Pasten 称这提供了「以前只能梦想的强大工具」，同时强调核查仍在进行。",
+  "title": "《科学美国人》：数学的「大一统理论」是否因 AI 而部分解决？",
+  "source": "Scientific American",
+  "page": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
+  "orig": "https://math.mit.edu/~drew/gln/"
+ },
+ {
+  "cat": "数学",
+  "date": "12-29",
+  "subject": "MIT Andrew Sutherland",
+  "summary": "在断网隔离机器上独立构建与挑战比对：challenge export、con-leche --compare、Lean paranoid、nanoda、con-leche 通过；comparator 仍在运行；con-ron 因 99.7 GB 导出超出容量无结论（非拒绝）。明确「命题是否贴合名称所示是另一个问题」。",
+  "title": "Sutherland 公布 constantterm/gln 朗兰兹独立核验页：5/8 通过、0 拒绝（更新于 12-29 15:31 UTC）",
+  "source": "MIT Sutherland 核验页",
+  "page": "https://math.mit.edu/~drew/gln/",
+  "orig": "https://github.com/constantterm/gln"
+ },
+ {
+  "cat": "数学",
+  "date": "12-29",
+  "subject": "OpenAI / 钛媒体",
+  "summary": "钛媒体 12-29 报道 OpenAI 2478 页手稿与「综合算术上同调」，引述截至 12-28 凌晨 Sutherland 的 88 项机器检查中 70 项通过、部分仍在进行。注：此前我们认为 70/88 仅见于小自媒体，本次核实钛媒体确有引述，但仍属二手转述，未找到 Sutherland 对应公开页直接佐证，故作「二手引述」标注。",
+  "title": "钛媒体：OpenAI 连发 8 篇论文剑指 BSD（引述 Sutherland 88 项检查已 70 项通过）",
+  "source": "钛媒体 TMTPost",
+  "page": "https://www.tmtpost.com/8256147.html",
+  "orig": "https://github.com/openai/math"
+ },
+ {
+  "cat": "数学",
+  "date": "12-27",
+  "subject": "OpenAI",
+  "summary": "OpenAI 于 12 月 25 日在官方 GitHub 数学仓库上传多篇预印本，宣称证明了强 BSD 猜想以及数域上阿贝尔簇版本的 BSD 猜想，附 Lean 形式化证明文件。",
+  "title": "OpenAI 在 GitHub 推送预印本宣称证明强 BSD 猜想，距弱形式证明仅 6 天",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/lmcb6x48m8lrai4qgt41srvh8",
+  "orig": "https://www.ithome.com/1/048/260.htm"
+ },
+ {
+  "cat": "数学",
+  "date": "12-27",
+  "subject": "Greg Brockman / OpenAI",
+  "summary": "Greg Brockman 转引 @danintheory 的消息，称 math 仓库于 2026 年 12 月 25 日更新，内容包括完整 BSD 猜想的证明及相关理论发展。",
+  "title": "Greg Brockman 转引 OpenAI math 仓库更新：给出完整 BSD 猜想的证明",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/f8vjtnt0nj67d65oi8j1wfk7q",
+  "orig": "https://x.com/gdb/status/2137109245749575957"
+ },
+ {
+  "cat": "数学",
+  "date": "12-26",
+  "subject": "Terence Tao",
+  "summary": "陶哲轩在 The Daily Show 表示，AI 可能破解至少部分密码学难题，因其本质上是复杂数学谜题、与黎曼猜想属相似类型；目前尚未发生重大安全事件，但应警惕。",
+  "title": "陶哲轩：AI 或能破解部分加密",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/hsccstc59aexne8e3hmfe9ri3",
+  "orig": "https://x.com/rohanpaul_ai/status/2136604476689846710"
+ },
+ {
+  "cat": "数学",
+  "date": "12-26",
+  "subject": "Scott Aaronson / OpenAI",
+  "summary": "Aaronson 称 OpenAI 因前一次发布遭负面反应后搁置了大量重大开放问题解决方案；现已任命专家委员会（含 Gowers、Witten）决定发布哪些成果。",
+  "title": "Scott Aaronson 谈 OpenAI 的发布策略",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/u7lt3475pc78q9r6zuz2lxkb5",
+  "orig": "https://x.com/rohanpaul_ai/status/2136594176993280445"
+ },
+ {
+  "cat": "数学",
+  "date": "12-26",
+  "subject": "Scott Aaronson / P vs NP",
+  "summary": "Scott Aaronson 公开预测 AI 可能在一年内解决千禧年难题 P vs NP（AIHOT 12-26 收录观点，P vs NP 仍远未被证明或认定）。",
+  "title": "Aaronson 预计 AI 一年内解决 P vs NP",
+  "source": "Rohan Paul（转引 Aaronson）",
+  "page": "https://aihot.news/items/vhfswkke2ik2ov33muefaa41s",
+  "orig": "https://x.com/rohanpaul_ai/status/2136728469241283071"
+ },
+ {
+  "cat": "数学",
+  "date": "12-26",
+  "subject": "Scott Aaronson",
+  "summary": "Aaronson 评论当前 AI 在定理证明上的产能，称人类已不再是定理证明的主力（AIHOT 12-26 收录观点）。",
+  "title": "Scott Aaronson：人类已不再是定理证明主力",
+  "source": "Rohan Paul（转引 Aaronson）",
+  "page": "https://aihot.news/items/xokp9uj7vb3mijz1y5znqtm5v",
+  "orig": "https://x.com/rohanpaul_ai/status/2136613210295791867"
+ },
+ {
+  "cat": "数学",
+  "date": "12-24",
+  "subject": "数学界 / Anthropic（Alpöge）",
+  "summary": "The Decoder 报道 Álvaro Lozano-Robledo 执笔公开信谴责代码混淆与算力浪费（AIHOT 12-24 收录原始条目；主库 #62 已记联署增至 547 人）。",
+  "title": "数学家呼吁抵制 Anthropic 研究员：数百万美元换来的「Leanslop」证明",
+  "source": "The Decoder",
+  "page": "https://aihot.news/items/ulfzh8n2qnrfg5us33o9cwyqg",
+  "orig": "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/"
+ },
+ {
+  "cat": "数学",
+  "date": "12-24",
+  "subject": "字节跳动 Seed",
+  "summary": "字节 Seed 官方博客发布 Agentic RL 形式推理模型 Seed Prover 1.5：IMO 2025 前 5 题 16.5h 内生成可编译 Lean 证明（35/42 折合金牌线）、Putnam 2025 9h 内解 11/12、历史 Putnam 集 88%、Fate-H 80%、Fate-X 33%，代码开源。（此前漏进消息来源，本次补录）",
+  "title": "Seed Prover 1.5 官方发布：16.5 小时 Lean 证明 IMO 2025 前 5 题（金牌线），Putnam 形式化解达 88%",
+  "source": "字节 Seed 官方博客",
+  "page": "https://seed.bytedance.com/zh/blog/seed-prover-1-5-%E5%85%A8%E6%96%B0-agentic-%E6%9E%B6%E6%9E%84-%E6%9B%B4%E5%BC%BA%E6%95%B0%E5%AD%A6%E6%8E%A8%E7%90%86%E8%A1%A8%E7%8E%B0",
+  "orig": "https://arxiv.org/abs/2512.17260"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "数学界 / OpenAI",
+  "summary": "数学家要求 OpenAI 和 Anthropic 按学术惯例展示、解释并公开其宣称解决的数学问题成果。伊利诺伊大学厄巴纳-香槟分校助理教授 Deniz Genlik 邀请 Sam Altman 到代数几何研讨会上讲解 BSD 猜想，并提出可承担其住宿和机票费用，Altman 拒绝，称自己“做不好这件事”。",
+  "title": "数学家要求 OpenAI 和 Anthropic 公开数学成果证据",
+  "source": "The Verge：AI",
+  "page": "https://aihot.news/items/ji393trjx2dtbupcozjzmay6m",
+  "orig": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "数学界 / OpenAI",
+  "summary": "伊利诺伊大学厄巴纳-香槟分校助理教授德尼兹·根利克在 X 上邀请奥尔特曼到代数几何研讨会讲解 OpenAI 的 BSD 猜想成果，并愿承担机票住宿，奥尔特曼以“可能讲不好”婉拒。根利克随后放宽条件，称派任何一位能讲解千禧年难题的人即可，但截至发稿未获进一步回应。Anthropic 方面，数学家莱文特·阿尔珀格宣称借助内部版 Claude 攻克黎曼猜想，公司同样少有公开解释。",
+  "title": "数学家喊话 OpenAI：既然攻克千禧年难题，就派人来讲讲",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/vrvhrv8f2rsxlgu66b5iz8ubx",
+  "orig": "https://www.ithome.com/1/046/013.htm"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "Anthropic",
+  "summary": "Anthropic 对密码学、数论、复杂性理论、量子算法等方向实施保守限制；多位数学家反映 Opus 5.6 拒答大量与密码学无关数学问题，MathArena 初步测试一半问题被直接拒答。",
+  "title": "Anthropic 为 Claude Opus 5.6 和 Sonnet 5.6 加装密码学安全限制，数学家称模型几乎无法用于研究",
+  "source": "The Verge：AI",
+  "page": "https://aihot.news/items/u2lefll2dgh84ailrkp38js84",
+  "orig": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+ },
+ {
+  "cat": "数学",
+  "date": "12-23",
+  "subject": "Anthropic × David Jordan",
+  "summary": "将量子拓扑领域形式化为 Lean 黄金库，含 421 个 pinnacles、24,957 个定义和约 7,700 万行 Lean 代码，覆盖配边假设与几何 Langlands 等结果。",
+  "title": "Anthropic 与数学家合作构建量子拓扑 Lean 黄金库",
+  "source": "Anthropic：Research",
+  "page": "https://aihot.news/items/vl2cow4g7184x0m6alrnjd0o5",
+  "orig": "https://www.anthropic.com/research/tools-for-a-golden-library"
+ },
+ {
+  "cat": "经济",
+  "date": "12-22",
+  "subject": "OpenAI / Anthropic / 密码学界",
+  "summary": "TechCrunch 梳理近期围绕 AI 与加密的争端：12 月 2 日美国国家安全局（NSA）发布警报称 AI 算法可解复杂数学问题，12 月 5 日 OpenAI 与 Anthropic 联合声明称前沿模型发现了椭圆曲线加密（被 Bitcoin 等广泛使用）的未知弱点，随后两家在 NSA 推动下于 12 月 8 日限制模型用于加密分析。此举引发密码学界反弹，近 300 名密码学家联名致信要求撤回限制，批评者认为相关限制将削弱公开的加密研究，并指出 NSA 借此获得国会额外 20 亿美元预算。",
+  "title": "AI 破解椭圆曲线加密引发新一场“密码战争”之争",
+  "source": "TechCrunch：AI",
+  "page": "https://aihot.news/items/thhmcaj50fdr2eezqfgmhlj99",
+  "orig": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+ },
+ {
+  "cat": "经济",
+  "date": "12-22",
+  "subject": "Mistral",
+  "summary": "Mistral AI 宣布成立 Mistral Discovery，一支约十人的研究团队，联合领域科学家与 AI 研究者攻关物理模拟与科学推理，并招募更多成员。",
+  "title": "Mistral 宣布成立 Mistral Discovery 科学发现研究团队",
+  "source": "Mistral AI：News",
+  "page": "https://aihot.news/items/tygh3vsjpzn856mpwxcwsvhqh",
+  "orig": "https://mistral.ai/news/mistral-discovery/"
+ },
+ {
+  "cat": "数学",
+  "date": "12-22",
+  "subject": "Demis Hassabis",
+  "summary": "Hassabis 认为当前 AI 缺跨领域一致性与真正发明能力；指出「提出黎曼猜想比解决它难得多」，而这正是当前系统缺失的部分。",
+  "title": "Hassabis：AI 距 AGI 还差两件事",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/sspnt887t51pleh4898p6aluc",
+  "orig": "https://x.com/rohanpaul_ai/status/2135244126283313622"
+ },
+ {
+  "cat": "经济",
+  "date": "12-21",
+  "subject": "Anthropic",
+  "summary": "为 Terawulf 数据中心债券提供贴息支持",
+  "title": "Anthropic 为 Terawulf 数据中心债券提供贴息支持",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/xdeef90ccegjot9p0cngpriax",
+  "orig": "https://www.ithome.com/1/044/889.htm"
+ },
+ {
+  "cat": "经济",
+  "date": "12-21",
+  "subject": "OpenAI",
+  "summary": "贷款方据报收紧对 OpenAI 的五年期贷款",
+  "title": "贷款方据报收紧对 OpenAI 的五年期贷款",
+  "source": "The Decoder：AI News",
+  "page": "https://aihot.news/items/gv3gfn06m3d47rk0buywkjvhw",
+  "orig": "https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/"
+ },
+ {
+  "cat": "经济",
+  "date": "12-21",
+  "subject": "经济学家",
+  "summary": "预测 Anthropic 或值 60 万亿美元",
+  "title": "经济学家预测 Anthropic 或值 60 万亿美元",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/vi0b6dhxmk28h6beq4y34xmmh",
+  "orig": "https://x.com/rohanpaul_ai/status/2134780748372889813"
+ },
+ {
+  "cat": "数学",
+  "date": "12-20",
+  "subject": "OpenAI",
+  "summary": "发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想（秩猜想），GitHub 发布 Lean + 自然语言两版，均未经同行评审",
+  "title": "OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/flv25a9dmvw9dy4yals2bp92w",
+  "orig": "https://x.com/rohanpaul_ai/status/2134529067810795788"
+ },
+ {
+  "cat": "数学",
+  "date": "12-20",
+  "subject": "OpenAI",
+  "summary": "另一家报道：内部 AI 模型提出 BSD 猜想弱形式解法，附 Clay 研究所与 Scott Aaronson 回应",
+  "title": "OpenAI 称内部 AI 模型提出 Birch and Swinnerton-Dyer 猜想证明",
+  "source": "The Decoder：AI News",
+  "page": "https://aihot.news/items/boi4fn05liwezqfdwpa68reup",
+  "orig": "https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/"
+ },
+ {
+  "cat": "经济",
+  "date": "12-20",
+  "subject": "Google",
+  "summary": "谷歌财经应用登陆 iOS，提供 AI 驱动金融问答",
+  "title": "谷歌财经应用登陆 iOS 平台，提供 AI 驱动的金融问答功能",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/pg3e4mlgvygp94ffx0lddfpey",
+  "orig": "https://www.ithome.com/1/044/723.htm"
+ },
+ {
+  "cat": "经济",
+  "date": "12-20",
+  "subject": "",
+  "summary": "程序员就业市场分化：掌握 AI 智能体技能可获显著薪资溢价",
+  "title": "程序员就业市场分化：掌握 AI 智能体技能可获显著薪资溢价",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/ld4tzi40525epc1fcplzplgg8",
+  "orig": "https://www.ithome.com/1/044/675.htm"
+ },
+ {
+  "cat": "数学",
+  "date": "12-20",
+  "subject": "OpenAI",
+  "summary": "OpenAI 当地时间 12 月 19 日发布预印本论文，声称证明了 BSD 猜想中关于秩的猜想，且适用于有理数域上的所有椭圆曲线。该论文出自一个尚未公布名称的内部 AI 模型，同时公布了 Lean 文件和 Comparator 定理声明，但未披露独立验证或同行评审结果。克雷数学研究所仍将该问题列为未解决状态，即便通过机器验证也不满足百万美元奖金的获奖条件。",
+  "title": "OpenAI 发布预印本，声称证明 BSD 猜想中关于秩的猜想",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/ay4x5lp9nzk0zlzp44dseqlgu",
+  "orig": "https://www.ithome.com/1/044/681.htm"
+ },
+ {
+  "cat": "经济",
+  "date": "12-19",
+  "subject": "Stripe",
+  "summary": "联合创始人：未来五年将迎来史上最大经济变革",
+  "title": "Stripe 联合创始人：未来五年将迎来史上最大经济变革",
+  "source": "Alex Heath",
+  "page": "https://aihot.news/items/xifycfjxjtgj6nmeacxrrum3x",
+  "orig": "https://x.com/alexeheath/status/2134314563495768110"
+ },
+ {
+  "cat": "数学",
+  "date": "12-18",
+  "subject": "Google Research",
+  "summary": "Gemini 驱动的 Cogentic 多智能体系统（Gemini 4 Argon/Carbon/Neon）在数论、博弈论等开放问题取得多项定理级进展，含 Lean 4 形式化与专家核实",
+  "title": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
+  "source": "Google Research：Blog",
+  "page": "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq",
+  "orig": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+ },
+ {
+  "cat": "数学",
+  "date": "12-18",
+  "subject": "Google DeepMind",
+  "summary": "AlphaProof Code 对 Signal 加密代码做机器码级形式化验证，证明只有收发双方可读",
+  "title": "Google DeepMind 用 AlphaProof Code 对 Signal 加密代码完成机器码级形式化验证",
+  "source": "Rohan Paul",
+  "page": "https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp",
+  "orig": "https://x.com/rohanpaul_ai/status/2133782186000310464"
+ },
+ {
+  "cat": "数学",
+  "date": "12-18",
+  "subject": "Anthropic",
+  "summary": "Claude Conjectures：生物学智能体产出数百条可验证猜想，附 1 亿美元资助（Dario Amodei 发布）",
+  "title": "Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想",
+  "source": "Dario Amodei",
+  "page": "https://aihot.news/items/cuyobrnr0tj0xwvixkqnaupvn",
+  "orig": "https://x.com/DarioAmodei/status/2133656852638634030"
+ },
+ {
+  "cat": "经济",
+  "date": "12-18",
+  "subject": "MiniMax",
+  "summary": "发布金融评测基准 FLE v1.0",
+  "title": "MiniMax 发布金融评测基准 FLE v1.0",
+  "source": "MiniMax",
+  "page": "https://aihot.news/items/tg2dld9u9ejrsdqav7de0kx93",
+  "orig": "https://x.com/MiniMax_AI/status/2133938510096658755"
+ },
+ {
+  "cat": "经济",
+  "date": "12-18",
+  "subject": "风投",
+  "summary": "押注 AI 投资智能体，担忧金融「赌博化」",
+  "title": "风投押注 AI 投资智能体，担忧金融“赌博化”",
+  "source": "Newcomer 新闻长文",
+  "page": "https://aihot.news/items/pkd2i2904x6isnu32hw4ydi9k",
+  "orig": "https://www.newcomer.co/p/vcs-push-ai-investment-agents-amid"
+ },
+ {
+  "cat": "数学",
+  "date": "12-17",
+  "subject": "Anthropic",
+  "summary": "数学家 Alpöge 借 Claude 完成 41 项猜想证明（abc、扩展黎曼、Vojta 等），15 个 Lean 工程 14577554 行代码经 MIT Sutherland 独立验证通过；但代码混淆遭数学界谴责",
+  "title": "Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/xqoqgfsws929v0tsa08ptujm6",
+  "orig": "https://www.ithome.com/1/043/583.htm"
+ },
+ {
+  "cat": "数学",
+  "date": "12-17",
+  "subject": "Amazon Science",
+  "summary": "用 LLM 在机器码层面形式化验证并优化 ML-KEM（后量子加密）实现",
+  "title": "Amazon 用 LLM 在机器码层面形式化验证并优化 ML-KEM 实现",
+  "source": "Amazon Science",
+  "page": "https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5",
+  "orig": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level"
+ },
+ {
+  "cat": "数学",
+  "date": "12-17",
+  "subject": "Anthropic",
+  "summary": "Claude Conjectures 官方论文页：公开数百条生物学猜想目录",
+  "title": "Anthropic 发布 Claude Conjectures：Claude 智能体产出数百条生物学猜想并开放目录",
+  "source": "Anthropic：Newsroom",
+  "page": "https://aihot.news/items/jdqlqh03jora0d8chn1na926q",
+  "orig": "https://www.anthropic.com/conjectures"
+ },
+ {
+  "cat": "经济",
+  "date": "12-17",
+  "subject": "思科",
+  "summary": "前 CEO 钱伯斯警告：五年内恐有半数 AI 企业倒下",
+  "title": "前思科 CEO 钱伯斯警告：未来五年内恐将有半数 AI 企业倒下",
+  "source": "IT之家·人工智能",
+  "page": "https://aihot.news/items/v5due58v8pd3d6xcutptjfff5",
+  "orig": "https://www.ithome.com/1/043/246.htm"
+ },
+ {
+  "cat": "经济",
+  "date": "12-17",
+  "subject": "Stripe",
+  "summary": "联合创始人谈 75 亿美元收购 OpenRouter 的原因",
+  "title": "Stripe 联合创始人谈 75 亿美元收购 OpenRouter 的原因",
+  "source": "Alex Heath",
+  "page": "https://aihot.news/items/zw5t7zmn697a5jvw8k98toqx3",
+  "orig": "https://x.com/alexeheath/status/2133374305459372067"
+ },
+ {
+  "cat": "经济",
+  "date": "12-15",
+  "subject": "Anthropic",
+  "summary": "Economic Index 报告：AI 高暴露行业生产率增长加速，但失业与薪资未见变化",
+  "title": "Anthropic Economic Index 报告：AI 高暴露行业生产率增长加速但失业与薪资未见变化",
+  "source": "Anthropic：Research",
+  "page": "https://aihot.news/items/vsidesorf9n9q35humm5ocpns",
+  "orig": "https://www.anthropic.com/research/economic-index-december-2026-report"
+ },
+ {
+  "cat": "经济",
+  "date": "12-15",
+  "subject": "Anthropic",
+  "summary": "经济指数 12 月数据发布：Claude 使用向更广任务扩散",
+  "title": "Anthropic 经济指数 2026 年 12 月数据发布：Claude 使用向更广任务扩散",
+  "source": "Anthropic：Research",
+  "page": "https://aihot.news/items/ltgqsp0wdbym7xv16crdk44ml",
+  "orig": "https://www.anthropic.com/research/economic-index-data-release-december-2026"
+ }
+]

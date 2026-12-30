@@ -248,7 +248,7 @@
      "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
      "points": 4.0,
      "penalty": 0.0,
-     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
+     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；「Sutherland 70/88」钛媒体 12-29 报道有引述（二手转述、未见本人一手页，标待一手确认）",
      "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm"
     },
     {
@@ -650,7 +650,7 @@
    "cls": "M",
    "tier": "T3",
    "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
-   "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
+   "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；「Sutherland 70/88」钛媒体 12-29 报道有引述（二手转述、未见本人一手页，标待一手确认）",
    "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm",
    "w": 5,
    "v": 0.8,

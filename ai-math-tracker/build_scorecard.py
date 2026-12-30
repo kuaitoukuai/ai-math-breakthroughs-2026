@@ -85,7 +85,7 @@ EVENTS = [
      "note": "896 页（同批 4 篇共 2569 页、23600 个 Lean 文件）；Sutherland 12-20 独立检查 8/8、40/40 通过；克雷仍列未解，同行评审待完成",
      "source": "news.qq.com/rain/a/20261221A097OH00；ithome.com/html/1044681.htm"},
     {"company": "openai", "date": "2026-12-25", "cls": "M", "tier": "T3", "problem": "强 BSD 猜想 / 数域阿贝尔簇完整 BSD（Family 387，8 篇 2478 页）",
-     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；自媒体「Sutherland 70/88」无一手佐证不采纳",
+     "note": "补上首项系数并推广至任意数域阿贝尔簇；新增 StrongBSD.lean 等挑战文件；12-30 04:00 UTC Michael Rubinstein 一手独立核验全部完成（发布版 11/11 --compare、replay 18,085/18,108 0 拒绝；2-patch 隔离树 100%：18,108 replay、11/11 Comparator、6/6 合并内核含 lean4lean v4.34、10/10 paranoid），经大罗 12-30 拍板由 T2.6 升 T3（0.80）；仅 s=1 附近局部定义，全局亚纯延拓与函数方程未解；未同行评审、克雷仍列未解；命题定义保真仍是独立人类任务（#9 窄于简述、#11 需专家复核）；「Sutherland 70/88」钛媒体 12-29 报道有引述（二手转述、未见本人一手页，标待一手确认）",
      "source": "github.com/openai/math/commit/5fb5af0；www.math.uwaterloo.ca/~mrubinst/openai_bsd/；mrubinst.github.io/openai-bsd-lean-check/；agipulse.org/e/1292；ithome.com/1/048/260.htm"},
     {"company": "openai", "date": "2026-12-04", "cls": "H", "tier": "T3", "problem": "四维光滑庞加莱猜想（证伪，构造怪四维球面）",
      "note": "6 篇手稿、两条路线（Khovanov 同调 + 单极子规范场）；核心引理 Lean 形式化通过；Sutherland 独立核验单个怪球面；「无穷家族」未全面独立核验",
