@@ -8,6 +8,20 @@
 
 当前版本记录在根目录 [`VERSION`](./VERSION) 文件；每个版本对应一个 Git tag（`vX.Y.Z`）与 GitHub Release。
 
+## [2.12.0] — 2026-12-30（全公司数学动态防漏库 · 新增第 11 标签页）
+
+### Added
+- **新数据集** `data/llm-company-math-news.json` / `.csv`（构建脚本 `ai-math-tracker/build_llm_math_news.py`）：专门检索 **21 家著名大模型公司与数学 AI 公司**（Google DeepMind、DeepSeek、Moonshot/Kimi、智谱 GLM、阿里 Qwen、xAI、字节 Seed、Mistral、Meta、百度、MiniMax、阶跃、华为盘古、星火、商汤、面壁、Amazon、Harmonic、Axiom Math，以及 OpenAI/Anthropic 对照），共 **42 条核实记录**（16 条含开源权重或代码）。
+  - **7 类防漏标记**：形式化证明工具/开源模型（5）、竞赛成绩·口径剔除（12）、研究级基准·口径剔除（10）、开放问题探索·非顶级主口径（6）、已证定理形式化 F 级（2）、专用数学模型/方法（4）、泛数理推理/周边动态（3）。每条含 `top_level`、`oss`、`exclude_reason`（「为何未进顶级主榜」）、`links`、`related`（与主库/R 副榜交叉引用）。
+  - 一手核验的关键新补内容：DeepSeek-Prover-V2（官方 README miniF2F 88.9%、PutnamBench 49/658、ProverBench 325 题）与「R2 从未独立发布」事实核查；Kimi×Numina Kimina-Prover（开源 1.5B/7B、miniF2F pass@8192 80.7%，并拦截了错误猜测仓库 404、改用真实仓库 `MoonshotAI/Kimina-Prover-Preview`）与 Kimi K3.1 Pro Epoch FrontierMath T4 65.9%；智谱 MathGLM / ChatGLM-Math 与 GLM 5.4 T4 41.5%；Qwen2.5-Math 开源与 Qwen4 Max T4 53.7%；Mistral Leanstral / 1.5（Apache 2.0，miniF2F 100%、PutnamBench 587/672、FLTEval 开源）；字节 Seed Prover 1.5（IMO 前 5 题 16.5h Lean 可编译、Putnam 88%）；面壁 MiniCPM5 端侧 CMO 123/126 官方金牌（科技日报一手）；ERNIE 5.0 官方 AIME 89.06%（精确解析表格列位）；星火 X1 MATH-500 97.7%；Meta Muse Wonder T4 70.7% 与 Amazon Ergo 51.2%；Epoch AI 官方 FrontierMath T4 v2 完整分数与标准误。
+- **网站新增第 11 个标签页「全公司数学动态」**（`ai-math-tracker/frontend/index_v17.html`、`build_v17.py`、`llm_news_ui.js`）：支持直达 `#llmnews`；含 FrontierMath T4 官方分数对比柱状图（明确标注「测试集成绩 · 非开放问题 · 不计主榜」）、21 家公司覆盖矩阵（一键筛选该公司明细）、公司/分类/地区/关键词/「只看开放」「只看开源」多维筛选、卡片/表格双视图；每条附黄色「为何未进顶级主榜」说明框与来源链接。
+- **调研报告**：`著名大模型公司数学动态调研_2026-12-30.md`（由 `ai-math-tracker/export_llm_math_report.py` 从 JSON 自动生成，保证与数据一致）。
+
+### Changed
+- `ai-math-tracker/build_scorecard.py` 的 `others` 说明更新为指向第 11 标签页与 `data/llm-company-math-news.json`（补充 DeepSeek/Kimi/GLM/Qwen/Mistral/Meta 等非主口径数学亮点），**主榜分数与事件数完全不变**（Anthropic 24.6 / OpenAI 23.2 / 腾讯 6.75 / 上海 AI Lab+北大 2.4 / 不明确 2.1，33 事件；问题库仍 86 条、主口径 37）。
+- **口径纪律遵守**：按手册禁止事项第 1、2 条，未将竞赛题、FrontierMath 基准题、已证定理形式化计入顶级主口径，也未擅自改主榜权重；用户要求「没有达到顶级数学问题的新闻也记录和标记，防止缺漏」通过独立的防漏补充层满足。
+- 托管站 finalize 29 → publish 30（`publish_version=30`），已对公开链接截图验证线上 11 标签与 v2.12.0 徽标。本地自动探针 11 标签全 ok、DeepSeek 筛选 4 条 / 竞赛类 12 条 / 表格 12 行 / Leanstral 3 条命中、11 个面板全在 `.wrap` 内、`errs=[]` 零脚本错误。
+
 ## [2.11.0] — 2026-12-30（前端大幅改版 · 曲线合并入主站 · 新增拟合实验室页面）
 
 ### Added

@@ -260,11 +260,12 @@ def compute():
 
     # 主榜外的说明公司
     others = [
-        {"name": "Google DeepMind", "region": "国外", "note": "未宣称任何千禧年/世纪级问题；研究级清扫 58 道全 Lean + Science 同行评审，见副榜第 1；流程最稳（自评不宣称 L3/L4）。"},
+        {"name": "Google DeepMind", "region": "国外", "note": "未宣称任何千禧年/世纪级问题；研究级清扫 58 道全 Lean + Science 同行评审，见副榜第 1；流程最稳（自评不宣称 L3/L4）。另有 AlphaProof（Nature 2025）、Gemini IMO 2025 金牌认证、Gemini 4 Neon FrontierMath T4 官方 97.6%（基准口径剔除）等非主口径数学资产，详见第 11 标签页「全公司数学动态」。"},
         {"name": "北大 AI4Math（高校团队）", "region": "国内", "note": "Anderson 猜想（R 级）约 1.9 万行 Lean 4 核验；另独立完成庞加莱猜想形式化。"},
-        {"name": "字节 Seed", "region": "国内", "note": "三维粘性挂谷猜想 Lean 形式化（约 180 万行）—— F 级，不计分。"},
-        {"name": "阿里 / Kimi / 智谱 / DeepSeek / Qwen", "region": "国内", "note": "本轮无 M/H 级可点名宣称；Kimi Erdős #263 被否认，阿里/智谱各 1 条待核实。"},
-        {"name": "xAI", "region": "国外", "note": "2 条研究级旁证（Poisson 半群 S⁴ 失效、双素数渐近上界），未触及 M/H 级。"},
+        {"name": "字节 Seed", "region": "国内", "note": "三维粘性挂谷猜想 Lean 形式化（约 180 万行）—— F 级，不计分；另有 Seed Prover 1.5 开源 Lean 证明器（IMO 2025 前 5 题 16.5h 可编译、Putnam 形式化 88%），属工具/竞赛口径，见「全公司数学动态」。"},
+        {"name": "阿里 / Kimi / 智谱 / DeepSeek / Qwen", "region": "国内", "note": "本轮无 M/H 级公司官方可点名宣称；Kimi Erdős #263 被否认（T0 副榜），阿里/智谱各 1 条待核实。非主口径数学成果很丰富：DeepSeek-Prover-V2 开源 Lean 工具（miniF2F 88.9%）、Kimi×Numina Kimina-Prover、Qwen2.5-Math 开源、Kimi K3.1 Pro FrontierMath T4 65.9%、Qwen4 Max 53.7%、DeepSeek V4.1 Flash 46.3%、GLM 5.4 41.5%（基准口径均剔除）——逐条见第 11 标签页「全公司数学动态」与 data/llm-company-math-news.json。"},
+        {"name": "xAI", "region": "国外", "note": "2 条研究级旁证（Poisson 半群 S⁴ 失效、双素数渐近上界），未触及 M/H 级；Grok 4.6 FrontierMath T4 官方 31.7%（基准剔除），详见「全公司数学动态」。"},
+        {"name": "Mistral / Meta / MiniMax / 百度 / 阶跃 / 星火 / 面壁 / 华为 / 商汤 / Amazon", "region": "国内外", "note": "均有数学相关新闻或基准表现但未达顶级未解问题口径：如 Mistral Leanstral 1.5（Apache 2.0 开源，miniF2F 100%、Putnam 587/672）、Meta Muse Wonder T4 70.7%、Amazon Ergo T4 51.2%、面壁 MiniCPM5 端侧 CMO 123/126 金牌（竞赛剔除）、星火 X1 MATH-500 97.7% 等，已在第 11 标签页「全公司数学动态」（21 家 42 条）逐条记录并标记。"},
         {"name": "北大刘济豪（12-30 函数域朗兰兹）", "region": "国内", "note": "liuxiv:2612.0205 函数域全局朗兰兹互反与函子性（396 页 v2，AI 初稿 + Danus_v6.3/Claude Code，底座 GPT 6.3-Astra / Opus 5.6；机器验证 ✓、人类核验 ✗）。属个人/人类对照，非公司官方宣称，不计入公司主榜，详见顶级问题库 #86。匿名 constantterm/gln 已单列「不明确（匿名主体）」进入主榜（#85）。"},
     ]
 

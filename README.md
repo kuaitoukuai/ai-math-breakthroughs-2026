@@ -2,7 +2,7 @@
 
 # AI Math Breakthroughs 2026: Company Claims vs Human Refutations
 
-> **当前版本 v2.11.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
+> **当前版本 v2.12.0**（见 [`VERSION`](./VERSION) · 变更记录 [`CHANGELOG.md`](./CHANGELOG.md)）
 
 按"研究级未解问题"口径，统计 2026 年国外与国内 AI 大模型**宣称证明/否证**的顶级数学难题数量，以及**被人类明确否定**的数量。
 
@@ -12,9 +12,10 @@ A 2026 survey of research-level (non-competition) math problems that AI labs **c
 
 **AI 数学进展追踪台**：https://workbuddy.link/p/L2F2TGakbvQOueNrrHWz4h
 
-10 个标签页（v16 大幅改版）：总览看板 / 全部记录 / 录入新进展 / 722 专题 / 顶级问题库（86 条）/ 未解问题分级（62 条）/ 消息来源（32 条）/ 能力榜（含「不明确（匿名主体）」共 5 行）/ **发展曲线（按天间隔 + 6 种拟合，支持窗口实时重算）** / **拟合实验室（模型选择与残差诊断，新页面）**。
+11 个标签页（v17）：总览看板 / 全部记录 / 录入新进展 / 722 专题 / 顶级问题库（86 条）/ 未解问题分级（62 条）/ 消息来源（32 条）/ 能力榜（含「不明确（匿名主体）」共 5 行）/ 发展曲线（按天间隔 + 6 种拟合实时重算）/ 拟合实验室（模型选择与残差诊断）/ **全公司数学动态（21 家公司 · 42 条防漏记录，未达顶级口径逐条标记原因）**。
 
-- 前端主源码：[`ai-math-tracker/frontend/index_v16.html`](./ai-math-tracker/frontend/index_v16.html)（深蓝渐变 Hero、毛玻璃吸顶标签栏、深色模式、`#growth` / `#lab` Hash 直达、`Alt+1~9/0` 快捷键）
+- 前端主源码：[`ai-math-tracker/frontend/index_v17.html`](./ai-math-tracker/frontend/index_v17.html)（深蓝渐变 Hero、毛玻璃吸顶标签栏、深色模式、`#growth` / `#lab` / `#llmnews` Hash 直达、`Alt+1~9/0` 快捷键）
+- 全公司防漏调研报告：[`著名大模型公司数学动态调研_2026-12-30.md`](./著名大模型公司数学动态调研_2026-12-30.md) — 系统解答「Google / Kimi / GLM / DeepSeek 等是不是没有数学突破」，含 Epoch 官方 FrontierMath T4 分数、开源 Lean 证明器与竞赛成绩的不计入原因说明
 - **独立新页面**：《AI 数学能力发展曲线与模型拟合》[`ai-math-tracker/frontend/growth-fit-lab.html`](./ai-math-tracker/frontend/growth-fit-lab.html)（自包含交互专题页）
 - 构建脚本：[`ai-math-tracker/build_v16.py`](./ai-math-tracker/build_v16.py)、[`ai-math-tracker/build_lab_page.py`](./ai-math-tracker/build_lab_page.py)、纯 JS 拟合引擎 [`ai-math-tracker/growth_engine.js`](./ai-math-tracker/growth_engine.js)
 - 改版截图：[`output/v16前端改版_总览看板_2026-12-30.png`](./output/v16前端改版_总览看板_2026-12-30.png)、[`output/v16前端改版_发展曲线_2026-12-30.png`](./output/v16前端改版_发展曲线_2026-12-30.png)、[`output/v16拟合实验室_独立页_2026-12-30.png`](./output/v16拟合实验室_独立页_2026-12-30.png)
@@ -53,6 +54,7 @@ Full report: [AI大模型2026数学突破调研_2026-12-20.md](./AI大模型2026
 | [`data/top-claims-86.json`](./data/top-claims-86.json) / [`.csv`](./data/top-claims-86.csv) | 顶级数学问题宣称事件库（12-28 周度增补 6 条 + 午间一手核验；12-30 增补 2 条：匿名 constantterm/gln 数域 GL_n 朗兰兹互反等 29 项、北大刘济豪函数域朗兰兹函子性；Rubinstein 强 BSD 核验 12-30 全部完成） | 86 |
 | [`data/scorecard-2026-12-23.json`](./data/scorecard-2026-12-23.json) / [`.csv`](./data/scorecard-2026-12-23.csv) | AI 公司顶级数学能力计分卡（主榜 5 行含「不明确（匿名主体）」+ 33 条计分事件 + 研究级副榜 10 行 + 计分规则；强 BSD T3） | 33 事件 |
 | [`data/growth-curve-2026-12-30.json`](./data/growth-curve-2026-12-30.json) | 按天间隔发展曲线（244 天累计分、日增量、7 日移动平均、6 种拟合参数与 R²/RMSE/MAE、+30 天外推） | 244 天 |
+| [`data/llm-company-math-news.json`](./data/llm-company-math-news.json) / [`.csv`](./data/llm-company-math-news.csv) | 全公司数学动态防漏库（21 家公司、7 类标记，含竞赛/基准/F 级/形式化工具等未入主榜原因与交叉引用；不计主榜分） | 42 条 |
 | [`data/lean-audit-crypto-notes.json`](./data/lean-audit-crypto-notes.json) | Anthropic crypto-notes Lean 核验（9 篇：文件/行数/0 sorry/公理声明/假设；共享库扫描） | 9 篇 |
 | [`data/unsolved-problems-62.json`](./data/unsolved-problems-62.json) / [`.csv`](./data/unsolved-problems-62.csv) | 未解数学问题五级难度库（L0–L4） | 62 |
 | [`data/news-sources-32.json`](./data/news-sources-32.json) / [`.csv`](./data/news-sources-32.csv) | 消息来源（AIHOT 检索的数学/经济新闻，含页面与原文链接；12-28 增补 7 条） | 32 |
@@ -105,9 +107,9 @@ A standalone showcase page for the largest single AI math claim event: OpenAI's 
 
 ## 版本管理 Versioning
 
-- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.11.0`
+- 版本号：根目录 [`VERSION`](./VERSION)（SemVer），当前 `2.12.0`
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）→ `v2.4.1`（文档）→ `v2.5.0`（Lean 完成规则：Beal / Astra / NS 升 T2.6，Anthropic 24.6 / OpenAI 19.2 / 网站 v10）→ `v2.6.0`（12-23 晚间巡检：问题库 78 条 / 网站 v11）→ `v2.7.0`（12-28 周度更新：强 BSD / 黄金图书馆 / 问题库 84 条 / 消息 32 条 / 网站 v12）→ `v2.7.1`（Lean 核验报告补黄金图书馆边界证据）→ `v2.8.0`（项目交接与后续 AI 协作手册）→ `v2.8.1`（Rubinstein 强 BSD 一手独立核验与 Sutherland 62 条未公布定理核验证据补强，网站 v13）→ `v2.9.0`（12-30 朗兰兹批次：问题库 86 条、Rubinstein 核验全部完成、网站 v14）→ `v2.10.0`（强 BSD 升 T3、匿名主体单列主榜、新增「发展曲线」标签页与 6 种拟合、网站 v15）→ `v2.11.0`（前端大幅改版：曲线实时拟合合并入主站、新增「拟合实验室」标签页与独立页 `growth-fit-lab.html`、深色模式与 Hash 路由、修复 `.wrap` 嵌套，网站 v16）
+- 版本标签：`v1.0.0`（首版报告）→ `v1.1.0`（722 专题页）→ `v2.0.0`（顶级问题库 + 未解问题分级 + 消息来源 + 数据导出 + 网站 v5）→ `v2.1.0`（顶级问题库 53 条 + 能力榜计分卡 + 公众号文章）→ `v2.1.1`（公众号配图 6 张 + 图文预览）→ `v2.1.2`（推送微信公众号草稿箱）→ `v2.1.3`（正文加入站点 + GitHub 地址，覆盖更新草稿）→ `v2.2.0`（12-23 数据更新：问题库 67 条 / 能力榜 27 事件 / 消息来源 25 条 / 网站 v7）→ `v2.3.0`（12-23 二次更新：Anthropic crypto-notes 222 篇入库 / 问题库 76 条 / 能力榜 Anthropic 19.95 反超 OpenAI 18.0 / 网站 v8）→ `v2.3.1`（crypto-notes 调研笔记）→ `v2.4.0`（Lean 核验：新增 T2.6 档 / Anthropic 22.35 / OpenAI 81 / 网站 v9）→ `v2.4.1`（文档）→ `v2.5.0`（Lean 完成规则：Beal / Astra / NS 升 T2.6，Anthropic 24.6 / OpenAI 19.2 / 网站 v10）→ `v2.6.0`（12-23 晚间巡检：问题库 78 条 / 网站 v11）→ `v2.7.0`（12-28 周度更新：强 BSD / 黄金图书馆 / 问题库 84 条 / 消息 32 条 / 网站 v12）→ `v2.7.1`（Lean 核验报告补黄金图书馆边界证据）→ `v2.8.0`（项目交接与后续 AI 协作手册）→ `v2.8.1`（Rubinstein 强 BSD 一手独立核验与 Sutherland 62 条未公布定理核验证据补强，网站 v13）→ `v2.9.0`（12-30 朗兰兹批次：问题库 86 条、Rubinstein 核验全部完成、网站 v14）→ `v2.10.0`（强 BSD 升 T3、匿名主体单列主榜、新增「发展曲线」标签页与 6 种拟合、网站 v15）→ `v2.11.0`（前端大幅改版：曲线实时拟合合并入主站、新增「拟合实验室」标签页与独立页 `growth-fit-lab.html`、深色模式与 Hash 路由、修复 `.wrap` 嵌套，网站 v16）→ `v2.12.0`（全公司数学动态防漏库：21 家 42 条非主口径数学新闻记录并标记原因，新增第 11 标签页与独立调研报告，网站 v17）
 - 每个 tag 对应一个 GitHub Release；查看全部：https://github.com/kuaitoukuai/ai-math-breakthroughs-2026/releases
 
 ## 数据说明 Disclaimer

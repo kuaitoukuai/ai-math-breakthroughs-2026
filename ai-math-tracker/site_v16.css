@@ -137,3 +137,29 @@ tr.row-best:hover td{background:rgba(37,99,235,.11)}
   .tabs-sticky{margin:0 -12px 14px;padding:10px 12px 8px}
   .kbd-hint{display:none}
 }
+
+
+/* ===== 第 11 标签页：全公司数学动态（防漏库） ===== */
+.ln-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+.ln-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:box-shadow .18s,border-color .18s}
+.ln-card:hover{box-shadow:var(--shadow-lg);border-color:rgba(37,99,235,.28)}
+.ln-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ln-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.ln-date{font-size:11.5px;color:var(--muted);font-weight:600}
+.ln-title{font-size:14.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.ln-sum{margin:0;font-size:12.5px;color:var(--muted);line-height:1.65}
+[data-theme="dark"] .ln-sum{color:#cbd5e1}
+.ln-reason{background:rgba(245,158,11,.09);border-left:3px solid #f59e0b;border-radius:8px;padding:8px 11px;font-size:12px;color:var(--ink);line-height:1.55}
+.ln-reason strong{color:#d97706}
+.ln-meta{display:flex;flex-wrap:wrap;gap:6px}
+.ln-mtag{font-size:10.5px;padding:2px 7px;border-radius:6px;background:var(--blue-soft);color:var(--blue);font-weight:600}
+.ln-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:auto;padding-top:4px;border-top:1px dashed var(--line);font-size:11.5px}
+.ln-foot a{font-weight:600}
+.ln-rel{color:var(--muted);margin-left:auto}
+.ln-td-title{min-width:260px;max-width:340px;font-weight:600}
+.ln-td-reason{min-width:220px;max-width:300px;font-size:12px;color:var(--muted)}
+.ln-col-verdict{min-width:180px;max-width:240px;font-weight:600}
+.ln-col-assets{min-width:170px;max-width:230px;font-size:12px}
+.ln-col-why{min-width:230px;max-width:320px;font-size:12px;color:var(--muted)}
+.ln-src{min-width:130px;max-width:200px;font-size:11.5px;word-break:break-all}
+@media(max-width:640px){.ln-grid{grid-template-columns:1fr}}
